@@ -4,8 +4,10 @@ struct ItemCard: View {
     let item: Item
     let language: AppLanguage
     var caption: String? = nil
+    var showTafsir = false
     @EnvironmentObject private var favorites: Favorites
     @State private var shareImage: Image?
+    @State private var tafsirOpen = false
 
     var body: some View {
         VStack(spacing: 18) {
@@ -40,6 +42,10 @@ struct ItemCard: View {
                 }
             }
 
+            if let tafsir = TafsirStore.text(for: item.id, language) {
+                tafsirSection(tafsir)
+            }
+
             HStack(spacing: 8) {
                 Button { favorites.toggle(item.id) } label: {
                     Image(systemName: favorites.contains(item.id) ? "heart.fill" : "heart")
@@ -64,10 +70,49 @@ struct ItemCard: View {
         }
         .padding(24)
         .frame(maxWidth: .infinity)
+        .onAppear { tafsirOpen = showTafsir }
         .task(id: item.id) {
             shareImage = ShareCard.render(item: item, language: language, theme: Shared.activeTheme)
         }
         .background(Color.lemhaCard, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+}
+
+extension ItemCard {
+    @ViewBuilder
+    fileprivate func tafsirSection(_ text: String) -> some View {
+        VStack(spacing: 10) {
+            Button { withAnimation(.easeInOut(duration: 0.2)) { tafsirOpen.toggle() } } label: {
+                HStack(spacing: 6) {
+                    Text(L10n.t("tafsir", language)).font(.subheadline.weight(.semibold))
+                    Image(systemName: "chevron.down")
+                        .font(.caption.weight(.bold))
+                        .rotationEffect(.degrees(tafsirOpen ? 180 : 0))
+                }
+                .padding(.horizontal, 16)
+                .frame(minHeight: 40)
+                .background(Color.lemhaAccent.opacity(0.12), in: Capsule())
+                .foregroundStyle(Color.lemhaAccent)
+            }
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(tafsirOpen ? .isSelected : [])
+
+            if tafsirOpen {
+                VStack(spacing: 8) {
+                    Text(text)
+                        .font(language == .ar ? .arabic(20, relativeTo: .body) : .serif(.callout))
+                        .multilineTextAlignment(language == .ar ? .trailing : .leading)
+                        .environment(\.layoutDirection, language.isRTL ? .rightToLeft : .leftToRight)
+                        .foregroundStyle(Color.lemhaInk)
+                        .frame(maxWidth: .infinity, alignment: language.isRTL ? .trailing : .leading)
+                    Text(L10n.t("tafsir.source", language))
+                        .font(.caption2)
+                        .foregroundStyle(Color.lemhaMuted)
+                        .multilineTextAlignment(.center)
+                }
+                .transition(.opacity)
+            }
+        }
     }
 }
 
@@ -79,7 +124,7 @@ struct DetailSheet: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                ItemCard(item: item, language: language).padding()
+                ItemCard(item: item, language: language, showTafsir: true).padding()
             }
             .background(Color.lemhaBackground)
             .toolbar {

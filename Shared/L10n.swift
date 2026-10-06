@@ -10,6 +10,8 @@ enum L10n {
         ("all", "Tümü", "All", "الكل"),
         ("verses", "Ayetler", "Verses", "الآيات"),
         ("hadiths", "Hadisler", "Hadiths", "الأحاديث"),
+        ("tafsir", "Tefsir", "Tafsir", "التفسير"),
+        ("tafsir.source", "El-Muhtasar fî Tefsîri'l-Kur'âni'l-Kerîm · Kur'an Araştırmaları Tefsir Merkezi · QuranEnc.com · 6 Ekim 2026", "Al-Mukhtasar in Interpreting the Noble Quran · Tafsir Center for Quranic Studies · QuranEnc.com · 6 Oct 2026", "المختصر في تفسير القرآن الكريم · مركز تفسير للدراسات القرآنية · QuranEnc.com · ٦ أكتوبر ٢٠٢٦"),
         ("share", "Paylaş", "Share", "مشاركة"),
         ("share.image", "Görsel olarak paylaş", "Share as image", "مشاركة كصورة"),
         ("share.text", "Metin olarak paylaş", "Share as text", "مشاركة كنص"),

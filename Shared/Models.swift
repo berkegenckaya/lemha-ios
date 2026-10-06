@@ -160,3 +160,17 @@ enum ContentStore {
 
     static func item(id: String) -> Item? { items.first { $0.id == id } }
 }
+
+/// Verse commentary (Al-Mukhtasar, Tafsir Center for Quranic Studies, via QuranEnc.com), bundled unmodified.
+/// App-only: the widget never shows it.
+enum TafsirStore {
+    private static let all: [String: [String: String]] = {
+        guard let url = Bundle.main.url(forResource: "tafsir", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let all = try? JSONDecoder().decode([String: [String: String]].self, from: data)
+        else { return [:] }
+        return all
+    }()
+
+    static func text(for id: String, _ language: AppLanguage) -> String? { all[id]?[language.rawValue] }
+}

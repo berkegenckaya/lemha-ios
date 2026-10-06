@@ -59,6 +59,11 @@ struct LemhaApp: App {
             .environmentObject(favorites)
             .environmentObject(store)
             .tint(.lemhaAccent)
+            .onAppear {
+                #if DEBUG
+                if let id = UserDefaults.standard.string(forKey: "dbg_openItem") { openedItem = ContentStore.item(id: id) }
+                #endif
+            }
             .onOpenURL { url in
                 guard url.scheme == "lemha", url.host == "item" else { return }
                 openedItem = ContentStore.item(id: url.lastPathComponent)
