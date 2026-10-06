@@ -5,6 +5,7 @@ struct ItemCard: View {
     let language: AppLanguage
     var caption: String? = nil
     @EnvironmentObject private var favorites: Favorites
+    @State private var shareImage: Image?
 
     var body: some View {
         VStack(spacing: 18) {
@@ -45,14 +46,27 @@ struct ItemCard: View {
                         .frame(width: 44, height: 44)
                 }
                 .accessibilityLabel(L10n.t("favorites", language))
-                ShareLink(item: item.shareText) {
+                Menu {
+                    if let shareImage {
+                        ShareLink(item: shareImage, preview: SharePreview(item.fullSource(language), image: shareImage)) {
+                            Label(L10n.t("share.image", language), systemImage: "photo")
+                        }
+                    }
+                    ShareLink(item: item.shareText) {
+                        Label(L10n.t("share.text", language), systemImage: "text.quote")
+                    }
+                } label: {
                     Image(systemName: "square.and.arrow.up").frame(width: 44, height: 44)
                 }
+                .accessibilityLabel(L10n.t("share", language))
             }
             .font(.title3)
         }
         .padding(24)
         .frame(maxWidth: .infinity)
+        .task(id: item.id) {
+            shareImage = ShareCard.render(item: item, language: language, theme: Shared.activeTheme)
+        }
         .background(Color.lemhaCard, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 }

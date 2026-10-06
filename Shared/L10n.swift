@@ -10,13 +10,16 @@ enum L10n {
         ("all", "Tümü", "All", "الكل"),
         ("verses", "Ayetler", "Verses", "الآيات"),
         ("hadiths", "Hadisler", "Hadiths", "الأحاديث"),
+        ("share", "Paylaş", "Share", "مشاركة"),
+        ("share.image", "Görsel olarak paylaş", "Share as image", "مشاركة كصورة"),
+        ("share.text", "Metin olarak paylaş", "Share as text", "مشاركة كنص"),
         ("favorites", "Favoriler", "Favorites", "المفضلة"),
         ("noFavorites", "Henüz favori yok. Kalp simgesine dokun.", "No favorites yet. Tap the heart.", "لا توجد مفضلة بعد. اضغط على القلب."),
         ("language", "Dil", "Language", "اللغة"),
         // Context captions
         ("ctx.morning", "Sabah için", "For the morning", "للصباح"),
         ("ctx.evening", "Akşam için", "For the evening", "للمساء"),
-        ("ctx.day", "Günün sözü", "Of the day", "كلمة اليوم"),
+        ("ctx.day", "Bugün için", "For today", "لهذا اليوم"),
         ("ctx.friday", "Cuma", "Friday", "الجمعة"),
         ("ctx.ramadan", "Ramazan", "Ramadan", "رمضان"),
         // Needs

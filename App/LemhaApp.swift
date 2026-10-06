@@ -35,6 +35,15 @@ struct LemhaApp: App {
                 Shared.defaults.set(value, forKey: key)
             }
         }
+        // `-dbg_shareOut /path.png -dbg_shareItem q2_153 -dbg_language tr` renders the share card and exits.
+        if let out = UserDefaults.standard.string(forKey: "dbg_shareOut") {
+            let item = ContentStore.item(id: UserDefaults.standard.string(forKey: "dbg_shareItem") ?? "") ?? .fallback
+            let theme = WidgetTheme(rawValue: UserDefaults.standard.string(forKey: "dbg_shareTheme") ?? "") ?? .cream
+            let renderer = ImageRenderer(content: ShareCard(item: item, language: Shared.language, theme: theme))
+            renderer.proposedSize = ProposedViewSize(ShareCard.size)
+            renderer.scale = 1
+            try? renderer.uiImage?.pngData()?.write(to: URL(fileURLWithPath: out))
+        }
         #endif
     }
 
