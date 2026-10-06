@@ -26,6 +26,8 @@ targets:
       path: App/Info.plist
       properties:
         CFBundleDisplayName: Lemha
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
         UIAppFonts: [Amiri-Regular.ttf, Amiri-Bold.ttf]
         UILaunchScreen: {}
@@ -51,6 +53,8 @@ targets:
       path: Widget/Info.plist
       properties:
         CFBundleDisplayName: Lemha
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UIAppFonts: [Amiri-Regular.ttf, Amiri-Bold.ttf]
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
