@@ -1,0 +1,162 @@
+import Foundation
+
+enum AppLanguage: String, CaseIterable, Identifiable {
+    case tr, en, ar
+
+    var id: String { rawValue }
+
+    var label: String {
+        switch self {
+        case .tr: "Türkçe"
+        case .en: "English"
+        case .ar: "العربية"
+        }
+    }
+
+    var isRTL: Bool { self == .ar }
+
+    static var system: AppLanguage {
+        switch Locale.current.language.languageCode?.identifier {
+        case "tr": .tr
+        case "ar": .ar
+        default: .en
+        }
+    }
+}
+
+/// What the user is going through right now. Premium: narrows the pool to matching items.
+enum Need: String, CaseIterable, Identifiable {
+    case patience, gratitude, hope, anxiety, forgiveness, knowledge, illness, grief, family, provision
+
+    var id: String { rawValue }
+    var tag: String { rawValue }
+
+    var symbol: String {
+        switch self {
+        case .patience: "hourglass"
+        case .gratitude: "hands.sparkles"
+        case .hope: "sunrise"
+        case .anxiety: "wind"
+        case .forgiveness: "arrow.uturn.backward"
+        case .knowledge: "book"
+        case .illness: "cross.case"
+        case .grief: "leaf"
+        case .family: "house"
+        case .provision: "basket"
+        }
+    }
+
+    func label(_ language: AppLanguage) -> String { L10n.t("need.\(rawValue)", language) }
+}
+
+/// Widget look. Only `.cream` is free.
+enum WidgetTheme: String, CaseIterable, Identifiable {
+    case cream, night, sand, ink, navy, rose
+
+    var id: String { rawValue }
+    var isPremium: Bool { self != .cream }
+
+    func label(_ language: AppLanguage) -> String { L10n.t("theme.\(rawValue)", language) }
+}
+
+/// Values the app and the widget share through the App Group.
+enum Shared {
+    static let group = "group.com.ajans.lemha"
+    static let defaults = UserDefaults(suiteName: group) ?? .standard
+
+    enum Key {
+        static let language = "language"
+        static let need = "need"
+        static let theme = "theme"
+        static let premium = "isPremium"
+        static let homeArabic = "homeArabic"
+        static let textSize = "textSize"
+        static let favorites = "favorites"
+        static let onboarded = "onboarded"
+    }
+
+    static var language: AppLanguage {
+        AppLanguage(rawValue: defaults.string(forKey: Key.language) ?? "") ?? .system
+    }
+
+    static var isPremium: Bool { defaults.bool(forKey: Key.premium) }
+
+    /// The selected need, honoured only while premium is active.
+    static var activeNeed: Need? {
+        guard isPremium else { return nil }
+        return Need(rawValue: defaults.string(forKey: Key.need) ?? "")
+    }
+
+    /// The selected theme, falling back to the free one without premium.
+    static var activeTheme: WidgetTheme {
+        let theme = WidgetTheme(rawValue: defaults.string(forKey: Key.theme) ?? "") ?? .cream
+        return theme.isPremium && !isPremium ? .cream : theme
+    }
+
+    static var homeScreenShowsArabic: Bool {
+        defaults.object(forKey: Key.homeArabic) as? Bool ?? true
+    }
+}
+
+struct Item: Codable, Identifiable, Hashable {
+    enum Kind: String, Codable { case verse, hadith }
+
+    struct Localized: Codable, Hashable {
+        var tr: String
+        var en: String
+
+        func value(_ language: AppLanguage) -> String? {
+            switch language {
+            case .tr: tr
+            case .en: en
+            case .ar: nil
+            }
+        }
+    }
+
+    let id: String
+    let type: Kind
+    let arabic: String
+    let text: Localized
+    let source: Localized
+    let grade: Localized?
+    let tags: [String]
+
+    func translation(_ language: AppLanguage) -> String? { text.value(language) }
+
+    func fullSource(_ language: AppLanguage) -> String { source.value(language) ?? source.en }
+
+    /// Compact line for widgets: "Bakara 2:153" or "Buhârî 5641 · Sahih".
+    func shortSource(_ language: AppLanguage) -> String {
+        let full = fullSource(language)
+        guard type == .hadith else { return full }
+        let tail = full.components(separatedBy: " · ").last ?? full
+        if let grade = grade?.value(language) ?? grade?.en { return "\(tail) · \(grade)" }
+        return tail
+    }
+
+    /// The text a widget or card shows as the main line.
+    func display(_ language: AppLanguage) -> String { translation(language) ?? arabic }
+
+    var shareText: String {
+        "\(arabic)\n\n\(display(Shared.language))\n— \(fullSource(Shared.language))"
+    }
+
+    static let fallback = Item(
+        id: "q94_6", type: .verse,
+        arabic: "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+        text: .init(tr: "Evet, zorlukla beraber bir kolaylık vardır.", en: "Lo! with hardship goeth ease;"),
+        source: .init(tr: "İnşirah 94:6", en: "Ash-Sharh 94:6"), grade: nil, tags: ["hope"])
+}
+
+enum ContentStore {
+    static let items: [Item] = {
+        guard let url = Bundle.main.url(forResource: "content", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let items = try? JSONDecoder().decode([Item].self, from: data), !items.isEmpty
+        else { return [Item.fallback] }
+        return items
+    }()
+
+    static func item(id: String) -> Item? { items.first { $0.id == id } }
+}

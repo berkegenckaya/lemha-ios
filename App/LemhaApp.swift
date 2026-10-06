@@ -1,0 +1,98 @@
+import SwiftUI
+import WidgetKit
+
+final class Favorites: ObservableObject {
+    @Published private(set) var ids: Set<String>
+
+    init() { ids = Set(Shared.defaults.stringArray(forKey: Shared.Key.favorites) ?? []) }
+
+    func contains(_ id: String) -> Bool { ids.contains(id) }
+
+    func toggle(_ id: String) {
+        if ids.contains(id) { ids.remove(id) } else { ids.insert(id) }
+        Shared.defaults.set(Array(ids), forKey: Shared.Key.favorites)
+    }
+}
+
+@main
+struct LemhaApp: App {
+    @StateObject private var favorites = Favorites()
+    @StateObject private var store = Store()
+    @AppStorage(Shared.Key.language, store: Shared.defaults) private var languageRaw = ""
+    @AppStorage(Shared.Key.onboarded, store: Shared.defaults) private var onboarded = false
+    @State private var openedItem: Item?
+
+    private var language: AppLanguage { AppLanguage(rawValue: languageRaw) ?? .system }
+
+    init() {
+        #if DEBUG
+        // Screenshot hook: `-dbg_onboarded 1 -dbg_need patience -dbg_theme night -dbg_debugPremium 1 -dbg_language tr`.
+        for key in [Shared.Key.onboarded, Shared.Key.need, Shared.Key.theme, Shared.Key.language, Shared.Key.homeArabic, Shared.Key.textSize, "debugPremium"] {
+            guard let value = UserDefaults.standard.string(forKey: "dbg_" + key) else { continue }
+            if value == "1" || value == "0" {
+                Shared.defaults.set(value == "1", forKey: key)
+            } else {
+                Shared.defaults.set(value, forKey: key)
+            }
+        }
+        #endif
+    }
+
+    var body: some Scene {
+        WindowGroup {
+            Group {
+                if onboarded {
+                    RootView(language: language)
+                } else {
+                    OnboardingView(languageRaw: $languageRaw) { onboarded = true }
+                }
+            }
+            .environmentObject(favorites)
+            .environmentObject(store)
+            .tint(.lemhaAccent)
+            .onOpenURL { url in
+                guard url.scheme == "lemha", url.host == "item" else { return }
+                openedItem = ContentStore.item(id: url.lastPathComponent)
+            }
+            .sheet(item: $openedItem) { item in
+                DetailSheet(item: item, language: language)
+                    .environmentObject(favorites)
+            }
+            .fullScreenCover(isPresented: $store.showPaywall) {
+                PaywallView(language: language) { store.showPaywall = false }
+                    .environmentObject(store)
+            }
+            .onChange(of: languageRaw) { _, _ in
+                WidgetCenter.shared.reloadAllTimelines()
+            }
+        }
+    }
+}
+
+struct RootView: View {
+    let language: AppLanguage
+
+    var body: some View {
+        #if DEBUG
+        if UserDefaults.standard.string(forKey: "dbg_screen") == "widgetEditor" {
+            NavigationStack { WidgetEditorView(language: language) }
+        } else {
+            tabs
+        }
+        #else
+        tabs
+        #endif
+    }
+
+    private var tabs: some View {
+        TabView {
+            TodayView(language: language)
+                .tabItem { Label(L10n.t("today", language), systemImage: "sun.max") }
+            LibraryView(language: language)
+                .tabItem { Label(L10n.t("library", language), systemImage: "books.vertical") }
+            SettingsView(language: language)
+                .tabItem { Label(L10n.t("settings", language), systemImage: "gearshape") }
+        }
+        .environment(\.layoutDirection, language.isRTL ? .rightToLeft : .leftToRight)
+    }
+}
