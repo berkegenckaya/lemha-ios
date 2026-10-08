@@ -7,3 +7,5 @@ xcuserdata/
 Lemha.xcodeproj/
 # published separately as berkegenckaya/lemha-legal
 site/
+# Remotion promo video project (separate from the app)
+my-video/

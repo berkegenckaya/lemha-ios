@@ -5,6 +5,8 @@ struct SettingsView: View {
     let language: AppLanguage
     @EnvironmentObject private var store: Store
     @AppStorage(Shared.Key.language, store: Shared.defaults) private var languageRaw = ""
+    @AppStorage(Shared.Key.kehfReminder, store: Shared.defaults) private var kehfReminder = false
+    @State private var kehfDenied = false
     #if DEBUG
     @AppStorage("debugPremium", store: Shared.defaults) private var debugPremium = false
     #endif
@@ -54,6 +56,26 @@ struct SettingsView: View {
                             Image(systemName: "rectangle.on.rectangle")
                         }
                     }
+                }
+
+                Section {
+                    Toggle(t("kehf.reminder"), isOn: Binding(
+                        get: { kehfReminder },
+                        set: { on in
+                            kehfDenied = false
+                            if on {
+                                Task {
+                                    let granted = await KehfReminder.enable(language: language)
+                                    kehfReminder = granted
+                                    kehfDenied = !granted
+                                }
+                            } else {
+                                kehfReminder = false
+                                KehfReminder.disable()
+                            }
+                        }))
+                } footer: {
+                    Text(t(kehfDenied ? "kehf.denied" : "kehf.reminderNote"))
                 }
 
                 Section(t("about")) {

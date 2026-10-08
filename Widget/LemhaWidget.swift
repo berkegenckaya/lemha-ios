@@ -15,12 +15,19 @@ struct LemhaProvider: TimelineProvider {
     }
 
     func getSnapshot(in context: Context, completion: @escaping (LemhaEntry) -> Void) {
-        completion(.make(at: .now))
+        completion(.make(at: Shared.now))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<LemhaEntry>) -> Void) {
-        var entries = [LemhaEntry.make(at: .now)]
-        var cursor = Date.now
+        #if DEBUG
+        // A pinned debug date lies in the future, which WidgetKit won't show; render it as "now" instead.
+        if Shared.now.timeIntervalSinceNow.magnitude > 60 {
+            completion(Timeline(entries: [LemhaEntry(date: .now, look: .make(at: Shared.now))], policy: .never))
+            return
+        }
+        #endif
+        var entries = [LemhaEntry.make(at: Shared.now)]
+        var cursor = Shared.now
         for _ in 0..<6 {
             cursor = ContextEngine.nextBoundary(after: cursor)
             entries.append(.make(at: cursor))

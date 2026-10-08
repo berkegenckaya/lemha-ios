@@ -53,7 +53,8 @@ struct WidgetLook {
     var arabicOnly: Bool { language == .ar }
 
     static func make(at date: Date) -> WidgetLook {
-        make(at: date, language: Shared.language, need: Shared.activeNeed, theme: Shared.activeTheme,
+        let theme = Shared.fridayThemeOn && ContextEngine.isFriday(date) ? WidgetTheme.jumuah : Shared.activeTheme
+        return make(at: date, language: Shared.language, need: Shared.activeNeed, theme: theme,
              homeArabic: Shared.homeScreenShowsArabic, textSize: Shared.textSize)
     }
 

@@ -2808,5 +2808,181 @@
    "general",
    "family"
   ]
+ },
+ {
+  "id": "q18_1",
+  "type": "verse",
+  "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ٱلْحَمْدُ لِلَّهِ ٱلَّذِىٓ أَنزَلَ عَلَىٰ عَبْدِهِ ٱلْكِتَٰبَ وَلَمْ يَجْعَل لَّهُۥ عِوَجَا ۜ",
+  "text": {
+   "tr": "Hamd, o Allah'a mahsustur ki kulu (Muhammed'e) kitabı indirdi ve ona hiçbir eğrilik koymadı.",
+   "en": "Praise be to Allah Who hath revealed the Scripture unto His slave, and hath not placed therein any crookedness,"
+  },
+  "source": {
+   "tr": "Kehf 18:1",
+   "en": "Al-Kahf 18:1"
+  },
+  "grade": null,
+  "tags": [
+   "friday"
+  ]
+ },
+ {
+  "id": "q18_10",
+  "type": "verse",
+  "arabic": "إِذْ أَوَى ٱلْفِتْيَةُ إِلَى ٱلْكَهْفِ فَقَالُوا۟ رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحْمَةًۭ وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًۭا",
+  "text": {
+   "tr": "O gençler mağaraya sığınınca şöyle dediler: \"Rabbimiz! Bize katından bir rahmet ver ve bizim için şu işimizden bir kurtuluş yolu hazırla.\"",
+   "en": "When the young men fled for refuge to the Cave and said: Our Lord! Give us mercy from Thy presence, and shape for us right conduct in our plight."
+  },
+  "source": {
+   "tr": "Kehf 18:10",
+   "en": "Al-Kahf 18:10"
+  },
+  "grade": null,
+  "tags": [
+   "friday"
+  ]
+ },
+ {
+  "id": "q18_24",
+  "type": "verse",
+  "arabic": "إِلَّآ أَن يَشَآءَ ٱللَّهُ ۚ وَٱذْكُر رَّبَّكَ إِذَا نَسِيتَ وَقُلْ عَسَىٰٓ أَن يَهْدِيَنِ رَبِّى لِأَقْرَبَ مِنْ هَٰذَا رَشَدًۭا",
+  "text": {
+   "tr": "Ancak Allah dilerse (yapacağım de). Ve unuttuğun vakit Allah'ı an ve \"Umarım Rabbim beni, doğruya daha yakın olana eriştirir.\" de.",
+   "en": "Except if Allah will. And remember thy Lord when thou forgettest, and say: It may be that my Lord guideth me unto a nearer way of truth than this."
+  },
+  "source": {
+   "tr": "Kehf 18:24",
+   "en": "Al-Kahf 18:24"
+  },
+  "grade": null,
+  "tags": [
+   "friday"
+  ]
+ },
+ {
+  "id": "q18_28",
+  "type": "verse",
+  "arabic": "وَٱصْبِرْ نَفْسَكَ مَعَ ٱلَّذِينَ يَدْعُونَ رَبَّهُم بِٱلْغَدَوٰةِ وَٱلْعَشِىِّ يُرِيدُونَ وَجْهَهُۥ ۖ وَلَا تَعْدُ عَيْنَاكَ عَنْهُمْ تُرِيدُ زِينَةَ ٱلْحَيَوٰةِ ٱلدُّنْيَا ۖ وَلَا تُطِعْ مَنْ أَغْفَلْنَا قَلْبَهُۥ عَن ذِكْرِنَا وَٱتَّبَعَ هَوَىٰهُ وَكَانَ أَمْرُهُۥ فُرُطًۭا",
+  "text": {
+   "tr": "Nefsince de, sabah akşam rızasını isteyerek Rablerine yalvaranlarla beraber candan sabret. Sen dünya hayatının süsünü isteyerek onlardan gözlerini ayırma. Kalbini, bizi anmaktan gafil kıldığımız, nefsinin kötü arzusuna uymuş ve işi hep aşırılık olan kimseye uyma.",
+   "en": "Restrain thyself along with those who cry unto their Lord at morn and evening, seeking His Countenance; and let not thine eyes overlook them, desiring the pomp of the life of the world; and obey not him whose heart We have made heedless of Our remembrance, who followeth his own lust and whose case hath been abandoned."
+  },
+  "source": {
+   "tr": "Kehf 18:28",
+   "en": "Al-Kahf 18:28"
+  },
+  "grade": null,
+  "tags": [
+   "friday"
+  ]
+ },
+ {
+  "id": "q18_39",
+  "type": "verse",
+  "arabic": "وَلَوْلَآ إِذْ دَخَلْتَ جَنَّتَكَ قُلْتَ مَا شَآءَ ٱللَّهُ لَا قُوَّةَ إِلَّا بِٱللَّهِ ۚ إِن تَرَنِ أَنَا۠ أَقَلَّ مِنكَ مَالًۭا وَوَلَدًۭا",
+  "text": {
+   "tr": "\"Kendi bağına girdiğin zaman: \"Bu Allah'dandır, benim kuvvetimle değil, Allah'ın kuvveti ile olmuştur, deseydin ya! Her ne kadar beni, malca ve evlatça kendinden az görüyorsan da.\"",
+   "en": "If only, when thou enteredst thy garden, thou hadst said: That which Allah willeth (will come to pass)! There is no strength save in Allah! Though thou seest me as less than thee in wealth and children,"
+  },
+  "source": {
+   "tr": "Kehf 18:39",
+   "en": "Al-Kahf 18:39"
+  },
+  "grade": null,
+  "tags": [
+   "friday"
+  ]
+ },
+ {
+  "id": "q18_46",
+  "type": "verse",
+  "arabic": "ٱلْمَالُ وَٱلْبَنُونَ زِينَةُ ٱلْحَيَوٰةِ ٱلدُّنْيَا ۖ وَٱلْبَٰقِيَٰتُ ٱلصَّٰلِحَٰتُ خَيْرٌ عِندَ رَبِّكَ ثَوَابًۭا وَخَيْرٌ أَمَلًۭا",
+  "text": {
+   "tr": "Mal ve oğullar, dünya hayatının süsüdür. Bakî kalacak olan iyi ameller ise, Rabbinin katında, sevabca da hayırlıdır, ümid yönünden de daha hayırlıdır.",
+   "en": "Wealth and children are an ornament of the life of the world. But the good deeds which endure are better in thy Lord's sight for reward, and better in respect of hope."
+  },
+  "source": {
+   "tr": "Kehf 18:46",
+   "en": "Al-Kahf 18:46"
+  },
+  "grade": null,
+  "tags": [
+   "friday"
+  ]
+ },
+ {
+  "id": "q18_107",
+  "type": "verse",
+  "arabic": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ كَانَتْ لَهُمْ جَنَّٰتُ ٱلْفِرْدَوْسِ نُزُلًا",
+  "text": {
+   "tr": "İman edip salih ameller işleyenlere gelince, onlar için Firdevs cennetleri konak olmuştur.",
+   "en": "Lo! those who believe and do good works, theirs are the Gardens of Paradise for welcome,"
+  },
+  "source": {
+   "tr": "Kehf 18:107",
+   "en": "Al-Kahf 18:107"
+  },
+  "grade": null,
+  "tags": [
+   "friday"
+  ]
+ },
+ {
+  "id": "q18_110",
+  "type": "verse",
+  "arabic": "قُلْ إِنَّمَآ أَنَا۠ بَشَرٌۭ مِّثْلُكُمْ يُوحَىٰٓ إِلَىَّ أَنَّمَآ إِلَٰهُكُمْ إِلَٰهٌۭ وَٰحِدٌۭ ۖ فَمَن كَانَ يَرْجُوا۟ لِقَآءَ رَبِّهِۦ فَلْيَعْمَلْ عَمَلًۭا صَٰلِحًۭا وَلَا يُشْرِكْ بِعِبَادَةِ رَبِّهِۦٓ أَحَدًۢا",
+  "text": {
+   "tr": "De ki: \"Ben de sizin gibi ancak bir beşerim. Ne var ki, bana ilâhınızın ancak bir ilâh olduğu vahyolunuyor. Onun için her kim Rabbine kavuşmayı arzu ederse iyi amel işlesin ve Rabbine yaptığı ibadete hiç kimseyi ortak etmesin.\"",
+   "en": "Say: I am only a mortal like you. My Lord inspireth in me that your Allah is only One Allah. And whoever hopeth for the meeting with his Lord, let him do righteous work, and make none sharer of the worship due unto his Lord."
+  },
+  "source": {
+   "tr": "Kehf 18:110",
+   "en": "Al-Kahf 18:110"
+  },
+  "grade": null,
+  "tags": [
+   "friday"
+  ]
+ },
+ {
+  "id": "b935",
+  "type": "hadith",
+  "arabic": "فِيهِ سَاعَةٌ لاَ يُوَافِقُهَا عَبْدٌ مُسْلِمٌ، وَهْوَ قَائِمٌ يُصَلِّي، يَسْأَلُ اللَّهَ تَعَالَى شَيْئًا إِلاَّ أَعْطَاهُ إِيَّاهُ",
+  "text": {
+   "tr": "Cuma günü bir an vardır; Müslüman bir kul namaz kılarken o ana denk gelir de Allah'tan bir şey isterse, Allah ona mutlaka onu verir.",
+   "en": "There is an hour on Friday; if a Muslim servant meets it while standing in prayer and asks Allah for something, He will surely give it to him."
+  },
+  "source": {
+   "tr": "Buhârî 935",
+   "en": "Bukhari 935"
+  },
+  "grade": {
+   "tr": "Sahih",
+   "en": "Sahih"
+  },
+  "tags": [
+   "friday"
+  ]
+ },
+ {
+  "id": "m854",
+  "type": "hadith",
+  "arabic": "خَيْرُ يَوْمٍ طَلَعَتْ عَلَيْهِ الشَّمْسُ يَوْمُ الْجُمُعَةِ فِيهِ خُلِقَ آدَمُ وَفِيهِ أُدْخِلَ الْجَنَّةَ وَفِيهِ أُخْرِجَ مِنْهَا",
+  "text": {
+   "tr": "Güneşin doğduğu en hayırlı gün cuma günüdür: Âdem o gün yaratıldı, o gün cennete konuldu ve o gün oradan çıkarıldı.",
+   "en": "The best day on which the sun has risen is Friday: on it Adam was created, on it he was made to enter Paradise, and on it he was expelled from it."
+  },
+  "source": {
+   "tr": "Müslim 854",
+   "en": "Muslim 854"
+  },
+  "grade": {
+   "tr": "Sahih",
+   "en": "Sahih"
+  },
+  "tags": [
+   "friday"
+  ]
  }
 ]

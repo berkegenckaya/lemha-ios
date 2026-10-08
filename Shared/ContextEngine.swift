@@ -15,7 +15,7 @@ enum ContextEngine {
         }
     }
 
-    static let boundaryHours = [5, 12, 17, 22]
+    static let boundaryHours = [0, 5, 12, 17, 22]
 
     static func slot(at date: Date, calendar: Calendar = .current) -> Slot {
         switch calendar.component(.hour, from: date) {
@@ -26,8 +26,11 @@ enum ContextEngine {
         }
     }
 
+    /// Weekday numbering depends on the calendar, so Friday is always read from the Gregorian one (Sunday = 1).
     static func isFriday(_ date: Date, calendar: Calendar = .current) -> Bool {
-        calendar.component(.weekday, from: date) == 6
+        var gregorian = Calendar(identifier: .gregorian)
+        gregorian.timeZone = calendar.timeZone
+        return gregorian.component(.weekday, from: date) == 6
     }
 
     static func isRamadan(_ date: Date) -> Bool {
@@ -84,8 +87,9 @@ enum ContextEngine {
             return own.isEmpty || !own.isDisjoint(with: special)
         }
 
-        // On a special day, half the slots show a special item.
-        if !special.isEmpty, hash % 2 == 0 {
+        // On Friday every slot but the night shows a Friday item; on Ramadan days half of them show a Ramadan item.
+        let fridayAllDay = special.contains("friday") && slot != .night
+        if !special.isEmpty, fridayAllDay || hash % 2 == 0 {
             let pool = narrow(base.filter { !Set($0.tags).isDisjoint(with: special) })
             if !pool.isEmpty { return pool[Int(hash >> 1) % pool.count] }
         }

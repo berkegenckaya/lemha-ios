@@ -120,6 +120,18 @@ enum L10n {
         ("ob.widget.s3", "Listeden Lemha'yı ekle", "Add Lemha from the list", "أضف Lemha من القائمة"),
         ("ob.widget.done", "Ekledim, devam", "Done, continue", "تمت الإضافة، متابعة"),
         ("ob.skip", "Şimdilik geç", "Skip for now", "تخطَّ الآن"),
+        ("done", "Bitti", "Done", "تم"),
+        ("friday.theme", "Cuma'da özel tema", "Friday theme", "مظهر الجمعة"),
+        ("friday.themeNote", "Cuma günleri ana ekran widget'ları yeşil-altın görünüme geçer.", "On Fridays, home screen widgets switch to a green and gold look.", "تتحول ودجات الشاشة الرئيسية إلى مظهر أخضر وذهبي يوم الجمعة."),
+        ("friday.share", "Cuma mesajı", "Friday message", "رسالة الجمعة"),
+        ("friday.change", "Mesajı değiştir", "New wish", "تغيير الرسالة"),
+        ("friday.shareButton", "Cuma mesajı paylaş", "Share a Friday message", "شارك رسالة الجمعة"),
+        ("kehf.reminder", "Cuma Kehf hatırlatıcısı", "Friday Al-Kahf reminder", "تذكير سورة الكهف"),
+        ("kehf.reminderNote", "Her Cuma sabahı 09:00'da bildirim gelir.", "A notification arrives every Friday at 9:00.", "يصلك إشعار كل جمعة الساعة 9:00 صباحًا."),
+        ("kehf.denied", "Bildirim izni kapalı. Ayarlar'dan açabilirsin.", "Notifications are off. You can turn them on in Settings.", "الإشعارات متوقفة. يمكنك تفعيلها من الإعدادات."),
+        ("kehf.notif.title", "Bugün Cuma", "It's Friday", "اليوم الجمعة"),
+        ("kehf.notif.body", "Kehf suresini okumayı unutma.", "Don't forget to read Surat al-Kahf.", "لا تنسَ قراءة سورة الكهف."),
+        ("theme.jumuah", "Cuma", "Friday", "الجمعة"),
         ("ob.next", "Devam", "Continue", "متابعة"),
     ]
 

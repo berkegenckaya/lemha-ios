@@ -54,6 +54,10 @@ final class Store: ObservableObject {
         #if DEBUG
         if Shared.defaults.bool(forKey: "debugPremium") { active = true }
         #endif
+        #if TESTER_PREMIUM
+        // TestFlight builds carry a sandbox receipt; App Store installs do not.
+        if Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt" { active = true }
+        #endif
         setPremium(active)
     }
 

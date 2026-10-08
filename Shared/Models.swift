@@ -49,12 +49,15 @@ enum Need: String, CaseIterable, Identifiable {
     func label(_ language: AppLanguage) -> String { L10n.t("need.\(rawValue)", language) }
 }
 
-/// Widget look. Only `.cream` is free.
+/// Widget look. Only `.cream` is free. `.jumuah` is applied automatically on Fridays and is not pickable.
 enum WidgetTheme: String, CaseIterable, Identifiable {
-    case cream, night, sand, ink, navy, rose
+    case cream, night, sand, ink, navy, rose, jumuah
 
     var id: String { rawValue }
-    var isPremium: Bool { self != .cream }
+    var isPremium: Bool { self != .cream && self != .jumuah }
+
+    /// The themes offered in the picker.
+    static var selectable: [WidgetTheme] { allCases.filter { $0 != .jumuah } }
 
     func label(_ language: AppLanguage) -> String { L10n.t("theme.\(rawValue)", language) }
 }
@@ -73,6 +76,8 @@ enum Shared {
         static let textSize = "textSize"
         static let favorites = "favorites"
         static let onboarded = "onboarded"
+        static let fridayTheme = "fridayTheme"
+        static let kehfReminder = "kehfReminder"
     }
 
     static var language: AppLanguage {
@@ -91,6 +96,20 @@ enum Shared {
     static var activeTheme: WidgetTheme {
         let theme = WidgetTheme(rawValue: defaults.string(forKey: Key.theme) ?? "") ?? .cream
         return theme.isPremium && !isPremium ? .cream : theme
+    }
+
+    /// "Now" for the app and the widget. Debug builds can pin it with `-dbg_date 2026-10-09T10:00:00Z`
+    /// (stored in the App Group so the widget sees it too; `-dbg_date none` clears it).
+    static var now: Date {
+        #if DEBUG
+        if let text = defaults.string(forKey: "debugDate"), let date = ISO8601DateFormatter().date(from: text) { return date }
+        #endif
+        return Date()
+    }
+
+    /// Whether home widgets switch to the Friday look on Fridays (on by default).
+    static var fridayThemeOn: Bool {
+        defaults.object(forKey: Key.fridayTheme) as? Bool ?? true
     }
 
     static var homeScreenShowsArabic: Bool {

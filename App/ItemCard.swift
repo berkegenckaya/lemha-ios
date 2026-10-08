@@ -8,6 +8,7 @@ struct ItemCard: View {
     @EnvironmentObject private var favorites: Favorites
     @State private var shareImage: Image?
     @State private var tafsirOpen = false
+    @State private var fridaySheet = false
 
     var body: some View {
         VStack(spacing: 18) {
@@ -61,6 +62,11 @@ struct ItemCard: View {
                     ShareLink(item: item.shareText) {
                         Label(L10n.t("share.text", language), systemImage: "text.quote")
                     }
+                    if item.tags.contains("friday") {
+                        Button { fridaySheet = true } label: {
+                            Label(L10n.t("friday.share", language), systemImage: "moon.stars")
+                        }
+                    }
                 } label: {
                     Image(systemName: "square.and.arrow.up").frame(width: 44, height: 44)
                 }
@@ -70,6 +76,7 @@ struct ItemCard: View {
         }
         .padding(24)
         .frame(maxWidth: .infinity)
+        .sheet(isPresented: $fridaySheet) { FridayShareSheet(item: item, language: language) }
         .onAppear { tafsirOpen = showTafsir }
         .task(id: item.id) {
             shareImage = ShareCard.render(item: item, language: language, theme: Shared.activeTheme)

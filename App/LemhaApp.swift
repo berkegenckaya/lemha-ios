@@ -35,6 +35,10 @@ struct LemhaApp: App {
                 Shared.defaults.set(value, forKey: key)
             }
         }
+        if let text = UserDefaults.standard.string(forKey: "dbg_date") {
+            if text == "none" { Shared.defaults.removeObject(forKey: "debugDate") } else { Shared.defaults.set(text, forKey: "debugDate") }
+            WidgetCenter.shared.reloadAllTimelines()
+        }
         // `-dbg_shareOut /path.png -dbg_shareItem q2_153 -dbg_language tr` renders the share card and exits.
         if let out = UserDefaults.standard.string(forKey: "dbg_shareOut") {
             let item = ContentStore.item(id: UserDefaults.standard.string(forKey: "dbg_shareItem") ?? "") ?? .fallback
@@ -43,6 +47,17 @@ struct LemhaApp: App {
             renderer.proposedSize = ProposedViewSize(ShareCard.size)
             renderer.scale = 1
             try? renderer.uiImage?.pngData()?.write(to: URL(fileURLWithPath: out))
+        }
+        // `-dbg_fridayOut /dir -dbg_language tr` renders every Friday card design into the directory.
+        if let dir = UserDefaults.standard.string(forKey: "dbg_fridayOut") {
+            let item = ContentStore.item(id: UserDefaults.standard.string(forKey: "dbg_shareItem") ?? "q62_9") ?? .fallback
+            for (i, style) in FridayStyle.allCases.enumerated() {
+                let message = FridayGreetings.all(Shared.language)[i]
+                let renderer = ImageRenderer(content: FridayGreetingCard(item: item, message: message, language: Shared.language, style: style))
+                renderer.proposedSize = ProposedViewSize(FridayGreetingCard.size)
+                renderer.scale = 1
+                try? renderer.uiImage?.pngData()?.write(to: URL(fileURLWithPath: dir + "/friday\(i).png"))
+            }
         }
         #endif
     }
@@ -78,6 +93,7 @@ struct LemhaApp: App {
             }
             .onChange(of: languageRaw) { _, _ in
                 WidgetCenter.shared.reloadAllTimelines()
+                if Shared.defaults.bool(forKey: Shared.Key.kehfReminder) { Task { await KehfReminder.schedule(language: language) } }
             }
         }
     }

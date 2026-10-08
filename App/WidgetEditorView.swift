@@ -9,6 +9,7 @@ struct WidgetEditorView: View {
     @AppStorage(Shared.Key.homeArabic, store: Shared.defaults) private var homeArabic = true
     @AppStorage(Shared.Key.textSize, store: Shared.defaults) private var textSizeRaw = TextSize.medium.rawValue
     @AppStorage(Shared.Key.need, store: Shared.defaults) private var needRaw = ""
+    @AppStorage(Shared.Key.fridayTheme, store: Shared.defaults) private var fridayTheme = true
 
     private func t(_ key: String) -> String { L10n.t(key, language) }
 
@@ -19,7 +20,7 @@ struct WidgetEditorView: View {
 
     /// Built from the same inputs the widget uses, so the preview matches what lands on screen.
     private var look: WidgetLook {
-        WidgetLook.make(at: Date(), language: language, need: store.isPremium ? Need(rawValue: needRaw) : nil,
+        WidgetLook.make(at: Shared.now, language: language, need: store.isPremium ? Need(rawValue: needRaw) : nil,
                         theme: theme, homeArabic: homeArabic, textSize: TextSize(rawValue: textSizeRaw) ?? .medium)
     }
 
@@ -33,7 +34,7 @@ struct WidgetEditorView: View {
 
             Section(t("themes.title")) {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 92), spacing: 12)], spacing: 12) {
-                    ForEach(WidgetTheme.allCases) { option in
+                    ForEach(WidgetTheme.selectable) { option in
                         ThemeSwatch(theme: option, language: language, selected: option == theme,
                                     locked: option.isPremium && !store.isPremium) {
                             if option.isPremium && !store.isPremium {
@@ -45,6 +46,12 @@ struct WidgetEditorView: View {
                     }
                 }
                 .padding(.vertical, 6)
+            }
+
+            Section {
+                Toggle(t("friday.theme"), isOn: $fridayTheme)
+            } footer: {
+                Text(t("friday.themeNote"))
             }
 
             Section {
@@ -76,6 +83,7 @@ struct WidgetEditorView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: themeRaw) { _, _ in reload() }
         .onChange(of: homeArabic) { _, _ in reload() }
+        .onChange(of: fridayTheme) { _, _ in reload() }
         .onChange(of: textSizeRaw) { _, _ in reload() }
     }
 
