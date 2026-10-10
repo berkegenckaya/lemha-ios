@@ -129,12 +129,14 @@ struct Item: Codable, Identifiable, Hashable {
     struct Localized: Codable, Hashable {
         var tr: String
         var en: String
+        /// Only sources and grades carry Arabic; verse text in Arabic is `Item.arabic`.
+        var ar: String? = nil
 
         func value(_ language: AppLanguage) -> String? {
             switch language {
             case .tr: tr
             case .en: en
-            case .ar: nil
+            case .ar: ar
             }
         }
     }
