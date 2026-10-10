@@ -21,6 +21,7 @@ struct LemhaApp: App {
     @AppStorage(Shared.Key.language, store: Shared.defaults) private var languageRaw = ""
     @AppStorage(Shared.Key.onboarded, store: Shared.defaults) private var onboarded = false
     @State private var openedItem: Item?
+    @Environment(\.scenePhase) private var scenePhase
 
     private var language: AppLanguage { AppLanguage(rawValue: languageRaw) ?? .system }
 
@@ -91,6 +92,10 @@ struct LemhaApp: App {
                 PaywallView(language: language) { store.showPaywall = false }
                     .environmentObject(store)
             }
+            .onChange(of: scenePhase) { _, phase in
+                // Picks up a subscription that lapsed or renewed while the app was in the background.
+                if phase == .active { Task { await store.refreshEntitlements() } }
+            }
             .onChange(of: languageRaw) { _, _ in
                 WidgetCenter.shared.reloadAllTimelines()
                 if Shared.defaults.bool(forKey: Shared.Key.kehfReminder) { Task { await KehfReminder.schedule(language: language) } }
@@ -114,14 +119,20 @@ struct RootView: View {
         #endif
     }
 
+    // DEBUG screenshot hook: `-dbg_tab 1` opens the Library tab.
+    @State private var tab = UserDefaults.standard.integer(forKey: "dbg_tab")
+
     private var tabs: some View {
-        TabView {
+        TabView(selection: $tab) {
             TodayView(language: language)
                 .tabItem { Label(L10n.t("today", language), systemImage: "sun.max") }
+                .tag(0)
             LibraryView(language: language)
                 .tabItem { Label(L10n.t("library", language), systemImage: "books.vertical") }
+                .tag(1)
             SettingsView(language: language)
                 .tabItem { Label(L10n.t("settings", language), systemImage: "gearshape") }
+                .tag(2)
         }
         .environment(\.layoutDirection, language.isRTL ? .rightToLeft : .leftToRight)
     }

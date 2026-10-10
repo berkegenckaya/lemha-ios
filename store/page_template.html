@@ -1,0 +1,223 @@
+<title>Lemha Mağaza Metinleri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
+<style>
+/* Layout: one narrow working column; a sticky bar switches between store page, purchases and the launch checklist. */
+:root {
+  --bg: #F6F2E8; --surface: #FFFDF8; --ink: #1E2B25; --muted: #5E6B64; --line: #E2D9C5;
+  --forest: #1F3D34; --gold: #A9802F; --gold-soft: #F1E3C2; --ok: #2F6B4F; --warn: #A4471F;
+  --display: 'Cormorant Garamond', Georgia, serif;
+  --body: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --arabic: 'Noto Naskh Arabic', 'Geeza Pro', serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111A16; --surface: #172420; --ink: #EDE6D6; --muted: #A5B2AA; --line: #2B3B34;
+  --forest: #A9CDB9; --gold: #E3B35C; --gold-soft: #3A3121; --ok: #7FC4A0; --warn: #F0956B; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111A16; --surface: #172420; --ink: #EDE6D6; --muted: #A5B2AA; --line: #2B3B34;
+  --forest: #A9CDB9; --gold: #E3B35C; --gold-soft: #3A3121; --ok: #7FC4A0; --warn: #F0956B; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--body); padding-inline: 16px; padding-block: 0 64px }
+.wrap { max-width: 860px; margin: 0 auto }
+header { padding-block: 36px 18px; display: flex; flex-direction: column; gap: 6px }
+h1 { font: 700 40px/1.05 var(--display); margin: 0; color: var(--forest); text-wrap: balance }
+h1 span { font-family: var(--arabic); font-weight: 400; font-size: 30px; color: var(--gold); margin-inline-start: 10px }
+.lede { color: var(--muted); margin: 0; max-width: 62ch }
+nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; border-bottom: 1px solid var(--line); display: flex; gap: 8px; flex-wrap: wrap }
+.tab, .seg button { font: 600 14px var(--body); border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; border-radius: 999px; cursor: pointer }
+.tab[aria-selected="true"], .seg button[aria-pressed="true"] { background: var(--forest); color: var(--bg); border-color: var(--forest) }
+.tab:focus-visible, .seg button:focus-visible, .copy:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px }
+section { padding-block: 22px; display: flex; flex-direction: column; gap: 16px }
+h2 { font: 700 26px/1.1 var(--display); margin: 0; color: var(--forest) }
+h3 { font: 600 13px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin: 0 }
+.seg { display: flex; gap: 6px; flex-wrap: wrap }
+.field { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0 }
+.field-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+.field-head .label { font-weight: 600 }
+.count { font: 500 12px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums }
+.count.over { color: var(--warn); font-weight: 600 }
+.field-head .copy { margin-inline-start: auto }
+.value { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; font: inherit; max-height: 320px; overflow: auto }
+.value[dir="rtl"] { font-family: var(--arabic); font-size: 16px; line-height: 1.8 }
+.copy { font: 600 13px var(--body); border: 1px solid var(--forest); color: var(--forest); background: transparent; padding: 5px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap }
+.copy.done { background: var(--forest); color: var(--bg) }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px }
+.fact { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--surface); min-width: 0 }
+.fact b { display: block; font-size: 12px; color: var(--muted); font-weight: 600 }
+.fact span { overflow-wrap: anywhere }
+.table-box { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface) }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-variant-numeric: tabular-nums }
+th, td { text-align: start; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top }
+th { font-size: 12px; color: var(--muted); font-weight: 600 }
+tr:last-child td { border-bottom: 0 }
+code, .mono { font: 13px var(--mono) }
+.price-tr { background: var(--gold-soft); border-radius: 6px; padding: 1px 6px; font-weight: 600 }
+.names { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px }
+.note { color: var(--muted); margin: 0; max-width: 70ch }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px }
+.step-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap }
+.step-head h3 { color: var(--forest); text-transform: none; letter-spacing: 0; font-size: 16px }
+.step-head .count { margin-inline-start: auto }
+.check { display: flex; gap: 10px; align-items: flex-start }
+.check input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--forest); flex-shrink: 0 }
+.check label { min-width: 0; overflow-wrap: anywhere }
+.check input:checked + label { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line) }
+.step p { margin: 0; color: var(--muted); overflow-wrap: anywhere }
+.progress { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden }
+.progress i { display: block; height: 100%; background: var(--ok); width: 0 }
+a { color: var(--forest) }
+@media (prefers-reduced-motion: no-preference) { .copy, .tab { transition: background .15s, color .15s } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Lemha <span>لمحة</span></h1>
+    <p class="lede">App Store Connect'e yapıştırılacak her şey: üç dilde mağaza metinleri, abonelik ürünleri ve yayın listesi. Her alanın yanında karakter sayısı ve kopyala butonu var.</p>
+  </header>
+
+  <nav role="tablist" aria-label="Bölümler">
+    <button class="tab" role="tab" id="tab-store" aria-controls="p-store" aria-selected="true">Mağaza sayfası</button>
+    <button class="tab" role="tab" id="tab-iap" aria-controls="p-iap" aria-selected="false">Satın almalar</button>
+    <button class="tab" role="tab" id="tab-launch" aria-controls="p-launch" aria-selected="false">Yayın listesi</button>
+  </nav>
+
+  <section id="p-store" role="tabpanel" aria-labelledby="tab-store">
+    <div class="seg" id="langs" aria-label="Dil"></div>
+    <div id="fields" style="display: flex; flex-direction: column; gap: 12px"></div>
+    <h3>Her dilde aynı</h3>
+    <div class="facts" id="facts"></div>
+    <h3>App Privacy</h3>
+    <div class="field"><div class="field-head"><span class="label">Gizlilik anketi</span></div><p class="value" id="privacy"></p></div>
+    <h3>App Review</h3>
+    <div class="field"><div class="field-head"><span class="label">Notes</span><button class="copy" data-copy="review">Kopyala</button></div><p class="value" id="review"></p></div>
+  </section>
+
+  <section id="p-iap" role="tabpanel" aria-labelledby="tab-iap" hidden>
+    <h2>Abonelikler ve ömür boyu</h2>
+    <p class="note">Temel fiyat USD; yalnızca Türkiye elle ayarlanır. Diğer ülkeler Apple'ın otomatik çevirisiyle kalır. Abonelik grubu: <span id="group"></span>.</p>
+    <div class="table-box"><table>
+      <thead><tr><th>Ürün ID</th><th>Tür</th><th>USD</th><th>Türkiye</th><th>Not</th></tr></thead>
+      <tbody id="iap-rows"></tbody>
+    </table></div>
+    <h3>Görünen ad ve açıklama</h3>
+    <div class="seg" id="iap-langs" aria-label="Dil"></div>
+    <div class="names" id="iap-names"></div>
+    <h3>Her ürün için inceleme bilgisi</h3>
+    <p class="note" id="iap-review"></p>
+  </section>
+
+  <section id="p-launch" role="tabpanel" aria-labelledby="tab-launch" hidden>
+    <h2>Yayın listesi</h2>
+    <p class="note">İşaretlerin yalnızca bu tarayıcıda saklanır.</p>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    <div id="steps" style="display: flex; flex-direction: column; gap: 12px"></div>
+  </section>
+</div>
+
+<script>
+const DATA = /*DATA*/null;
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v) } catch (e) { return d } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} }
+};
+const el = (tag, attrs = {}, text) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); if (text != null) n.textContent = text; return n };
+
+function copyText(btn, text) {
+  const done = () => { btn.textContent = 'Kopyalandı'; btn.classList.add('done'); setTimeout(() => { btn.textContent = 'Kopyala'; btn.classList.remove('done') }, 1400) };
+  const fallback = () => { const box = btn.closest('.field, .fact, td')?.querySelector('.value, span, code'); if (box) { const r = document.createRange(); r.selectNodeContents(box); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Seçildi, ⌘C' } };
+  try { navigator.clipboard.writeText(text).then(done, fallback) } catch (e) { fallback() }
+}
+
+/* Tabs */
+const tabs = [...document.querySelectorAll('.tab')];
+function showTab(id) {
+  tabs.forEach(t => { const on = t.id === id; t.setAttribute('aria-selected', on); document.getElementById(t.getAttribute('aria-controls')).hidden = !on });
+  store.set('lemha-tab', id);
+}
+tabs.forEach(t => t.addEventListener('click', () => showTab(t.id)));
+
+/* Store page */
+let lang = store.get('lemha-lang', 'tr');
+function renderLangButtons(box, current, onPick) {
+  box.replaceChildren(...DATA.langs.map(l => { const b = el('button', { 'aria-pressed': l.code === current }, l.label); b.addEventListener('click', () => onPick(l.code)); return b }));
+}
+function renderStore() {
+  renderLangButtons(document.getElementById('langs'), lang, c => { lang = c; store.set('lemha-lang', c); renderStore() });
+  const L = DATA.langs.find(l => l.code === lang);
+  document.getElementById('fields').replaceChildren(...L.fields.map(f => {
+    const box = el('div', { class: 'field' });
+    const head = el('div', { class: 'field-head' });
+    const chars = [...f.value].length, bytes = new TextEncoder().encode(f.value).length;
+    const over = chars > f.limit || (f.id === 'keywords' && bytes > 100);
+    head.append(el('span', { class: 'label' }, f.label),
+      el('span', { class: 'count' + (over ? ' over' : '') }, `${chars} / ${f.limit}` + (f.id === 'keywords' ? ` · ${bytes} bayt` : '')));
+    const btn = el('button', { class: 'copy' }, 'Kopyala'); btn.addEventListener('click', () => copyText(btn, f.value)); head.append(btn);
+    box.append(head, el('p', { class: 'value', dir: L.dir, lang: L.code }, f.value));
+    return box;
+  }));
+}
+document.getElementById('facts').replaceChildren(...[...DATA.urls, ...DATA.facts].map(f => {
+  const box = el('div', { class: 'fact' }); box.append(el('b', {}, f.label), el('span', {}, f.value)); return box }));
+document.getElementById('privacy').textContent = DATA.privacy;
+document.getElementById('review').textContent = DATA.review;
+document.querySelector('[data-copy="review"]').addEventListener('click', e => copyText(e.currentTarget, DATA.review));
+
+/* Purchases */
+document.getElementById('group').textContent = DATA.iap.group;
+document.getElementById('iap-review').textContent = DATA.iap.review;
+document.getElementById('iap-rows').replaceChildren(...DATA.iap.rows.map(r => {
+  const tr = el('tr');
+  const idCell = el('td'); const code = el('code', {}, r.id); const b = el('button', { class: 'copy', style: 'margin-inline-start: 8px' }, 'Kopyala'); b.addEventListener('click', () => copyText(b, r.id)); idCell.append(code, b);
+  const tryCell = el('td'); tryCell.append(el('span', { class: 'price-tr' }, '₺' + r.try));
+  tr.append(idCell, el('td', {}, r.type), el('td', { class: 'mono' }, '$' + r.usd), tryCell, el('td', {}, r.notes));
+  return tr;
+}));
+let iapLang = lang;
+function renderIapNames() {
+  renderLangButtons(document.getElementById('iap-langs'), iapLang, c => { iapLang = c; renderIapNames() });
+  const L = DATA.langs.find(l => l.code === iapLang);
+  document.getElementById('iap-names').replaceChildren(...(DATA.iap.names[iapLang] || []).map(n => {
+    const box = el('div', { class: 'field' });
+    box.append(el('h3', {}, n.plan));
+    for (const [label, value, limit] of [['Görünen ad', n.name, 30], ['Açıklama', n.desc, 45]]) {
+      const head = el('div', { class: 'field-head' });
+      const len = [...value].length;
+      head.append(el('span', { class: 'label' }, label), el('span', { class: 'count' + (len > limit ? ' over' : '') }, `${len} / ${limit}`));
+      const btn = el('button', { class: 'copy' }, 'Kopyala'); btn.addEventListener('click', () => copyText(btn, value)); head.append(btn);
+      box.append(head, el('p', { class: 'value', dir: L.dir, lang: L.code }, value));
+    }
+    return box;
+  }));
+}
+
+/* Launch checklist */
+const checks = store.get('lemha-checks', {});
+function renderSteps() {
+  let total = 0, done = 0;
+  document.getElementById('steps').replaceChildren(...DATA.steps.map((s, si) => {
+    const box = el('div', { class: 'step' });
+    const head = el('div', { class: 'step-head' });
+    const ids = s.items.map((_, ii) => `s${si}i${ii}`);
+    const stepDone = s.items.filter((it, ii) => checks[ids[ii]] ?? it.done).length;
+    total += s.items.length; done += stepDone;
+    head.append(el('h3', {}, s.title));
+    if (s.items.length) head.append(el('span', { class: 'count' }, `${stepDone} / ${s.items.length}`));
+    box.append(head);
+    s.notes.forEach(n => { const p = el('p'); p.innerHTML = n; box.append(p) });
+    s.items.forEach((it, ii) => {
+      const row = el('div', { class: 'check' });
+      const input = el('input', { type: 'checkbox', id: ids[ii] });
+      input.checked = checks[ids[ii]] ?? it.done;
+      input.addEventListener('change', () => { checks[ids[ii]] = input.checked; store.set('lemha-checks', checks); renderSteps(); document.getElementById(ids[ii])?.focus() });
+      const label = el('label', { for: ids[ii] }); label.innerHTML = it.html;
+      row.append(input, label); box.append(row);
+    });
+    return box;
+  }));
+  document.getElementById('bar').style.width = total ? (100 * done / total) + '%' : '0';
+}
+
+renderStore(); renderIapNames(); renderSteps();
+showTab(store.get('lemha-tab', 'tab-store'));
+</script>

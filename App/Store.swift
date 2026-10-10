@@ -5,10 +5,12 @@ import WidgetKit
 /// into the App Group so the widget can read them.
 @MainActor
 final class Store: ObservableObject {
+    enum PurchaseOutcome { case purchased, cancelled, pending, failed }
+
     static let monthlyID = "com.ajans.lemha.premium.monthly"
     static let yearlyID = "com.ajans.lemha.premium.yearly"
     static let lifetimeID = "com.ajans.lemha.premium.lifetime"
-    static let productIDs = [monthlyID, yearlyID, lifetimeID]
+    static let productIDs = Entitlements.productIDs
 
     @Published private(set) var products: [Product] = []
     @Published private(set) var isPremium = Shared.isPremium
@@ -25,8 +27,9 @@ final class Store: ObservableObject {
             }
         }
         Task {
-            await loadProducts()
+            // Entitlements first: they work offline, while loading products can wait on the network.
             await refreshEntitlements()
+            await loadProducts()
         }
     }
 
@@ -43,47 +46,50 @@ final class Store: ObservableObject {
     }
 
     func refreshEntitlements() async {
-        var active = false
-        for await result in Transaction.currentEntitlements {
-            if case .verified(let transaction) = result,
-               Self.productIDs.contains(transaction.productID),
-               transaction.revocationDate == nil {
-                active = true
-            }
-        }
+        var (active, until) = await Entitlements.current()
         #if DEBUG
-        if Shared.defaults.bool(forKey: "debugPremium") { active = true }
+        if Shared.defaults.bool(forKey: "debugPremium") { active = true; until = nil }
         #endif
         #if TESTER_PREMIUM
         // TestFlight builds carry a sandbox receipt; App Store installs do not.
-        if Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt" { active = true }
+        if Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt" { active = true; until = nil }
         #endif
-        setPremium(active)
+        setPremium(active, until: until)
     }
 
-    /// Returns true when the purchase went through.
-    func purchase(_ product: Product) async -> Bool {
-        guard let result = try? await product.purchase() else { return false }
-        switch result {
-        case .success(.verified(let transaction)):
-            await transaction.finish()
-            await refreshEntitlements()
-            return true
-        default:
-            return false
+    func purchase(_ product: Product) async -> PurchaseOutcome {
+        do {
+            switch try await product.purchase() {
+            case .success(.verified(let transaction)):
+                await transaction.finish()
+                await refreshEntitlements()
+                return .purchased
+            case .success(.unverified):
+                return .failed
+            case .pending:
+                return .pending
+            case .userCancelled:
+                return .cancelled
+            @unknown default:
+                return .failed
+            }
+        } catch {
+            return .failed
         }
     }
 
-    func restore() async {
+    /// Returns whether Premium is active afterwards.
+    func restore() async -> Bool {
         try? await AppStore.sync()
         await refreshEntitlements()
+        return isPremium
     }
 
-    private func setPremium(_ value: Bool) {
-        guard value != isPremium || value != Shared.isPremium else { return }
+    private func setPremium(_ value: Bool, until: Date?) {
+        let changed = value != isPremium || value != Shared.isPremium || until != Entitlements.storedExpiry
+        Entitlements.save(active: value, until: until)
         isPremium = value
-        Shared.defaults.set(value, forKey: Shared.Key.premium)
-        WidgetCenter.shared.reloadAllTimelines()
+        if changed { WidgetCenter.shared.reloadAllTimelines() }
     }
 
     #if DEBUG
@@ -97,5 +103,5 @@ final class Store: ObservableObject {
 enum Links {
     /// Apple's standard EULA.
     static let terms = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
-    static let privacy = URL(string: "https://berkegenckaya.github.io/lemha-legal/")!
+    static let privacy = URL(string: "https://berkegenckaya.github.io/lemha-legal/privacy/")!
 }

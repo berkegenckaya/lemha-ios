@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 struct ItemCard: View {
@@ -6,6 +7,7 @@ struct ItemCard: View {
     var caption: String? = nil
     var showTafsir = false
     @EnvironmentObject private var favorites: Favorites
+    @Environment(\.requestReview) private var requestReview
     @State private var shareImage: Image?
     @State private var tafsirOpen = false
     @State private var fridaySheet = false
@@ -48,7 +50,10 @@ struct ItemCard: View {
             }
 
             HStack(spacing: 8) {
-                Button { favorites.toggle(item.id) } label: {
+                Button {
+                    favorites.toggle(item.id)
+                    if favorites.contains(item.id), ReviewPrompt.noteFavoriteAdded(total: favorites.ids.count) { requestReview() }
+                } label: {
                     Image(systemName: favorites.contains(item.id) ? "heart.fill" : "heart")
                         .frame(width: 44, height: 44)
                 }
@@ -138,6 +143,7 @@ struct DetailSheet: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { dismiss() } label: { Image(systemName: "xmark.circle.fill") }
                         .foregroundStyle(Color.lemhaMuted)
+                        .accessibilityLabel(L10n.t("close", language))
                 }
             }
         }

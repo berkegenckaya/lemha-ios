@@ -361,7 +361,7 @@
   "type": "verse",
   "arabic": "وَمَا بِكُم مِّن نِّعْمَةٍۢ فَمِنَ ٱللَّهِ ۖ ثُمَّ إِذَا مَسَّكُمُ ٱلضُّرُّ فَإِلَيْهِ تَجْـَٔرُونَ",
   "text": {
-   "tr": "Sizde nimet namına ne varsa hep Allah dandır. Sonra size sıkıntı dokununca Allah a feryad edersiniz.  ",
+   "tr": "Sizde nimet namına ne varsa hep Allah dandır. Sonra size sıkıntı dokununca Allah'a feryad edersiniz.",
    "en": "And whatever of comfort ye enjoy, it is from Allah. Then, when misfortune reacheth you, unto Him ye cry for help."
   },
   "source": {
@@ -2812,7 +2812,7 @@
  {
   "id": "q18_1",
   "type": "verse",
-  "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ٱلْحَمْدُ لِلَّهِ ٱلَّذِىٓ أَنزَلَ عَلَىٰ عَبْدِهِ ٱلْكِتَٰبَ وَلَمْ يَجْعَل لَّهُۥ عِوَجَا ۜ",
+  "arabic": "ٱلْحَمْدُ لِلَّهِ ٱلَّذِىٓ أَنزَلَ عَلَىٰ عَبْدِهِ ٱلْكِتَٰبَ وَلَمْ يَجْعَل لَّهُۥ عِوَجَا ۜ",
   "text": {
    "tr": "Hamd, o Allah'a mahsustur ki kulu (Muhammed'e) kitabı indirdi ve ona hiçbir eğrilik koymadı.",
    "en": "Praise be to Allah Who hath revealed the Scripture unto His slave, and hath not placed therein any crookedness,"
@@ -2983,6 +2983,2819 @@
   },
   "tags": [
    "friday"
+  ]
+ },
+ {
+  "id": "q1_6",
+  "type": "verse",
+  "arabic": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+  "text": {
+   "tr": "Hidayet eyle bizi doğru yola,",
+   "en": "Show us the straight path,"
+  },
+  "source": {
+   "tr": "Fâtiha 1:6",
+   "en": "Al-Faatiha 1:6"
+  },
+  "grade": null,
+  "tags": [
+   "general",
+   "morning"
+  ]
+ },
+ {
+  "id": "q3_2",
+  "type": "verse",
+  "arabic": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ",
+  "text": {
+   "tr": "Allah, kendisinden başka tanrı olmayan, hayy ve kayyûmdur",
+   "en": "Allah! There is no god save Him, the Alive, the Eternal."
+  },
+  "source": {
+   "tr": "Âl-i İmrân 3:2",
+   "en": "Aal-i-Imraan 3:2"
+  },
+  "grade": null,
+  "tags": [
+   "general",
+   "morning",
+   "anxiety"
+  ]
+ },
+ {
+  "id": "q11_4",
+  "type": "verse",
+  "arabic": "إِلَى ٱللَّهِ مَرْجِعُكُمْ ۖ وَهُوَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌ",
+  "text": {
+   "tr": "Dönüşünüz yalnızca Allah'adır. O'nun da herşeye gücü yeter.",
+   "en": "Unto Allah is your return, and He is Able to do all things."
+  },
+  "source": {
+   "tr": "Hûd 11:4",
+   "en": "Hud 11:4"
+  },
+  "grade": null,
+  "tags": [
+   "grief",
+   "anxiety"
+  ]
+ },
+ {
+  "id": "q15_97",
+  "type": "verse",
+  "arabic": "وَلَقَدْ نَعْلَمُ أَنَّكَ يَضِيقُ صَدْرُكَ بِمَا يَقُولُونَ",
+  "text": {
+   "tr": "Gerçekten biliriz ki, onların söylediklerine göğsün daralıyor.",
+   "en": "Well know We that thy bosom is oppressed by what they say,"
+  },
+  "source": {
+   "tr": "Hicr 15:97",
+   "en": "Al-Hijr 15:97"
+  },
+  "grade": null,
+  "tags": [
+   "anxiety",
+   "patience"
+  ]
+ },
+ {
+  "id": "q15_99",
+  "type": "verse",
+  "arabic": "وَٱعْبُدْ رَبَّكَ حَتَّىٰ يَأْتِيَكَ ٱلْيَقِينُ",
+  "text": {
+   "tr": "Ve sana ölüm gelinceye kadar Rabbine ibadet et.",
+   "en": "And serve thy Lord till the Inevitable cometh unto thee."
+  },
+  "source": {
+   "tr": "Hicr 15:99",
+   "en": "Al-Hijr 15:99"
+  },
+  "grade": null,
+  "tags": [
+   "patience"
+  ]
+ },
+ {
+  "id": "q20_35",
+  "type": "verse",
+  "arabic": "إِنَّكَ كُنتَ بِنَا بَصِيرًۭا",
+  "text": {
+   "tr": "Şüphe yok ki sen bizi görüp duruyorsun.",
+   "en": "Lo! Thou art ever Seeing us."
+  },
+  "source": {
+   "tr": "Tâhâ 20:35",
+   "en": "Taa-Haa 20:35"
+  },
+  "grade": null,
+  "tags": [
+   "anxiety",
+   "illness"
+  ]
+ },
+ {
+  "id": "q21_69",
+  "type": "verse",
+  "arabic": "قُلْنَا يَٰنَارُ كُونِى بَرْدًۭا وَسَلَٰمًا عَلَىٰٓ إِبْرَٰهِيمَ",
+  "text": {
+   "tr": "Biz: \"Ey ateş! İbrahim'e karşı serin ve zararsız ol\" dedik.",
+   "en": "We said: O fire, be coolness and peace for Abraham,"
+  },
+  "source": {
+   "tr": "Enbiyâ 21:69",
+   "en": "Al-Anbiyaa 21:69"
+  },
+  "grade": null,
+  "tags": [
+   "anxiety",
+   "hope",
+   "illness"
+  ]
+ },
+ {
+  "id": "q21_107",
+  "type": "verse",
+  "arabic": "وَمَآ أَرْسَلْنَٰكَ إِلَّا رَحْمَةًۭ لِّلْعَٰلَمِينَ",
+  "text": {
+   "tr": "(Ey Muhammed!) biz seni ancak âlemlere rahmet olarak gönderdik.",
+   "en": "We sent thee not save as a mercy for the peoples."
+  },
+  "source": {
+   "tr": "Enbiyâ 21:107",
+   "en": "Al-Anbiyaa 21:107"
+  },
+  "grade": null,
+  "tags": [
+   "general"
+  ]
+ },
+ {
+  "id": "q23_1",
+  "type": "verse",
+  "arabic": "قَدْ أَفْلَحَ ٱلْمُؤْمِنُونَ",
+  "text": {
+   "tr": "Gerçekten müminler kurtuluşa ermiştir,",
+   "en": "Successful indeed are the believers"
+  },
+  "source": {
+   "tr": "Mü'minûn 23:1",
+   "en": "Al-Muminoon 23:1"
+  },
+  "grade": null,
+  "tags": [
+   "morning",
+   "knowledge"
+  ]
+ },
+ {
+  "id": "q23_94",
+  "type": "verse",
+  "arabic": "رَبِّ فَلَا تَجْعَلْنِى فِى ٱلْقَوْمِ ٱلظَّٰلِمِينَ",
+  "text": {
+   "tr": "Bu durumda beni, o zalimler topluluğunda bulundurma, Rabbim!",
+   "en": "My Lord! then set me not among the wrongdoing folk."
+  },
+  "source": {
+   "tr": "Mü'minûn 23:94",
+   "en": "Al-Muminoon 23:94"
+  },
+  "grade": null,
+  "tags": [
+   "evening",
+   "forgiveness"
+  ]
+ },
+ {
+  "id": "q26_78",
+  "type": "verse",
+  "arabic": "ٱلَّذِى خَلَقَنِى فَهُوَ يَهْدِينِ",
+  "text": {
+   "tr": "\"O ki, beni yaratan ve bana doğru yolu gösterendir,\"",
+   "en": "Who created me, and He doth guide me,"
+  },
+  "source": {
+   "tr": "Şuarâ 26:78",
+   "en": "Ash-Shu'araa 26:78"
+  },
+  "grade": null,
+  "tags": [
+   "knowledge",
+   "illness",
+   "morning"
+  ]
+ },
+ {
+  "id": "q26_79",
+  "type": "verse",
+  "arabic": "وَٱلَّذِى هُوَ يُطْعِمُنِى وَيَسْقِينِ",
+  "text": {
+   "tr": "\"Beni yediren, içirendir,\"",
+   "en": "And Who feedeth me and watereth me."
+  },
+  "source": {
+   "tr": "Şuarâ 26:79",
+   "en": "Ash-Shu'araa 26:79"
+  },
+  "grade": null,
+  "tags": [
+   "provision",
+   "illness",
+   "gratitude"
+  ]
+ },
+ {
+  "id": "q26_217",
+  "type": "verse",
+  "arabic": "وَتَوَكَّلْ عَلَى ٱلْعَزِيزِ ٱلرَّحِيمِ",
+  "text": {
+   "tr": "Sen O, mutlak galip ve engin merhamet sahibine güvenip dayan.",
+   "en": "And put thy trust in the Mighty, the Merciful."
+  },
+  "source": {
+   "tr": "Şuarâ 26:217",
+   "en": "Ash-Shu'araa 26:217"
+  },
+  "grade": null,
+  "tags": [
+   "anxiety",
+   "illness"
+  ]
+ },
+ {
+  "id": "q26_218",
+  "type": "verse",
+  "arabic": "ٱلَّذِى يَرَىٰكَ حِينَ تَقُومُ",
+  "text": {
+   "tr": "O ki, (gece namaza) kalktığın zaman seni görüyor.",
+   "en": "Who seeth thee when thou standest up (to pray)"
+  },
+  "source": {
+   "tr": "Şuarâ 26:218",
+   "en": "Ash-Shu'araa 26:218"
+  },
+  "grade": null,
+  "tags": [
+   "evening",
+   "vigil"
+  ]
+ },
+ {
+  "id": "q27_77",
+  "type": "verse",
+  "arabic": "وَإِنَّهُۥ لَهُدًۭى وَرَحْمَةٌۭ لِّلْمُؤْمِنِينَ",
+  "text": {
+   "tr": "Ve o, müminler için gerçekten bir hidayet rehberi ve rahmettir.",
+   "en": "And lo! it is a guidance and a mercy for believers."
+  },
+  "source": {
+   "tr": "Neml 27:77",
+   "en": "An-Naml 27:77"
+  },
+  "grade": null,
+  "tags": [
+   "knowledge",
+   "quran"
+  ]
+ },
+ {
+  "id": "q36_58",
+  "type": "verse",
+  "arabic": "سَلَٰمٌۭ قَوْلًۭا مِّن رَّبٍّۢ رَّحِيمٍۢ",
+  "text": {
+   "tr": "(Onlara) Rahîm olan Rab'den \"selâm\" sözü vardır.",
+   "en": "The word from a Merciful Lord (for them) is: Peace!"
+  },
+  "source": {
+   "tr": "Yâsîn 36:58",
+   "en": "Yaseen 36:58"
+  },
+  "grade": null,
+  "tags": [
+   "hope",
+   "grief",
+   "illness"
+  ]
+ },
+ {
+  "id": "q37_99",
+  "type": "verse",
+  "arabic": "وَقَالَ إِنِّى ذَاهِبٌ إِلَىٰ رَبِّى سَيَهْدِينِ",
+  "text": {
+   "tr": "Bir de dedi ki: \"Ben Rabbime gidiyorum, o bana yolunu gösterir.\"",
+   "en": "And he said: Lo! I am going unto my Lord Who will guide me."
+  },
+  "source": {
+   "tr": "Sâffât 37:99",
+   "en": "As-Saaffaat 37:99"
+  },
+  "grade": null,
+  "tags": [
+   "hope"
+  ]
+ },
+ {
+  "id": "q37_100",
+  "type": "verse",
+  "arabic": "رَبِّ هَبْ لِى مِنَ ٱلصَّٰلِحِينَ",
+  "text": {
+   "tr": "\"Ey Rabbim! Bana salihlerden (bir oğul) ihsan et!\"",
+   "en": "My Lord! Vouchsafe me of the righteous."
+  },
+  "source": {
+   "tr": "Sâffât 37:100",
+   "en": "As-Saaffaat 37:100"
+  },
+  "grade": null,
+  "tags": [
+   "family"
+  ]
+ },
+ {
+  "id": "q37_182",
+  "type": "verse",
+  "arabic": "وَٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+  "text": {
+   "tr": "Hamd, âlemlerin Rabbi Allah'a mahsustur.",
+   "en": "And praise be to Allah, Lord of the Worlds!"
+  },
+  "source": {
+   "tr": "Sâffât 37:182",
+   "en": "As-Saaffaat 37:182"
+  },
+  "grade": null,
+  "tags": [
+   "gratitude",
+   "evening"
+  ]
+ },
+ {
+  "id": "q44_51",
+  "type": "verse",
+  "arabic": "إِنَّ ٱلْمُتَّقِينَ فِى مَقَامٍ أَمِينٍۢ",
+  "text": {
+   "tr": "Şüphesiz ki kötülükten sakınanlar güvenli bir makamdadırlar.",
+   "en": "Lo! those who kept their duty will be in a place secured."
+  },
+  "source": {
+   "tr": "Duhân 44:51",
+   "en": "Ad-Dukhaan 44:51"
+  },
+  "grade": null,
+  "tags": [
+   "hope"
+  ]
+ },
+ {
+  "id": "q51_17",
+  "type": "verse",
+  "arabic": "كَانُوا۟ قَلِيلًۭا مِّنَ ٱلَّيْلِ مَا يَهْجَعُونَ",
+  "text": {
+   "tr": "Onlar geceleyin pek az uyurlardı.",
+   "en": "They used to sleep but little of the night,"
+  },
+  "source": {
+   "tr": "Zâriyât 51:17",
+   "en": "Adh-Dhaariyat 51:17"
+  },
+  "grade": null,
+  "tags": [
+   "evening",
+   "vigil"
+  ]
+ },
+ {
+  "id": "q51_18",
+  "type": "verse",
+  "arabic": "وَبِٱلْأَسْحَارِ هُمْ يَسْتَغْفِرُونَ",
+  "text": {
+   "tr": "Onlar seher vakitlerinde Allah'tan bağışlanma dilerlerdi.",
+   "en": "And ere the dawning of each day would seek forgiveness,"
+  },
+  "source": {
+   "tr": "Zâriyât 51:18",
+   "en": "Adh-Dhaariyat 51:18"
+  },
+  "grade": null,
+  "tags": [
+   "forgiveness",
+   "morning",
+   "vigil"
+  ]
+ },
+ {
+  "id": "q53_40",
+  "type": "verse",
+  "arabic": "وَأَنَّ سَعْيَهُۥ سَوْفَ يُرَىٰ",
+  "text": {
+   "tr": "Ve çalışması da yakında görülecektir.",
+   "en": "And that his effort will be seen."
+  },
+  "source": {
+   "tr": "Necm 53:40",
+   "en": "An-Najm 53:40"
+  },
+  "grade": null,
+  "tags": [
+   "patience",
+   "knowledge"
+  ]
+ },
+ {
+  "id": "q53_43",
+  "type": "verse",
+  "arabic": "وَأَنَّهُۥ هُوَ أَضْحَكَ وَأَبْكَىٰ",
+  "text": {
+   "tr": "Doğrusu güldüren de ağlatan da O'dur.",
+   "en": "And that He it is who maketh laugh, and maketh weep,"
+  },
+  "source": {
+   "tr": "Necm 53:43",
+   "en": "An-Najm 53:43"
+  },
+  "grade": null,
+  "tags": [
+   "grief"
+  ]
+ },
+ {
+  "id": "q53_48",
+  "type": "verse",
+  "arabic": "وَأَنَّهُۥ هُوَ أَغْنَىٰ وَأَقْنَىٰ",
+  "text": {
+   "tr": "Şüphesiz zengin eden de sermaye veren de O'dur.",
+   "en": "And that He it is Who enricheth and contenteth;"
+  },
+  "source": {
+   "tr": "Necm 53:48",
+   "en": "An-Najm 53:48"
+  },
+  "grade": null,
+  "tags": [
+   "provision"
+  ]
+ },
+ {
+  "id": "q54_49",
+  "type": "verse",
+  "arabic": "إِنَّا كُلَّ شَىْءٍ خَلَقْنَٰهُ بِقَدَرٍۢ",
+  "text": {
+   "tr": "Haberiniz olsun ki, biz her şeyi bir kadere göre yarattık.",
+   "en": "Lo! We have created every thing by measure."
+  },
+  "source": {
+   "tr": "Kamer 54:49",
+   "en": "Al-Qamar 54:49"
+  },
+  "grade": null,
+  "tags": [
+   "anxiety"
+  ]
+ },
+ {
+  "id": "q55_4",
+  "type": "verse",
+  "arabic": "عَلَّمَهُ ٱلْبَيَانَ",
+  "text": {
+   "tr": "Ona beyanı öğretti.",
+   "en": "He hath taught him utterance."
+  },
+  "source": {
+   "tr": "Rahmân 55:4",
+   "en": "Ar-Rahmaan 55:4"
+  },
+  "grade": null,
+  "tags": [
+   "knowledge",
+   "gratitude"
+  ]
+ },
+ {
+  "id": "q55_60",
+  "type": "verse",
+  "arabic": "هَلْ جَزَآءُ ٱلْإِحْسَٰنِ إِلَّا ٱلْإِحْسَٰنُ",
+  "text": {
+   "tr": "İyiliğin karşılığı, yalnız iyilik değil midir?",
+   "en": "Is the reward of goodness aught save goodness?"
+  },
+  "source": {
+   "tr": "Rahmân 55:60",
+   "en": "Ar-Rahmaan 55:60"
+  },
+  "grade": null,
+  "tags": [
+   "family",
+   "general"
+  ]
+ },
+ {
+  "id": "q55_78",
+  "type": "verse",
+  "arabic": "تَبَٰرَكَ ٱسْمُ رَبِّكَ ذِى ٱلْجَلَٰلِ وَٱلْإِكْرَامِ",
+  "text": {
+   "tr": "Büyüklük ve ikram sahibi Rabbinin adı ne yücedir!",
+   "en": "Blessed be the name of thy Lord, Mighty and glorious!"
+  },
+  "source": {
+   "tr": "Rahmân 55:78",
+   "en": "Ar-Rahmaan 55:78"
+  },
+  "grade": null,
+  "tags": [
+   "gratitude",
+   "evening"
+  ]
+ },
+ {
+  "id": "q61_2",
+  "type": "verse",
+  "arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لِمَ تَقُولُونَ مَا لَا تَفْعَلُونَ",
+  "text": {
+   "tr": "Ey iman edenler! Yapmayacağınız şeyi niçin söylüyorsunuz?",
+   "en": "O ye who believe! Why say ye that which ye do not?"
+  },
+  "source": {
+   "tr": "Saf 61:2",
+   "en": "As-Saff 61:2"
+  },
+  "grade": null,
+  "tags": [
+   "knowledge"
+  ]
+ },
+ {
+  "id": "q69_52",
+  "type": "verse",
+  "arabic": "فَسَبِّحْ بِٱسْمِ رَبِّكَ ٱلْعَظِيمِ",
+  "text": {
+   "tr": "O halde, haydi tesbih et Rabbinin yüce ismiyle",
+   "en": "So glorify the name of thy Tremendous Lord."
+  },
+  "source": {
+   "tr": "Hâkka 69:52",
+   "en": "Al-Haaqqa 69:52"
+  },
+  "grade": null,
+  "tags": [
+   "evening"
+  ]
+ },
+ {
+  "id": "q73_2",
+  "type": "verse",
+  "arabic": "قُمِ ٱلَّيْلَ إِلَّا قَلِيلًۭا",
+  "text": {
+   "tr": "Gecenin birazı hariç olmak üzere geceleyin kalk (namaz kıl).",
+   "en": "Keep vigil the night long, save a little -"
+  },
+  "source": {
+   "tr": "Müzzemmil 73:2",
+   "en": "Al-Muzzammil 73:2"
+  },
+  "grade": null,
+  "tags": [
+   "vigil",
+   "evening"
+  ]
+ },
+ {
+  "id": "q74_3",
+  "type": "verse",
+  "arabic": "وَرَبَّكَ فَكَبِّرْ",
+  "text": {
+   "tr": "Sadece Rabbini yücelt.",
+   "en": "Thy Lord magnify,"
+  },
+  "source": {
+   "tr": "Müddessir 74:3",
+   "en": "Al-Muddaththir 74:3"
+  },
+  "grade": null,
+  "tags": [
+   "morning"
+  ]
+ },
+ {
+  "id": "q74_7",
+  "type": "verse",
+  "arabic": "وَلِرَبِّكَ فَٱصْبِرْ",
+  "text": {
+   "tr": "Rabbin için sabret.",
+   "en": "For the sake of thy Lord, be patient!"
+  },
+  "source": {
+   "tr": "Müddessir 74:7",
+   "en": "Al-Muddaththir 74:7"
+  },
+  "grade": null,
+  "tags": [
+   "patience"
+  ]
+ },
+ {
+  "id": "q74_38",
+  "type": "verse",
+  "arabic": "كُلُّ نَفْسٍۭ بِمَا كَسَبَتْ رَهِينَةٌ",
+  "text": {
+   "tr": "Her nefis kendi kazancına bağlıdır.",
+   "en": "Every soul is a pledge for its own deeds;"
+  },
+  "source": {
+   "tr": "Müddessir 74:38",
+   "en": "Al-Muddaththir 74:38"
+  },
+  "grade": null,
+  "tags": [
+   "general"
+  ]
+ },
+ {
+  "id": "q78_9",
+  "type": "verse",
+  "arabic": "وَجَعَلْنَا نَوْمَكُمْ سُبَاتًۭا",
+  "text": {
+   "tr": "Uykunuzu bir dinlenme yaptık.",
+   "en": "And have appointed your sleep for repose,"
+  },
+  "source": {
+   "tr": "Nebe' 78:9",
+   "en": "An-Naba 78:9"
+  },
+  "grade": null,
+  "tags": [
+   "evening"
+  ]
+ },
+ {
+  "id": "q78_10",
+  "type": "verse",
+  "arabic": "وَجَعَلْنَا ٱلَّيْلَ لِبَاسًۭا",
+  "text": {
+   "tr": "Geceyi bir örtü yaptık.",
+   "en": "And have appointed the night as a cloak,"
+  },
+  "source": {
+   "tr": "Nebe' 78:10",
+   "en": "An-Naba 78:10"
+  },
+  "grade": null,
+  "tags": [
+   "evening"
+  ]
+ },
+ {
+  "id": "q78_11",
+  "type": "verse",
+  "arabic": "وَجَعَلْنَا ٱلنَّهَارَ مَعَاشًۭا",
+  "text": {
+   "tr": "Gündüzü de bir geçim zamanı yaptık.",
+   "en": "And have appointed the day for livelihood."
+  },
+  "source": {
+   "tr": "Nebe' 78:11",
+   "en": "An-Naba 78:11"
+  },
+  "grade": null,
+  "tags": [
+   "morning",
+   "provision"
+  ]
+ },
+ {
+  "id": "q80_24",
+  "type": "verse",
+  "arabic": "فَلْيَنظُرِ ٱلْإِنسَٰنُ إِلَىٰ طَعَامِهِۦٓ",
+  "text": {
+   "tr": "Bir de o insan yiyeceğine baksın.",
+   "en": "Let man consider his food:"
+  },
+  "source": {
+   "tr": "Abese 80:24",
+   "en": "Abasa 80:24"
+  },
+  "grade": null,
+  "tags": [
+   "gratitude",
+   "provision"
+  ]
+ },
+ {
+  "id": "q85_14",
+  "type": "verse",
+  "arabic": "وَهُوَ ٱلْغَفُورُ ٱلْوَدُودُ",
+  "text": {
+   "tr": "Bununla beraber çok bağışlayandır, çok sevendir.",
+   "en": "And He is the Forgiving, the Loving,"
+  },
+  "source": {
+   "tr": "Bürûc 85:14",
+   "en": "Al-Burooj 85:14"
+  },
+  "grade": null,
+  "tags": [
+   "forgiveness",
+   "hope"
+  ]
+ },
+ {
+  "id": "q85_16",
+  "type": "verse",
+  "arabic": "فَعَّالٌۭ لِّمَا يُرِيدُ",
+  "text": {
+   "tr": "Dilediğini yapandır.",
+   "en": "Doer of what He will."
+  },
+  "source": {
+   "tr": "Bürûc 85:16",
+   "en": "Al-Burooj 85:16"
+  },
+  "grade": null,
+  "tags": [
+   "anxiety"
+  ]
+ },
+ {
+  "id": "q86_4",
+  "type": "verse",
+  "arabic": "إِن كُلُّ نَفْسٍۢ لَّمَّا عَلَيْهَا حَافِظٌۭ",
+  "text": {
+   "tr": "Hiçbir nefis yoktur ki başında bir denetleyici bulunmasın.",
+   "en": "No human soul but hath a guardian over it."
+  },
+  "source": {
+   "tr": "Târık 86:4",
+   "en": "At-Taariq 86:4"
+  },
+  "grade": null,
+  "tags": [
+   "anxiety"
+  ]
+ },
+ {
+  "id": "q87_1",
+  "type": "verse",
+  "arabic": "سَبِّحِ ٱسْمَ رَبِّكَ ٱلْأَعْلَى",
+  "text": {
+   "tr": "Rabbinin yüce adını tesbih et.",
+   "en": "Praise the name of thy Lord the Most High,"
+  },
+  "source": {
+   "tr": "A'lâ 87:1",
+   "en": "Al-A'laa 87:1"
+  },
+  "grade": null,
+  "tags": [
+   "morning",
+   "gratitude"
+  ]
+ },
+ {
+  "id": "q87_8",
+  "type": "verse",
+  "arabic": "وَنُيَسِّرُكَ لِلْيُسْرَىٰ",
+  "text": {
+   "tr": "Seni en kolay yola muvaffak kılacağız.",
+   "en": "And We shall ease thy way unto the state of ease."
+  },
+  "source": {
+   "tr": "A'lâ 87:8",
+   "en": "Al-A'laa 87:8"
+  },
+  "grade": null,
+  "tags": [
+   "hope",
+   "illness"
+  ]
+ },
+ {
+  "id": "q87_14",
+  "type": "verse",
+  "arabic": "قَدْ أَفْلَحَ مَن تَزَكَّىٰ",
+  "text": {
+   "tr": "Doğrusu felah buldu (günahtan) temizlenen.",
+   "en": "He is successful who groweth,"
+  },
+  "source": {
+   "tr": "A'lâ 87:14",
+   "en": "Al-A'laa 87:14"
+  },
+  "grade": null,
+  "tags": [
+   "forgiveness",
+   "charity"
+  ]
+ },
+ {
+  "id": "q88_17",
+  "type": "verse",
+  "arabic": "أَفَلَا يَنظُرُونَ إِلَى ٱلْإِبِلِ كَيْفَ خُلِقَتْ",
+  "text": {
+   "tr": "Bakmıyorlar mı o develere, nasıl yaratılmış?",
+   "en": "Will they not regard the camels, how they are created?"
+  },
+  "source": {
+   "tr": "Gâşiye 88:17",
+   "en": "Al-Ghaashiya 88:17"
+  },
+  "grade": null,
+  "tags": [
+   "knowledge"
+  ]
+ },
+ {
+  "id": "q89_14",
+  "type": "verse",
+  "arabic": "إِنَّ رَبَّكَ لَبِٱلْمِرْصَادِ",
+  "text": {
+   "tr": "Kuşkusuz Rabbin her an gözetlemededir.",
+   "en": "Lo! thy Lord is ever watchful."
+  },
+  "source": {
+   "tr": "Fecr 89:14",
+   "en": "Al-Fajr 89:14"
+  },
+  "grade": null,
+  "tags": [
+   "anxiety"
+  ]
+ },
+ {
+  "id": "q89_30",
+  "type": "verse",
+  "arabic": "وَٱدْخُلِى جَنَّتِى",
+  "text": {
+   "tr": "Cennetime gir.",
+   "en": "Enter thou My Garden!"
+  },
+  "source": {
+   "tr": "Fecr 89:30",
+   "en": "Al-Fajr 89:30"
+  },
+  "grade": null,
+  "tags": [
+   "hope",
+   "grief"
+  ]
+ },
+ {
+  "id": "q91_9",
+  "type": "verse",
+  "arabic": "قَدْ أَفْلَحَ مَن زَكَّىٰهَا",
+  "text": {
+   "tr": "Elbette nefsini temizleyip parlatan kurtulmuştur.",
+   "en": "He is indeed successful who causeth it to grow,"
+  },
+  "source": {
+   "tr": "Şems 91:9",
+   "en": "Ash-Shams 91:9"
+  },
+  "grade": null,
+  "tags": [
+   "forgiveness",
+   "knowledge"
+  ]
+ },
+ {
+  "id": "q92_7",
+  "type": "verse",
+  "arabic": "فَسَنُيَسِّرُهُۥ لِلْيُسْرَىٰ",
+  "text": {
+   "tr": "Biz onu en kolay yola muvaffak kılacağız.",
+   "en": "Surely We will ease his way unto the state of ease."
+  },
+  "source": {
+   "tr": "Leyl 92:7",
+   "en": "Al-Lail 92:7"
+  },
+  "grade": null,
+  "tags": [
+   "hope",
+   "illness",
+   "charity"
+  ]
+ },
+ {
+  "id": "q93_1",
+  "type": "verse",
+  "arabic": "وَٱلضُّحَىٰ",
+  "text": {
+   "tr": "Andolsun kuşluk vaktine.",
+   "en": "By the morning hours"
+  },
+  "source": {
+   "tr": "Duhâ 93:1",
+   "en": "Ad-Dhuhaa 93:1"
+  },
+  "grade": null,
+  "tags": [
+   "morning"
+  ]
+ },
+ {
+  "id": "q93_6",
+  "type": "verse",
+  "arabic": "أَلَمْ يَجِدْكَ يَتِيمًۭا فَـَٔاوَىٰ",
+  "text": {
+   "tr": "O seni yetim bulup da barındırmadı mı?",
+   "en": "Did He not find thee an orphan and protect (thee)?"
+  },
+  "source": {
+   "tr": "Duhâ 93:6",
+   "en": "Ad-Dhuhaa 93:6"
+  },
+  "grade": null,
+  "tags": [
+   "grief",
+   "hope",
+   "family"
+  ]
+ },
+ {
+  "id": "q93_7",
+  "type": "verse",
+  "arabic": "وَوَجَدَكَ ضَآلًّۭا فَهَدَىٰ",
+  "text": {
+   "tr": "Seni yol bilmez bulup yola iletmedi mi?",
+   "en": "Did He not find thee wandering and direct (thee)?"
+  },
+  "source": {
+   "tr": "Duhâ 93:7",
+   "en": "Ad-Dhuhaa 93:7"
+  },
+  "grade": null,
+  "tags": [
+   "hope",
+   "knowledge"
+  ]
+ },
+ {
+  "id": "q93_8",
+  "type": "verse",
+  "arabic": "وَوَجَدَكَ عَآئِلًۭا فَأَغْنَىٰ",
+  "text": {
+   "tr": "Seni yoksul bulup zengin etmedi mi?",
+   "en": "Did He not find thee destitute and enrich (thee)?"
+  },
+  "source": {
+   "tr": "Duhâ 93:8",
+   "en": "Ad-Dhuhaa 93:8"
+  },
+  "grade": null,
+  "tags": [
+   "provision"
+  ]
+ },
+ {
+  "id": "q93_9",
+  "type": "verse",
+  "arabic": "فَأَمَّا ٱلْيَتِيمَ فَلَا تَقْهَرْ",
+  "text": {
+   "tr": "Öyleyse sakın yetimi ezme.",
+   "en": "Therefor the orphan oppress not,"
+  },
+  "source": {
+   "tr": "Duhâ 93:9",
+   "en": "Ad-Dhuhaa 93:9"
+  },
+  "grade": null,
+  "tags": [
+   "family",
+   "charity"
+  ]
+ },
+ {
+  "id": "q93_10",
+  "type": "verse",
+  "arabic": "وَأَمَّا ٱلسَّآئِلَ فَلَا تَنْهَرْ",
+  "text": {
+   "tr": "Dilenciyi de azarlama.",
+   "en": "Therefor the beggar drive not away,"
+  },
+  "source": {
+   "tr": "Duhâ 93:10",
+   "en": "Ad-Dhuhaa 93:10"
+  },
+  "grade": null,
+  "tags": [
+   "charity",
+   "provision"
+  ]
+ },
+ {
+  "id": "q94_1",
+  "type": "verse",
+  "arabic": "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ",
+  "text": {
+   "tr": "Biz senin için (mutluluğun) göğsünü açmadık mı?",
+   "en": "Have We not caused thy bosom to dilate,"
+  },
+  "source": {
+   "tr": "İnşirah 94:1",
+   "en": "Ash-Sharh 94:1"
+  },
+  "grade": null,
+  "tags": [
+   "anxiety"
+  ]
+ },
+ {
+  "id": "q94_2",
+  "type": "verse",
+  "arabic": "وَوَضَعْنَا عَنكَ وِزْرَكَ",
+  "text": {
+   "tr": "Senden yükünü indirmedik mi?",
+   "en": "And eased thee of the burden"
+  },
+  "source": {
+   "tr": "İnşirah 94:2",
+   "en": "Ash-Sharh 94:2"
+  },
+  "grade": null,
+  "tags": [
+   "anxiety",
+   "illness"
+  ]
+ },
+ {
+  "id": "q95_4",
+  "type": "verse",
+  "arabic": "لَقَدْ خَلَقْنَا ٱلْإِنسَٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍۢ",
+  "text": {
+   "tr": "Biz insanı en güzel biçimde yarattık.",
+   "en": "Surely We created man of the best stature"
+  },
+  "source": {
+   "tr": "Tîn 95:4",
+   "en": "At-Tin 95:4"
+  },
+  "grade": null,
+  "tags": [
+   "gratitude"
+  ]
+ },
+ {
+  "id": "q95_8",
+  "type": "verse",
+  "arabic": "أَلَيْسَ ٱللَّهُ بِأَحْكَمِ ٱلْحَٰكِمِينَ",
+  "text": {
+   "tr": "Allah, hakimlerin hakimi değil mi?",
+   "en": "Is not Allah the most conclusive of all judges?"
+  },
+  "source": {
+   "tr": "Tîn 95:8",
+   "en": "At-Tin 95:8"
+  },
+  "grade": null,
+  "tags": [
+   "patience"
+  ]
+ },
+ {
+  "id": "q96_8",
+  "type": "verse",
+  "arabic": "إِنَّ إِلَىٰ رَبِّكَ ٱلرُّجْعَىٰٓ",
+  "text": {
+   "tr": "Muhakkak ki dönüş mutlaka Rabbinedir.",
+   "en": "Lo! unto thy Lord is the return."
+  },
+  "source": {
+   "tr": "Alak 96:8",
+   "en": "Al-Alaq 96:8"
+  },
+  "grade": null,
+  "tags": [
+   "grief"
+  ]
+ },
+ {
+  "id": "q96_14",
+  "type": "verse",
+  "arabic": "أَلَمْ يَعْلَم بِأَنَّ ٱللَّهَ يَرَىٰ",
+  "text": {
+   "tr": "O adam, Allah'ın kendini gördüğünü hiç bilmiyor mu?",
+   "en": "Is he then unaware that Allah seeth?"
+  },
+  "source": {
+   "tr": "Alak 96:14",
+   "en": "Al-Alaq 96:14"
+  },
+  "grade": null,
+  "tags": [
+   "anxiety"
+  ]
+ },
+ {
+  "id": "q99_7",
+  "type": "verse",
+  "arabic": "فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًۭا يَرَهُۥ",
+  "text": {
+   "tr": "Her kim zerre kadar hayır işlemişse onu görecektir.",
+   "en": "And whoso doeth good an atom's weight will see it then,"
+  },
+  "source": {
+   "tr": "Zilzâl 99:7",
+   "en": "Az-Zalzala 99:7"
+  },
+  "grade": null,
+  "tags": [
+   "general",
+   "morning"
+  ]
+ },
+ {
+  "id": "q99_8",
+  "type": "verse",
+  "arabic": "وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍۢ شَرًّۭا يَرَهُۥ",
+  "text": {
+   "tr": "Her kim, zerre kadar şer işlemişse onu görecektir.",
+   "en": "And whoso doeth ill an atom's weight will see it then."
+  },
+  "source": {
+   "tr": "Zilzâl 99:8",
+   "en": "Az-Zalzala 99:8"
+  },
+  "grade": null,
+  "tags": [
+   "evening"
+  ]
+ },
+ {
+  "id": "q102_1",
+  "type": "verse",
+  "arabic": "أَلْهَىٰكُمُ ٱلتَّكَاثُرُ",
+  "text": {
+   "tr": "Çoklukla övünmek, sizi kabirlere varıncaya kadar oyaladı.",
+   "en": "Rivalry in worldly increase distracteth you"
+  },
+  "source": {
+   "tr": "Tekâsür 102:1",
+   "en": "At-Takaathur 102:1"
+  },
+  "grade": null,
+  "tags": [
+   "provision",
+   "evening"
+  ]
+ },
+ {
+  "id": "q108_1",
+  "type": "verse",
+  "arabic": "إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ",
+  "text": {
+   "tr": "Muhakkak biz sana Kevser'i verdik.",
+   "en": "Lo! We have given thee Abundance;"
+  },
+  "source": {
+   "tr": "Kevser 108:1",
+   "en": "Al-Kawthar 108:1"
+  },
+  "grade": null,
+  "tags": [
+   "gratitude"
+  ]
+ },
+ {
+  "id": "q112_3",
+  "type": "verse",
+  "arabic": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+  "text": {
+   "tr": "Doğurmadı ve doğurulmadı",
+   "en": "He begetteth not nor was begotten."
+  },
+  "source": {
+   "tr": "İhlâs 112:3",
+   "en": "Al-Ikhlaas 112:3"
+  },
+  "grade": null,
+  "tags": [
+   "general"
+  ]
+ },
+ {
+  "id": "q112_4",
+  "type": "verse",
+  "arabic": "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
+  "text": {
+   "tr": "O'na bir denk de olmadı.",
+   "en": "And there is none comparable unto Him."
+  },
+  "source": {
+   "tr": "İhlâs 112:4",
+   "en": "Al-Ikhlaas 112:4"
+  },
+  "grade": null,
+  "tags": [
+   "general"
+  ]
+ },
+ {
+  "id": "q113_5",
+  "type": "verse",
+  "arabic": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+  "text": {
+   "tr": "Ve hased ettiği zaman hasetçinin şerrinden.",
+   "en": "And from the evil of the envier when he envieth."
+  },
+  "source": {
+   "tr": "Felak 113:5",
+   "en": "Al-Falaq 113:5"
+  },
+  "grade": null,
+  "tags": [
+   "evening",
+   "anxiety"
+  ]
+ },
+ {
+  "id": "q1_5",
+  "type": "verse",
+  "arabic": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+  "text": {
+   "tr": "Ancak sana ederiz kulluğu, ibadeti ve ancak senden dileriz yardımı, inayeti. (Ya Rab!).",
+   "en": "Thee (alone) we worship; Thee (alone) we ask for help."
+  },
+  "source": {
+   "tr": "Fâtiha 1:5",
+   "en": "Al-Faatiha 1:5"
+  },
+  "grade": null,
+  "tags": [
+   "general",
+   "morning"
+  ]
+ },
+ {
+  "id": "q2_2",
+  "type": "verse",
+  "arabic": "ذَٰلِكَ ٱلْكِتَٰبُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًۭى لِّلْمُتَّقِينَ",
+  "text": {
+   "tr": "İşte o kitap, bunda şüphe yok, müttakiler (kötülükten korunacaklar) için hidayettir.",
+   "en": "This is the Scripture whereof there is no doubt, a guidance unto those who ward off (evil)."
+  },
+  "source": {
+   "tr": "Bakara 2:2",
+   "en": "Al-Baqara 2:2"
+  },
+  "grade": null,
+  "tags": [
+   "knowledge",
+   "quran"
+  ]
+ },
+ {
+  "id": "q2_43",
+  "type": "verse",
+  "arabic": "وَأَقِيمُوا۟ ٱلصَّلَوٰةَ وَءَاتُوا۟ ٱلزَّكَوٰةَ وَٱرْكَعُوا۟ مَعَ ٱلرَّٰكِعِينَ",
+  "text": {
+   "tr": "Hem namazı dosdoğru kılın, zekatı verin, rükû edenlerle birlikte siz de rükû edin.",
+   "en": "Establish worship, pay the poor-due, and bow your heads with those who bow (in worship)."
+  },
+  "source": {
+   "tr": "Bakara 2:43",
+   "en": "Al-Baqara 2:43"
+  },
+  "grade": null,
+  "tags": [
+   "charity",
+   "morning"
+  ]
+ },
+ {
+  "id": "q2_46",
+  "type": "verse",
+  "arabic": "ٱلَّذِينَ يَظُنُّونَ أَنَّهُم مُّلَٰقُوا۟ رَبِّهِمْ وَأَنَّهُمْ إِلَيْهِ رَٰجِعُونَ",
+  "text": {
+   "tr": "Onlar ki, Rablerine kavuşacaklarını ve gerçekten O'na döneceklerini bilirler.",
+   "en": "Who know that they will have to meet their Lord, and that unto Him they are returning."
+  },
+  "source": {
+   "tr": "Bakara 2:46",
+   "en": "Al-Baqara 2:46"
+  },
+  "grade": null,
+  "tags": [
+   "grief",
+   "evening"
+  ]
+ },
+ {
+  "id": "q2_163",
+  "type": "verse",
+  "arabic": "وَإِلَٰهُكُمْ إِلَٰهٌۭ وَٰحِدٌۭ ۖ لَّآ إِلَٰهَ إِلَّا هُوَ ٱلرَّحْمَٰنُ ٱلرَّحِيمُ",
+  "text": {
+   "tr": "Her halde hepinizin ilâhı, bir tek ilâhtır. Ondan başka bir ilâh yoktur. O Rahmân ve Rahîm'dir.",
+   "en": "Your Allah is One Allah; there is no Allah save Him, the Beneficent, the Merciful."
+  },
+  "source": {
+   "tr": "Bakara 2:163",
+   "en": "Al-Baqara 2:163"
+  },
+  "grade": null,
+  "tags": [
+   "general"
+  ]
+ },
+ {
+  "id": "q2_238",
+  "type": "verse",
+  "arabic": "حَٰفِظُوا۟ عَلَى ٱلصَّلَوَٰتِ وَٱلصَّلَوٰةِ ٱلْوُسْطَىٰ وَقُومُوا۟ لِلَّهِ قَٰنِتِينَ",
+  "text": {
+   "tr": "Namazlara ve orta namaza devam edin ve Allah için boyun eğerek kalkıp namaza durun.",
+   "en": "Be guardians of your prayers, and of the midmost prayer, and stand up with devotion to Allah."
+  },
+  "source": {
+   "tr": "Bakara 2:238",
+   "en": "Al-Baqara 2:238"
+  },
+  "grade": null,
+  "tags": [
+   "morning"
+  ]
+ },
+ {
+  "id": "q3_5",
+  "type": "verse",
+  "arabic": "إِنَّ ٱللَّهَ لَا يَخْفَىٰ عَلَيْهِ شَىْءٌۭ فِى ٱلْأَرْضِ وَلَا فِى ٱلسَّمَآءِ",
+  "text": {
+   "tr": "Şu da kesindir ki, ne yerde, ne de gökte hiçbir şey Allah'a gizli kalmaz.",
+   "en": "Lo! nothing in the earth or in the heavens is hidden from Allah."
+  },
+  "source": {
+   "tr": "Âl-i İmrân 3:5",
+   "en": "Aal-i-Imraan 3:5"
+  },
+  "grade": null,
+  "tags": [
+   "anxiety"
+  ]
+ },
+ {
+  "id": "q3_74",
+  "type": "verse",
+  "arabic": "يَخْتَصُّ بِرَحْمَتِهِۦ مَن يَشَآءُ ۗ وَٱللَّهُ ذُو ٱلْفَضْلِ ٱلْعَظِيمِ",
+  "text": {
+   "tr": "Rahmetini dilediğine tahsis eder. Allah, büyük lütuf ve kerem sahibidir.",
+   "en": "He selecteth for His mercy whom He will. Allah is of Infinite Bounty."
+  },
+  "source": {
+   "tr": "Âl-i İmrân 3:74",
+   "en": "Aal-i-Imraan 3:74"
+  },
+  "grade": null,
+  "tags": [
+   "provision",
+   "hope"
+  ]
+ },
+ {
+  "id": "q3_150",
+  "type": "verse",
+  "arabic": "بَلِ ٱللَّهُ مَوْلَىٰكُمْ ۖ وَهُوَ خَيْرُ ٱلنَّٰصِرِينَ",
+  "text": {
+   "tr": "Hayır! Sizin mevlanız Allah'tır. O, yardım edenlerin en hayırlısıdır.",
+   "en": "But Allah is your Protector, and He is the Best of Helpers."
+  },
+  "source": {
+   "tr": "Âl-i İmrân 3:150",
+   "en": "Aal-i-Imraan 3:150"
+  },
+  "grade": null,
+  "tags": [
+   "anxiety",
+   "hope"
+  ]
+ },
+ {
+  "id": "q6_103",
+  "type": "verse",
+  "arabic": "لَّا تُدْرِكُهُ ٱلْأَبْصَٰرُ وَهُوَ يُدْرِكُ ٱلْأَبْصَٰرَ ۖ وَهُوَ ٱللَّطِيفُ ٱلْخَبِيرُ",
+  "text": {
+   "tr": "Gözler onu göremez, O ise bütün gözleri görür; O, lütuf sahibidir, her şeyden haberlidir.",
+   "en": "Vision comprehendeth Him not, but He comprehendeth (all) vision. He is the Subtile, the Aware."
+  },
+  "source": {
+   "tr": "En'âm 6:103",
+   "en": "Al-An'aam 6:103"
+  },
+  "grade": null,
+  "tags": [
+   "general"
+  ]
+ },
+ {
+  "id": "q7_55",
+  "type": "verse",
+  "arabic": "ٱدْعُوا۟ رَبَّكُمْ تَضَرُّعًۭا وَخُفْيَةً ۚ إِنَّهُۥ لَا يُحِبُّ ٱلْمُعْتَدِينَ",
+  "text": {
+   "tr": "Rabbinize yalvara yalvara ve gizlice dua edin. Çünkü O, haddi aşanları sevmez.",
+   "en": "(O mankind!) Call upon your Lord humbly and in secret. Lo! He loveth not aggressors."
+  },
+  "source": {
+   "tr": "A'râf 7:55",
+   "en": "Al-A'raaf 7:55"
+  },
+  "grade": null,
+  "tags": [
+   "evening"
+  ]
+ },
+ {
+  "id": "q7_196",
+  "type": "verse",
+  "arabic": "إِنَّ وَلِۦِّىَ ٱللَّهُ ٱلَّذِى نَزَّلَ ٱلْكِتَٰبَ ۖ وَهُوَ يَتَوَلَّى ٱلصَّٰلِحِينَ",
+  "text": {
+   "tr": "\"Zira benim velim, o kitabı indiren Allah'tır. Ve O, salih kullarına sahip çıkar.\"",
+   "en": "Lo! my Protecting Friend is Allah Who revealeth the Scripture. He befriendeth the righteous."
+  },
+  "source": {
+   "tr": "A'râf 7:196",
+   "en": "Al-A'raaf 7:196"
+  },
+  "grade": null,
+  "tags": [
+   "anxiety"
+  ]
+ },
+ {
+  "id": "q7_199",
+  "type": "verse",
+  "arabic": "خُذِ ٱلْعَفْوَ وَأْمُرْ بِٱلْعُرْفِ وَأَعْرِضْ عَنِ ٱلْجَٰهِلِينَ",
+  "text": {
+   "tr": "Sen yine de affa sarıl, iyiliği emret ve cahillerden yüz çevir.",
+   "en": "Keep to forgiveness (O Muhammad), and enjoin kindness, and turn away from the ignorant."
+  },
+  "source": {
+   "tr": "A'râf 7:199",
+   "en": "Al-A'raaf 7:199"
+  },
+  "grade": null,
+  "tags": [
+   "family",
+   "patience"
+  ]
+ },
+ {
+  "id": "q7_204",
+  "type": "verse",
+  "arabic": "وَإِذَا قُرِئَ ٱلْقُرْءَانُ فَٱسْتَمِعُوا۟ لَهُۥ وَأَنصِتُوا۟ لَعَلَّكُمْ تُرْحَمُونَ",
+  "text": {
+   "tr": "Kur'ân okunduğu zaman, hemen susup onu dinleyin, umulur ki, rahmete nâil olursunuz.",
+   "en": "And when the Qur'an is recited, give ear to it and pay heed, that ye may obtain mercy."
+  },
+  "source": {
+   "tr": "A'râf 7:204",
+   "en": "Al-A'raaf 7:204"
+  },
+  "grade": null,
+  "tags": [
+   "quran",
+   "knowledge"
+  ]
+ },
+ {
+  "id": "q8_64",
+  "type": "verse",
+  "arabic": "يَٰٓأَيُّهَا ٱلنَّبِىُّ حَسْبُكَ ٱللَّهُ وَمَنِ ٱتَّبَعَكَ مِنَ ٱلْمُؤْمِنِينَ",
+  "text": {
+   "tr": "Ey Peygamber! Sana Allah yetişir, arkandan gelen müminlerle beraber.",
+   "en": "O Prophet! Allah is Sufficient for thee and those who follow thee of the believers."
+  },
+  "source": {
+   "tr": "Enfâl 8:64",
+   "en": "Al-Anfaal 8:64"
+  },
+  "grade": null,
+  "tags": [
+   "anxiety"
+  ]
+ },
+ {
+  "id": "q9_119",
+  "type": "verse",
+  "arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَكُونُوا۟ مَعَ ٱلصَّٰدِقِينَ",
+  "text": {
+   "tr": "Ey iman edenler! Allah'dan korkun ve doğrularla beraber olun.",
+   "en": "O ye who believe! Be careful of your duty to Allah, and be with the truthful."
+  },
+  "source": {
+   "tr": "Tevbe 9:119",
+   "en": "At-Tawba 9:119"
+  },
+  "grade": null,
+  "tags": [
+   "general"
+  ]
+ },
+ {
+  "id": "q10_56",
+  "type": "verse",
+  "arabic": "هُوَ يُحْىِۦ وَيُمِيتُ وَإِلَيْهِ تُرْجَعُونَ",
+  "text": {
+   "tr": "O, hem can veren, hem can alandır. Ve hepiniz O'na döndürülüp götürüleceksiniz.",
+   "en": "He quickeneth and giveth death, and unto Him ye will be returned."
+  },
+  "source": {
+   "tr": "Yûnus 10:56",
+   "en": "Yunus 10:56"
+  },
+  "grade": null,
+  "tags": [
+   "grief"
+  ]
+ },
+ {
+  "id": "q12_2",
+  "type": "verse",
+  "arabic": "إِنَّآ أَنزَلْنَٰهُ قُرْءَٰنًا عَرَبِيًّۭا لَّعَلَّكُمْ تَعْقِلُونَ",
+  "text": {
+   "tr": "Muhakkak ki, biz onu anlayasınız diye Arapça bir kitap olarak indirdik.",
+   "en": "Lo! We have revealed it, a Lecture in Arabic, that ye may understand."
+  },
+  "source": {
+   "tr": "Yûsuf 12:2",
+   "en": "Yusuf 12:2"
+  },
+  "grade": null,
+  "tags": [
+   "quran",
+   "knowledge"
+  ]
+ },
+ {
+  "id": "q15_9",
+  "type": "verse",
+  "arabic": "إِنَّا نَحْنُ نَزَّلْنَا ٱلذِّكْرَ وَإِنَّا لَهُۥ لَحَٰفِظُونَ",
+  "text": {
+   "tr": "Hiç şüphe yok ki, Kur'ân'ı biz indirdik, elbette onu yine biz koruyacağız.",
+   "en": "Lo! We, even We, reveal the Reminder, and lo! We verily are its Guardian."
+  },
+  "source": {
+   "tr": "Hicr 15:9",
+   "en": "Al-Hijr 15:9"
+  },
+  "grade": null,
+  "tags": [
+   "quran"
+  ]
+ },
+ {
+  "id": "q15_87",
+  "type": "verse",
+  "arabic": "وَلَقَدْ ءَاتَيْنَٰكَ سَبْعًۭا مِّنَ ٱلْمَثَانِى وَٱلْقُرْءَانَ ٱلْعَظِيمَ",
+  "text": {
+   "tr": "Andolsun ki, biz sana tekrarlanan yedi âyeti (Fatihayı) ve yüce Kur'ân'ı verdik.",
+   "en": "We have given thee seven of the oft-repeated (verses) and the great Qur'an."
+  },
+  "source": {
+   "tr": "Hicr 15:87",
+   "en": "Al-Hijr 15:87"
+  },
+  "grade": null,
+  "tags": [
+   "quran",
+   "gratitude"
+  ]
+ },
+ {
+  "id": "q15_98",
+  "type": "verse",
+  "arabic": "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَكُن مِّنَ ٱلسَّٰجِدِينَ",
+  "text": {
+   "tr": "O halde Rabbini hamd ile tesbih et. Ve secde edenlerden ol.",
+   "en": "But hymn the praise of thy Lord, and be of those who make prostration (unto Him)."
+  },
+  "source": {
+   "tr": "Hicr 15:98",
+   "en": "Al-Hijr 15:98"
+  },
+  "grade": null,
+  "tags": [
+   "evening",
+   "anxiety"
+  ]
+ },
+ {
+  "id": "q16_19",
+  "type": "verse",
+  "arabic": "وَٱللَّهُ يَعْلَمُ مَا تُسِرُّونَ وَمَا تُعْلِنُونَ",
+  "text": {
+   "tr": "Allah, gizlediğinizi de açıkladığınızı da bilir.",
+   "en": "And Allah knoweth that which ye keep hidden and that which ye proclaim."
+  },
+  "source": {
+   "tr": "Nahl 16:19",
+   "en": "An-Nahl 16:19"
+  },
+  "grade": null,
+  "tags": [
+   "anxiety"
+  ]
+ },
+ {
+  "id": "q16_42",
+  "type": "verse",
+  "arabic": "ٱلَّذِينَ صَبَرُوا۟ وَعَلَىٰ رَبِّهِمْ يَتَوَكَّلُونَ",
+  "text": {
+   "tr": "O Muhacirler, müşriklerin eziyetlerine sabredenler ve Rablerine tevekkül edenlerdir.",
+   "en": "Such as are steadfast and put their trust in Allah."
+  },
+  "source": {
+   "tr": "Nahl 16:42",
+   "en": "An-Nahl 16:42"
+  },
+  "grade": null,
+  "tags": [
+   "patience"
+  ]
+ },
+ {
+  "id": "q16_98",
+  "type": "verse",
+  "arabic": "فَإِذَا قَرَأْتَ ٱلْقُرْءَانَ فَٱسْتَعِذْ بِٱللَّهِ مِنَ ٱلشَّيْطَٰنِ ٱلرَّجِيمِ",
+  "text": {
+   "tr": "Şimdi Kur'ân okumak istediğin zaman önce o kovulmuş şeytandan Allah'a sığın.",
+   "en": "And when thou recitest the Qur'an, seek refuge in Allah from Satan the outcast."
+  },
+  "source": {
+   "tr": "Nahl 16:98",
+   "en": "An-Nahl 16:98"
+  },
+  "grade": null,
+  "tags": [
+   "quran"
+  ]
+ },
+ {
+  "id": "q16_99",
+  "type": "verse",
+  "arabic": "إِنَّهُۥ لَيْسَ لَهُۥ سُلْطَٰنٌ عَلَى ٱلَّذِينَ ءَامَنُوا۟ وَعَلَىٰ رَبِّهِمْ يَتَوَكَّلُونَ",
+  "text": {
+   "tr": "Şüphesiz ki iman edip de Rablerine tevekkül edenler üzerinde o şeytanın hiçbir nüfuzu yoktur.",
+   "en": "Lo! he hath no power over those who believe and put trust in their Lord."
+  },
+  "source": {
+   "tr": "Nahl 16:99",
+   "en": "An-Nahl 16:99"
+  },
+  "grade": null,
+  "tags": [
+   "anxiety"
+  ]
+ },
+ {
+  "id": "q16_128",
+  "type": "verse",
+  "arabic": "إِنَّ ٱللَّهَ مَعَ ٱلَّذِينَ ٱتَّقَوا۟ وَّٱلَّذِينَ هُم مُّحْسِنُونَ",
+  "text": {
+   "tr": "Şüphesiz Allah, takva sahipleri ile ve iyilikte bulunanlarla beraberdir.",
+   "en": "Lo! Allah is with those who keep their duty unto Him and those who are doers of good."
+  },
+  "source": {
+   "tr": "Nahl 16:128",
+   "en": "An-Nahl 16:128"
+  },
+  "grade": null,
+  "tags": [
+   "general",
+   "morning"
+  ]
+ },
+ {
+  "id": "q17_108",
+  "type": "verse",
+  "arabic": "وَيَقُولُونَ سُبْحَٰنَ رَبِّنَآ إِن كَانَ وَعْدُ رَبِّنَا لَمَفْعُولًۭا",
+  "text": {
+   "tr": "Ve derler ki: Rabbimizi tenzih ederiz. Şüphesiz ki Rabbimizin vaadi gerçekleşir.",
+   "en": "Saying: Glory to our Lord! Verily the promise of our Lord must be fulfilled."
+  },
+  "source": {
+   "tr": "İsrâ 17:108",
+   "en": "Al-Israa 17:108"
+  },
+  "grade": null,
+  "tags": [
+   "gratitude"
+  ]
+ },
+ {
+  "id": "q19_96",
+  "type": "verse",
+  "arabic": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ سَيَجْعَلُ لَهُمُ ٱلرَّحْمَٰنُ وُدًّۭا",
+  "text": {
+   "tr": "İman edip, salih amel işleyenler var ya, Rahmân (olan Allah) onları (gönüllere) sevdirecektir.",
+   "en": "Lo! those who believe and do good works, the Beneficent will appoint for them love."
+  },
+  "source": {
+   "tr": "Meryem 19:96",
+   "en": "Maryam 19:96"
+  },
+  "grade": null,
+  "tags": [
+   "family",
+   "hope"
+  ]
+ },
+ {
+  "id": "q20_8",
+  "type": "verse",
+  "arabic": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ۖ لَهُ ٱلْأَسْمَآءُ ٱلْحُسْنَىٰ",
+  "text": {
+   "tr": "Allah O'dur ki, kendisinden başka hiçbir ilâh yoktur. En güzel isimler O'nundur.",
+   "en": "Allah! There is no Allah save Him. His are the most beautiful names."
+  },
+  "source": {
+   "tr": "Tâhâ 20:8",
+   "en": "Taa-Haa 20:8"
+  },
+  "grade": null,
+  "tags": [
+   "general"
+  ]
+ },
+ {
+  "id": "q20_44",
+  "type": "verse",
+  "arabic": "فَقُولَا لَهُۥ قَوْلًۭا لَّيِّنًۭا لَّعَلَّهُۥ يَتَذَكَّرُ أَوْ يَخْشَىٰ",
+  "text": {
+   "tr": "Varın da ona yumuşak söz söyleyin; olur ki, öğüt dinler, yahut korkar.",
+   "en": "And speak unto him a gentle word, that peradventure he may heed or fear."
+  },
+  "source": {
+   "tr": "Tâhâ 20:44",
+   "en": "Taa-Haa 20:44"
+  },
+  "grade": null,
+  "tags": [
+   "family",
+   "patience"
+  ]
+ },
+ {
+  "id": "q20_50",
+  "type": "verse",
+  "arabic": "قَالَ رَبُّنَا ٱلَّذِىٓ أَعْطَىٰ كُلَّ شَىْءٍ خَلْقَهُۥ ثُمَّ هَدَىٰ",
+  "text": {
+   "tr": "Musa: \"Bizim Rabbimiz her şeye şeklini veren, sonra da yolunu gösterendir.\" dedi.",
+   "en": "He said: Our Lord is He Who gave unto everything its nature, then guided it aright."
+  },
+  "source": {
+   "tr": "Tâhâ 20:50",
+   "en": "Taa-Haa 20:50"
+  },
+  "grade": null,
+  "tags": [
+   "knowledge"
+  ]
+ },
+ {
+  "id": "q20_68",
+  "type": "verse",
+  "arabic": "قُلْنَا لَا تَخَفْ إِنَّكَ أَنتَ ٱلْأَعْلَىٰ",
+  "text": {
+   "tr": "Biz dedik ki: \"Korkma, çünkü sen muhakkak üstünsün (galib geleceksin).\"",
+   "en": "We said: Fear not! Lo! thou art the higher."
+  },
+  "source": {
+   "tr": "Tâhâ 20:68",
+   "en": "Taa-Haa 20:68"
+  },
+  "grade": null,
+  "tags": [
+   "anxiety"
+  ]
+ },
+ {
+  "id": "q23_61",
+  "type": "verse",
+  "arabic": "أُو۟لَٰٓئِكَ يُسَٰرِعُونَ فِى ٱلْخَيْرَٰتِ وَهُمْ لَهَا سَٰبِقُونَ",
+  "text": {
+   "tr": "İşte onlar, iyiliklere koşuşurlar ve iyilik için yarışırlar.",
+   "en": "These race for the good things, and they shall win them in the race."
+  },
+  "source": {
+   "tr": "Mü'minûn 23:61",
+   "en": "Al-Muminoon 23:61"
+  },
+  "grade": null,
+  "tags": [
+   "morning"
+  ]
+ },
+ {
+  "id": "q23_97",
+  "type": "verse",
+  "arabic": "وَقُل رَّبِّ أَعُوذُ بِكَ مِنْ هَمَزَٰتِ ٱلشَّيَٰطِينِ",
+  "text": {
+   "tr": "Ve de ki: Rabbim! Şeytanların kışkırtmalarından sana sığınırım!",
+   "en": "And say: My Lord! I seek refuge in Thee from suggestions of the evil ones,"
+  },
+  "source": {
+   "tr": "Mü'minûn 23:97",
+   "en": "Al-Muminoon 23:97"
+  },
+  "grade": null,
+  "tags": [
+   "anxiety",
+   "evening"
+  ]
+ },
+ {
+  "id": "q23_118",
+  "type": "verse",
+  "arabic": "وَقُل رَّبِّ ٱغْفِرْ وَٱرْحَمْ وَأَنتَ خَيْرُ ٱلرَّٰحِمِينَ",
+  "text": {
+   "tr": "Resulüm! De ki: \"Rabbim, bağışla ve merhamet et! Sen merhametlilerin en iyisisin.\"",
+   "en": "And (O Muhammad) say: My Lord! Forgive and have mercy, for Thou art Best of all who show mercy."
+  },
+  "source": {
+   "tr": "Mü'minûn 23:118",
+   "en": "Al-Muminoon 23:118"
+  },
+  "grade": null,
+  "tags": [
+   "forgiveness",
+   "evening"
+  ]
+ },
+ {
+  "id": "q25_64",
+  "type": "verse",
+  "arabic": "وَٱلَّذِينَ يَبِيتُونَ لِرَبِّهِمْ سُجَّدًۭا وَقِيَٰمًۭا",
+  "text": {
+   "tr": "Ve onlar ki, Rablerine secdeler ve kıyamlar ederek yatarlar.",
+   "en": "And who spend the night before their Lord, prostrate and standing,"
+  },
+  "source": {
+   "tr": "Furkân 25:64",
+   "en": "Al-Furqaan 25:64"
+  },
+  "grade": null,
+  "tags": [
+   "vigil",
+   "evening"
+  ]
+ },
+ {
+  "id": "q26_7",
+  "type": "verse",
+  "arabic": "أَوَلَمْ يَرَوْا۟ إِلَى ٱلْأَرْضِ كَمْ أَنۢبَتْنَا فِيهَا مِن كُلِّ زَوْجٍۢ كَرِيمٍ",
+  "text": {
+   "tr": "Yeryüzüne bir bakmadılar mı? Biz orada her güzel çiftten nice bitkiler yetiştirmişiz.",
+   "en": "Have they not seen the earth, how much of every fruitful kind We make to grow therein?"
+  },
+  "source": {
+   "tr": "Şuarâ 26:7",
+   "en": "Ash-Shu'araa 26:7"
+  },
+  "grade": null,
+  "tags": [
+   "gratitude"
+  ]
+ },
+ {
+  "id": "q26_82",
+  "type": "verse",
+  "arabic": "وَٱلَّذِىٓ أَطْمَعُ أَن يَغْفِرَ لِى خَطِيٓـَٔتِى يَوْمَ ٱلدِّينِ",
+  "text": {
+   "tr": "\"Ve hesap günü, hatamı bağışlayacağını umduğumdur.\"",
+   "en": "And Who, I ardently hope, will forgive me my sin on the Day of Judgment."
+  },
+  "source": {
+   "tr": "Şuarâ 26:82",
+   "en": "Ash-Shu'araa 26:82"
+  },
+  "grade": null,
+  "tags": [
+   "forgiveness",
+   "hope"
+  ]
+ },
+ {
+  "id": "q26_83",
+  "type": "verse",
+  "arabic": "رَبِّ هَبْ لِى حُكْمًۭا وَأَلْحِقْنِى بِٱلصَّٰلِحِينَ",
+  "text": {
+   "tr": "\"Ya Rab! Bana hikmet (hüküm) ver ve beni iyiler (zümresin)e kat.\"",
+   "en": "My Lord! Vouchsafe me wisdom and unite me to the righteous."
+  },
+  "source": {
+   "tr": "Şuarâ 26:83",
+   "en": "Ash-Shu'araa 26:83"
+  },
+  "grade": null,
+  "tags": [
+   "knowledge"
+  ]
+ },
+ {
+  "id": "q26_89",
+  "type": "verse",
+  "arabic": "إِلَّا مَنْ أَتَى ٱللَّهَ بِقَلْبٍۢ سَلِيمٍۢ",
+  "text": {
+   "tr": "\"Ancak Allah'a temiz bir kalple gelenler o günde (kurtuluşa erer).\"",
+   "en": "Save him who bringeth unto Allah a whole heart."
+  },
+  "source": {
+   "tr": "Şuarâ 26:89",
+   "en": "Ash-Shu'araa 26:89"
+  },
+  "grade": null,
+  "tags": [
+   "general"
+  ]
+ },
+ {
+  "id": "q26_215",
+  "type": "verse",
+  "arabic": "وَٱخْفِضْ جَنَاحَكَ لِمَنِ ٱتَّبَعَكَ مِنَ ٱلْمُؤْمِنِينَ",
+  "text": {
+   "tr": "Ve sana uyan müminlere kanadını indir.",
+   "en": "And lower thy wing (in kindness) unto those believers who follow thee."
+  },
+  "source": {
+   "tr": "Şuarâ 26:215",
+   "en": "Ash-Shu'araa 26:215"
+  },
+  "grade": null,
+  "tags": [
+   "family"
+  ]
+ },
+ {
+  "id": "q27_26",
+  "type": "verse",
+  "arabic": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ رَبُّ ٱلْعَرْشِ ٱلْعَظِيمِ ۩",
+  "text": {
+   "tr": "\"(Halbuki) O büyük Arş'ın sahibi olan Allah'tan başka tapılacak yoktur.\"",
+   "en": "Allah; there is no Allah save Him, the Lord of the Tremendous Throne."
+  },
+  "source": {
+   "tr": "Neml 27:26",
+   "en": "An-Naml 27:26"
+  },
+  "grade": null,
+  "tags": [
+   "general"
+  ]
+ },
+ {
+  "id": "q27_73",
+  "type": "verse",
+  "arabic": "وَإِنَّ رَبَّكَ لَذُو فَضْلٍ عَلَى ٱلنَّاسِ وَلَٰكِنَّ أَكْثَرَهُمْ لَا يَشْكُرُونَ",
+  "text": {
+   "tr": "Şüphesiz Rabbin, insanlara karşı lütuf sahibidir; fakat insanların çoğu şükretmezler.",
+   "en": "Lo! thy Lord is full of bounty for mankind, but most of them do not give thanks."
+  },
+  "source": {
+   "tr": "Neml 27:73",
+   "en": "An-Naml 27:73"
+  },
+  "grade": null,
+  "tags": [
+   "gratitude"
+  ]
+ },
+ {
+  "id": "q27_79",
+  "type": "verse",
+  "arabic": "فَتَوَكَّلْ عَلَى ٱللَّهِ ۖ إِنَّكَ عَلَى ٱلْحَقِّ ٱلْمُبِينِ",
+  "text": {
+   "tr": "Ve o halde sen Allah'a güven. Çünkü sen, apaçık hakikatin üzerindesin.",
+   "en": "Therefor (O Muhammad) put thy trust in Allah, for thou (standest) on the plain Truth."
+  },
+  "source": {
+   "tr": "Neml 27:79",
+   "en": "An-Naml 27:79"
+  },
+  "grade": null,
+  "tags": [
+   "anxiety"
+  ]
+ },
+ {
+  "id": "q29_59",
+  "type": "verse",
+  "arabic": "ٱلَّذِينَ صَبَرُوا۟ وَعَلَىٰ رَبِّهِمْ يَتَوَكَّلُونَ",
+  "text": {
+   "tr": "Ki onlar, sabretmiş olup yalnız Rablerine güvenip dayanmaktadırlar.",
+   "en": "Who persevere, and put their trust in their Lord!"
+  },
+  "source": {
+   "tr": "Ankebût 29:59",
+   "en": "Al-Ankaboot 29:59"
+  },
+  "grade": null,
+  "tags": [
+   "patience"
+  ]
+ },
+ {
+  "id": "q30_6",
+  "type": "verse",
+  "arabic": "وَعْدَ ٱللَّهِ ۖ لَا يُخْلِفُ ٱللَّهُ وَعْدَهُۥ وَلَٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَعْلَمُونَ",
+  "text": {
+   "tr": "Allah'ın vaadi budur. Allah, vaadinden caymaz. Fakat insanların çoğu bilmezler.",
+   "en": "It is a promise of Allah. Allah faileth not His promise, but most of mankind know not."
+  },
+  "source": {
+   "tr": "Rûm 30:6",
+   "en": "Ar-Room 30:6"
+  },
+  "grade": null,
+  "tags": [
+   "hope"
+  ]
+ },
+ {
+  "id": "q32_7",
+  "type": "verse",
+  "arabic": "ٱلَّذِىٓ أَحْسَنَ كُلَّ شَىْءٍ خَلَقَهُۥ ۖ وَبَدَأَ خَلْقَ ٱلْإِنسَٰنِ مِن طِينٍۢ",
+  "text": {
+   "tr": "Yarattığı her şeyi güzel yaratan ve insanı yaratmaya bir çamurdan başlayan O'dur.",
+   "en": "Who made all things good which He created, and He began the creation of man from clay;"
+  },
+  "source": {
+   "tr": "Secde 32:7",
+   "en": "As-Sajda 32:7"
+  },
+  "grade": null,
+  "tags": [
+   "gratitude"
+  ]
+ },
+ {
+  "id": "q33_47",
+  "type": "verse",
+  "arabic": "وَبَشِّرِ ٱلْمُؤْمِنِينَ بِأَنَّ لَهُم مِّنَ ٱللَّهِ فَضْلًۭا كَبِيرًۭا",
+  "text": {
+   "tr": "Müminlere müjdele! Onlara Allah'tan bir mükafat vardır...",
+   "en": "And announce unto the believers the good tidings that they will have great bounty from Allah."
+  },
+  "source": {
+   "tr": "Ahzâb 33:47",
+   "en": "Al-Ahzaab 33:47"
+  },
+  "grade": null,
+  "tags": [
+   "hope"
+  ]
+ },
+ {
+  "id": "q33_70",
+  "type": "verse",
+  "arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَقُولُوا۟ قَوْلًۭا سَدِيدًۭا",
+  "text": {
+   "tr": "Ey iman edenler! Allah'tan korkun ve sağlam söz söyleyin,",
+   "en": "O ye who believe! Guard your duty to Allah, and speak words straight to the point;"
+  },
+  "source": {
+   "tr": "Ahzâb 33:70",
+   "en": "Al-Ahzaab 33:70"
+  },
+  "grade": null,
+  "tags": [
+   "knowledge",
+   "family"
+  ]
+ },
+ {
+  "id": "q36_82",
+  "type": "verse",
+  "arabic": "إِنَّمَآ أَمْرُهُۥٓ إِذَآ أَرَادَ شَيْـًٔا أَن يَقُولَ لَهُۥ كُن فَيَكُونُ",
+  "text": {
+   "tr": "O'nun emri, bir şeyi dileyince ona sadece \"Ol!\" demektir. O da hemen oluverir.",
+   "en": "But His command, when He intendeth a thing, is only that He saith unto it: Be! and it is."
+  },
+  "source": {
+   "tr": "Yâsîn 36:82",
+   "en": "Yaseen 36:82"
+  },
+  "grade": null,
+  "tags": [
+   "general",
+   "anxiety"
+  ]
+ },
+ {
+  "id": "q39_62",
+  "type": "verse",
+  "arabic": "ٱللَّهُ خَٰلِقُ كُلِّ شَىْءٍۢ ۖ وَهُوَ عَلَىٰ كُلِّ شَىْءٍۢ وَكِيلٌۭ",
+  "text": {
+   "tr": "Allah, her şeyin yaratıcısıdır. Her şey üzerine vekil de O'dur.",
+   "en": "Allah is Creator of all things, and He is Guardian over all things."
+  },
+  "source": {
+   "tr": "Zümer 39:62",
+   "en": "Az-Zumar 39:62"
+  },
+  "grade": null,
+  "tags": [
+   "anxiety"
+  ]
+ },
+ {
+  "id": "q41_8",
+  "type": "verse",
+  "arabic": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ لَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍۢ",
+  "text": {
+   "tr": "Şüphesiz ki, iman edip, salih amel işleyenler için de bitmez tükenmez bir mükafat vardır.",
+   "en": "Lo! as for those who believe and do good works, for them is a reward enduring."
+  },
+  "source": {
+   "tr": "Fussilet 41:8",
+   "en": "Fussilat 41:8"
+  },
+  "grade": null,
+  "tags": [
+   "hope"
+  ]
+ },
+ {
+  "id": "q43_43",
+  "type": "verse",
+  "arabic": "فَٱسْتَمْسِكْ بِٱلَّذِىٓ أُوحِىَ إِلَيْكَ ۖ إِنَّكَ عَلَىٰ صِرَٰطٍۢ مُّسْتَقِيمٍۢ",
+  "text": {
+   "tr": "Öyleyse sen, sana vahyedilen Kur'an'a sarıl. Şüphesiz ki sen doğru bir yol üzerindesin.",
+   "en": "So hold thou fast to that which is inspired in thee. Lo! thou art on a right path."
+  },
+  "source": {
+   "tr": "Zuhruf 43:43",
+   "en": "Az-Zukhruf 43:43"
+  },
+  "grade": null,
+  "tags": [
+   "patience"
+  ]
+ },
+ {
+  "id": "q43_67",
+  "type": "verse",
+  "arabic": "ٱلْأَخِلَّآءُ يَوْمَئِذٍۭ بَعْضُهُمْ لِبَعْضٍ عَدُوٌّ إِلَّا ٱلْمُتَّقِينَ",
+  "text": {
+   "tr": "O gün Allah'tan korkanlar hariç dost olanlar birbirlerine düşmandırlar.",
+   "en": "Friends on that day will be foes one to another, save those who kept their duty (to Allah)."
+  },
+  "source": {
+   "tr": "Zuhruf 43:67",
+   "en": "Az-Zukhruf 43:67"
+  },
+  "grade": null,
+  "tags": [
+   "family"
+  ]
+ },
+ {
+  "id": "q44_58",
+  "type": "verse",
+  "arabic": "فَإِنَّمَا يَسَّرْنَٰهُ بِلِسَانِكَ لَعَلَّهُمْ يَتَذَكَّرُونَ",
+  "text": {
+   "tr": "Biz Kur'ân'ı senin dilinle indirip kolaylaştırdık. Umulur ki onlar öğüt alırlar.",
+   "en": "And We have made (this Scripture) easy in thy language only that they may heed."
+  },
+  "source": {
+   "tr": "Duhân 44:58",
+   "en": "Ad-Dukhaan 44:58"
+  },
+  "grade": null,
+  "tags": [
+   "quran"
+  ]
+ },
+ {
+  "id": "q47_24",
+  "type": "verse",
+  "arabic": "أَفَلَا يَتَدَبَّرُونَ ٱلْقُرْءَانَ أَمْ عَلَىٰ قُلُوبٍ أَقْفَالُهَآ",
+  "text": {
+   "tr": "Onlar Kur'an'ı düşünmüyorlar mı? Yoksa kalplerinin üzerinde kilitleri mi var?",
+   "en": "Will they then not meditate on the Qur'an, or are there locks on the hearts?"
+  },
+  "source": {
+   "tr": "Muhammed 47:24",
+   "en": "Muhammad 47:24"
+  },
+  "grade": null,
+  "tags": [
+   "quran",
+   "knowledge"
+  ]
+ },
+ {
+  "id": "q50_35",
+  "type": "verse",
+  "arabic": "لَهُم مَّا يَشَآءُونَ فِيهَا وَلَدَيْنَا مَزِيدٌۭ",
+  "text": {
+   "tr": "Orada onlara ne isterlerse vardır. Katımızda daha fazlası da vardır.",
+   "en": "There they have all that they desire, and there is more with Us."
+  },
+  "source": {
+   "tr": "Kâf 50:35",
+   "en": "Qaaf 50:35"
+  },
+  "grade": null,
+  "tags": [
+   "hope"
+  ]
+ },
+ {
+  "id": "q51_19",
+  "type": "verse",
+  "arabic": "وَفِىٓ أَمْوَٰلِهِمْ حَقٌّۭ لِّلسَّآئِلِ وَٱلْمَحْرُومِ",
+  "text": {
+   "tr": "Onların mallarında isteyen ve istemeyen yoksullar için bir hak vardı.",
+   "en": "And in their wealth the beggar and the outcast had due share."
+  },
+  "source": {
+   "tr": "Zâriyât 51:19",
+   "en": "Adh-Dhaariyat 51:19"
+  },
+  "grade": null,
+  "tags": [
+   "charity",
+   "provision"
+  ]
+ },
+ {
+  "id": "q51_47",
+  "type": "verse",
+  "arabic": "وَٱلسَّمَآءَ بَنَيْنَٰهَا بِأَيْي۟دٍۢ وَإِنَّا لَمُوسِعُونَ",
+  "text": {
+   "tr": "Biz göğü kudretimizle bina ettik. Hiç şüphesiz biz, çok genişlik ve kudret sahibiyiz.",
+   "en": "We have built the heaven with might, and We it is Who make the vast extent (thereof)."
+  },
+  "source": {
+   "tr": "Zâriyât 51:47",
+   "en": "Adh-Dhaariyat 51:47"
+  },
+  "grade": null,
+  "tags": [
+   "gratitude"
+  ]
+ },
+ {
+  "id": "q51_49",
+  "type": "verse",
+  "arabic": "وَمِن كُلِّ شَىْءٍ خَلَقْنَا زَوْجَيْنِ لَعَلَّكُمْ تَذَكَّرُونَ",
+  "text": {
+   "tr": "Biz herşeyden iki çift yarattık. Umulur ki, iyice düşünürsünüz.",
+   "en": "And all things We have created by pairs, that haply ye may reflect."
+  },
+  "source": {
+   "tr": "Zâriyât 51:49",
+   "en": "Adh-Dhaariyat 51:49"
+  },
+  "grade": null,
+  "tags": [
+   "knowledge"
+  ]
+ },
+ {
+  "id": "q51_56",
+  "type": "verse",
+  "arabic": "وَمَا خَلَقْتُ ٱلْجِنَّ وَٱلْإِنسَ إِلَّا لِيَعْبُدُونِ",
+  "text": {
+   "tr": "Ben cinleri ve insanları ancak bana ibadet etsinler diye yarattım.",
+   "en": "I created the jinn and humankind only that they might worship Me."
+  },
+  "source": {
+   "tr": "Zâriyât 51:56",
+   "en": "Adh-Dhaariyat 51:56"
+  },
+  "grade": null,
+  "tags": [
+   "general",
+   "morning"
+  ]
+ },
+ {
+  "id": "q54_17",
+  "type": "verse",
+  "arabic": "وَلَقَدْ يَسَّرْنَا ٱلْقُرْءَانَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍۢ",
+  "text": {
+   "tr": "Andolsun biz Kur'ân'ı öğüt almak için kolaylaştırdık. Öğüt alan yok mudur?",
+   "en": "And in truth We have made the Qur'an easy to remember; but is there any that remembereth?"
+  },
+  "source": {
+   "tr": "Kamer 54:17",
+   "en": "Al-Qamar 54:17"
+  },
+  "grade": null,
+  "tags": [
+   "quran",
+   "knowledge"
+  ]
+ },
+ {
+  "id": "q55_46",
+  "type": "verse",
+  "arabic": "وَلِمَنْ خَافَ مَقَامَ رَبِّهِۦ جَنَّتَانِ",
+  "text": {
+   "tr": "Rabbinin makamından korkan kimselere iki cennet vardır.",
+   "en": "But for him who feareth the standing before his Lord there are two gardens."
+  },
+  "source": {
+   "tr": "Rahmân 55:46",
+   "en": "Ar-Rahmaan 55:46"
+  },
+  "grade": null,
+  "tags": [
+   "hope"
+  ]
+ },
+ {
+  "id": "q56_74",
+  "type": "verse",
+  "arabic": "فَسَبِّحْ بِٱسْمِ رَبِّكَ ٱلْعَظِيمِ",
+  "text": {
+   "tr": "Öyleyse büyük Rabbinin adını yücelt.",
+   "en": "Therefor (O Muhammad), praise the name of thy Lord, the Tremendous."
+  },
+  "source": {
+   "tr": "Vâkıa 56:74",
+   "en": "Al-Waaqia 56:74"
+  },
+  "grade": null,
+  "tags": [
+   "evening"
+  ]
+ },
+ {
+  "id": "q57_3",
+  "type": "verse",
+  "arabic": "هُوَ ٱلْأَوَّلُ وَٱلْءَاخِرُ وَٱلظَّٰهِرُ وَٱلْبَاطِنُ ۖ وَهُوَ بِكُلِّ شَىْءٍ عَلِيمٌ",
+  "text": {
+   "tr": "O ilktir, sondur, zahirdir, bâtındır. O herşeyi bilendir.",
+   "en": "He is the First and the Last, and the Outward and the Inward; and He is Knower of all things."
+  },
+  "source": {
+   "tr": "Hadîd 57:3",
+   "en": "Al-Hadid 57:3"
+  },
+  "grade": null,
+  "tags": [
+   "general",
+   "evening"
+  ]
+ },
+ {
+  "id": "q62_4",
+  "type": "verse",
+  "arabic": "ذَٰلِكَ فَضْلُ ٱللَّهِ يُؤْتِيهِ مَن يَشَآءُ ۚ وَٱللَّهُ ذُو ٱلْفَضْلِ ٱلْعَظِيمِ",
+  "text": {
+   "tr": "Bu, Allah'ın lütfudur. Allah, büyük lütuf sahibidir.",
+   "en": "That is the bounty of Allah; which He giveth unto whom He will. Allah is of Infinite Bounty."
+  },
+  "source": {
+   "tr": "Cum'a 62:4",
+   "en": "Al-Jumu'a 62:4"
+  },
+  "grade": null,
+  "tags": [
+   "provision"
+  ]
+ },
+ {
+  "id": "q64_13",
+  "type": "verse",
+  "arabic": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ۚ وَعَلَى ٱللَّهِ فَلْيَتَوَكَّلِ ٱلْمُؤْمِنُونَ",
+  "text": {
+   "tr": "Allah ki O'ndan başka tanrı yoktur. Müminler Allah'a dayansınlar.",
+   "en": "Allah! There is no Allah save Him. In Allah, therefore, let believers put their trust."
+  },
+  "source": {
+   "tr": "Teğâbün 64:13",
+   "en": "At-Taghaabun 64:13"
+  },
+  "grade": null,
+  "tags": [
+   "anxiety"
+  ]
+ },
+ {
+  "id": "q67_1",
+  "type": "verse",
+  "arabic": "تَبَٰرَكَ ٱلَّذِى بِيَدِهِ ٱلْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌ",
+  "text": {
+   "tr": "Mutlak hükümranlık elinde bulunan Allah, yüceler yücesidir ve O'nun her şeye gücü yeter.",
+   "en": "Blessed is He in Whose hand is the Sovereignty, and, He is Able to do all things."
+  },
+  "source": {
+   "tr": "Mülk 67:1",
+   "en": "Al-Mulk 67:1"
+  },
+  "grade": null,
+  "tags": [
+   "general",
+   "morning"
+  ]
+ },
+ {
+  "id": "q67_14",
+  "type": "verse",
+  "arabic": "أَلَا يَعْلَمُ مَنْ خَلَقَ وَهُوَ ٱللَّطِيفُ ٱلْخَبِيرُ",
+  "text": {
+   "tr": "Hiç yaratan bilmez mi? O, en ince işleri görüp bilmektedir ve her şeyden haberdardır.",
+   "en": "Should He not know what He created? And He is the Subtile, the Aware."
+  },
+  "source": {
+   "tr": "Mülk 67:14",
+   "en": "Al-Mulk 67:14"
+  },
+  "grade": null,
+  "tags": [
+   "anxiety"
+  ]
+ },
+ {
+  "id": "q71_16",
+  "type": "verse",
+  "arabic": "وَجَعَلَ ٱلْقَمَرَ فِيهِنَّ نُورًۭا وَجَعَلَ ٱلشَّمْسَ سِرَاجًۭا",
+  "text": {
+   "tr": "Ve Ay'ı bunların içinde bir nur yapmış, güneşi de bir lamba kılmış.",
+   "en": "And hath made the moon a light therein, and made the sun a lamp?"
+  },
+  "source": {
+   "tr": "Nûh 71:16",
+   "en": "Nooh 71:16"
+  },
+  "grade": null,
+  "tags": [
+   "morning"
+  ]
+ },
+ {
+  "id": "q73_6",
+  "type": "verse",
+  "arabic": "إِنَّ نَاشِئَةَ ٱلَّيْلِ هِىَ أَشَدُّ وَطْـًۭٔا وَأَقْوَمُ قِيلًا",
+  "text": {
+   "tr": "Çünkü gece kalkışı hem daha etkili, hem de söz bakımından daha sağlamdır.",
+   "en": "Lo! the vigil of the night is (a time) when impression is more keen and speech more certain."
+  },
+  "source": {
+   "tr": "Müzzemmil 73:6",
+   "en": "Al-Muzzammil 73:6"
+  },
+  "grade": null,
+  "tags": [
+   "vigil",
+   "evening"
+  ]
+ },
+ {
+  "id": "q73_8",
+  "type": "verse",
+  "arabic": "وَٱذْكُرِ ٱسْمَ رَبِّكَ وَتَبَتَّلْ إِلَيْهِ تَبْتِيلًۭا",
+  "text": {
+   "tr": "Rabbinin adını an ve bütün gönlünle ona yönel.",
+   "en": "So remember the name of thy Lord and devote thyself with a complete devotion -"
+  },
+  "source": {
+   "tr": "Müzzemmil 73:8",
+   "en": "Al-Muzzammil 73:8"
+  },
+  "grade": null,
+  "tags": [
+   "evening",
+   "morning"
+  ]
+ },
+ {
+  "id": "q76_8",
+  "type": "verse",
+  "arabic": "وَيُطْعِمُونَ ٱلطَّعَامَ عَلَىٰ حُبِّهِۦ مِسْكِينًۭا وَيَتِيمًۭا وَأَسِيرًا",
+  "text": {
+   "tr": "Düşküne, yetime ve esire seve seve yemek yedirirler.",
+   "en": "And feed with food the needy wretch, the orphan and the prisoner, for love of Him,"
+  },
+  "source": {
+   "tr": "İnsân 76:8",
+   "en": "Al-Insaan 76:8"
+  },
+  "grade": null,
+  "tags": [
+   "charity"
+  ]
+ },
+ {
+  "id": "q79_29",
+  "type": "verse",
+  "arabic": "وَأَغْطَشَ لَيْلَهَا وَأَخْرَجَ ضُحَىٰهَا",
+  "text": {
+   "tr": "Gecesini kararttı, kuşluğunu çıkardı.",
+   "en": "And He made dark the night thereof, and He brought forth the morn thereof."
+  },
+  "source": {
+   "tr": "Nâziât 79:29",
+   "en": "An-Naazi'aat 79:29"
+  },
+  "grade": null,
+  "tags": [
+   "evening"
+  ]
+ },
+ {
+  "id": "q84_6",
+  "type": "verse",
+  "arabic": "يَٰٓأَيُّهَا ٱلْإِنسَٰنُ إِنَّكَ كَادِحٌ إِلَىٰ رَبِّكَ كَدْحًۭا فَمُلَٰقِيهِ",
+  "text": {
+   "tr": "Ey insan! Kuşkusuz sen Rabbine doğru çaba üstüne çaba sarfetmektesin, nihayet O'na varacaksın.",
+   "en": "Thou, verily, O man, art working toward thy Lord a work which thou wilt meet (in His presence)."
+  },
+  "source": {
+   "tr": "İnşikak 84:6",
+   "en": "Al-Inshiqaaq 84:6"
+  },
+  "grade": null,
+  "tags": [
+   "patience",
+   "grief"
+  ]
+ },
+ {
+  "id": "q95_6",
+  "type": "verse",
+  "arabic": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍۢ",
+  "text": {
+   "tr": "Ancak iman edip iyi işler yapanlar başka; onlar için kesintisiz bir ecir vardır.",
+   "en": "Save those who believe and do good works, and theirs is a reward unfailing."
+  },
+  "source": {
+   "tr": "Tîn 95:6",
+   "en": "At-Tin 95:6"
+  },
+  "grade": null,
+  "tags": [
+   "hope"
+  ]
+ },
+ {
+  "id": "q96_19",
+  "type": "verse",
+  "arabic": "كَلَّا لَا تُطِعْهُ وَٱسْجُدْ وَٱقْتَرِب ۩",
+  "text": {
+   "tr": "Sakın onu dinleme de (Rabbine) secde et ve yaklaş.",
+   "en": "Nay, Obey not thou him. But prostrate thyself, and draw near (unto Allah)."
+  },
+  "source": {
+   "tr": "Alak 96:19",
+   "en": "Al-Alaq 96:19"
+  },
+  "grade": null,
+  "tags": [
+   "evening"
+  ]
+ },
+ {
+  "id": "q98_7",
+  "type": "verse",
+  "arabic": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ أُو۟لَٰٓئِكَ هُمْ خَيْرُ ٱلْبَرِيَّةِ",
+  "text": {
+   "tr": "İnanan ve güzel amel işleyenler de insanların en hayırlılarıdır.",
+   "en": "(And) lo! those who believe and do good works are the best of created beings."
+  },
+  "source": {
+   "tr": "Beyyine 98:7",
+   "en": "Al-Bayyina 98:7"
+  },
+  "grade": null,
+  "tags": [
+   "general"
+  ]
+ },
+ {
+  "id": "q106_4",
+  "type": "verse",
+  "arabic": "ٱلَّذِىٓ أَطْعَمَهُم مِّن جُوعٍۢ وَءَامَنَهُم مِّنْ خَوْفٍۭ",
+  "text": {
+   "tr": "O, kendilerini açlıktan kurtararak beslemiştir ve her tehlikeye karşı onlara emniyet vermiştir.",
+   "en": "Who hath fed them against hunger and hath made them safe from fear."
+  },
+  "source": {
+   "tr": "Kureyş 106:4",
+   "en": "Quraish 106:4"
+  },
+  "grade": null,
+  "tags": [
+   "provision",
+   "anxiety"
+  ]
+ },
+ {
+  "id": "b38",
+  "type": "hadith",
+  "arabic": "مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ",
+  "text": {
+   "tr": "Kim inanarak ve sevabını Allah'tan umarak Ramazan orucunu tutarsa, geçmiş günahları bağışlanır.",
+   "en": "Whoever fasts Ramadan out of faith and in hope of reward, his past sins are forgiven."
+  },
+  "source": {
+   "tr": "Buhârî 38",
+   "en": "Bukhari 38"
+  },
+  "grade": {
+   "tr": "Sahih",
+   "en": "Sahih"
+  },
+  "tags": [
+   "ramadan"
+  ]
+ },
+ {
+  "id": "b1901",
+  "type": "hadith",
+  "arabic": "مَنْ قَامَ لَيْلَةَ الْقَدْرِ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ…",
+  "text": {
+   "tr": "Kim inanarak ve sevabını Allah'tan umarak Kadir gecesini ibadetle geçirirse, geçmiş günahları bağışlanır…",
+   "en": "Whoever stands in prayer on the Night of Qadr out of faith and in hope of reward, his past sins are forgiven…"
+  },
+  "source": {
+   "tr": "Buhârî 1901",
+   "en": "Bukhari 1901"
+  },
+  "grade": {
+   "tr": "Sahih",
+   "en": "Sahih"
+  },
+  "tags": [
+   "ramadan"
+  ]
+ },
+ {
+  "id": "b1894",
+  "type": "hadith",
+  "arabic": "الصِّيَامُ جُنَّةٌ…",
+  "text": {
+   "tr": "Oruç bir kalkandır…",
+   "en": "Fasting is a shield…"
+  },
+  "source": {
+   "tr": "Buhârî 1894",
+   "en": "Bukhari 1894"
+  },
+  "grade": {
+   "tr": "Sahih",
+   "en": "Sahih"
+  },
+  "tags": [
+   "ramadan"
+  ]
+ },
+ {
+  "id": "b1894_2",
+  "type": "hadith",
+  "arabic": "…الصِّيَامُ لِي، وَأَنَا أَجْزِي بِهِ…",
+  "text": {
+   "tr": "…(Allah buyurur:) Oruç benim içindir, onun mükâfatını ben veririm…",
+   "en": "…(Allah says:) Fasting is for Me, and I will reward it…"
+  },
+  "source": {
+   "tr": "Buhârî 1894",
+   "en": "Bukhari 1894"
+  },
+  "grade": {
+   "tr": "Sahih",
+   "en": "Sahih"
+  },
+  "tags": [
+   "ramadan"
+  ]
+ },
+ {
+  "id": "b1896",
+  "type": "hadith",
+  "arabic": "إِنَّ فِي الْجَنَّةِ بَابًا يُقَالُ لَهُ الرَّيَّانُ، يَدْخُلُ مِنْهُ الصَّائِمُونَ يَوْمَ الْقِيَامَةِ…",
+  "text": {
+   "tr": "Cennette Reyyân denilen bir kapı vardır; kıyamet günü oradan oruçlular girer…",
+   "en": "In Paradise there is a gate called Ar-Rayyan; the fasting will enter through it on the Day of Resurrection…"
+  },
+  "source": {
+   "tr": "Buhârî 1896",
+   "en": "Bukhari 1896"
+  },
+  "grade": {
+   "tr": "Sahih",
+   "en": "Sahih"
+  },
+  "tags": [
+   "ramadan"
+  ]
+ },
+ {
+  "id": "b1899",
+  "type": "hadith",
+  "arabic": "إِذَا دَخَلَ شَهْرُ رَمَضَانَ فُتِّحَتْ أَبْوَابُ السَّمَاءِ، وَغُلِّقَتْ أَبْوَابُ جَهَنَّمَ، وَسُلْسِلَتِ الشَّيَاطِينُ",
+  "text": {
+   "tr": "Ramazan ayı girince göğün kapıları açılır, cehennemin kapıları kapanır ve şeytanlar zincire vurulur.",
+   "en": "When the month of Ramadan begins, the gates of heaven are opened, the gates of Hell are closed and the devils are chained."
+  },
+  "source": {
+   "tr": "Buhârî 1899",
+   "en": "Bukhari 1899"
+  },
+  "grade": {
+   "tr": "Sahih",
+   "en": "Sahih"
+  },
+  "tags": [
+   "ramadan"
+  ]
+ },
+ {
+  "id": "b1903",
+  "type": "hadith",
+  "arabic": "مَنْ لَمْ يَدَعْ قَوْلَ الزُّورِ وَالْعَمَلَ بِهِ فَلَيْسَ لِلَّهِ حَاجَةٌ فِي أَنْ يَدَعَ طَعَامَهُ وَشَرَابَهُ",
+  "text": {
+   "tr": "Kim yalan sözü ve onunla iş görmeyi bırakmazsa, Allah'ın onun yemesini içmesini bırakmasına ihtiyacı yoktur.",
+   "en": "Whoever does not give up false speech and acting on it, Allah has no need of his giving up his food and drink."
+  },
+  "source": {
+   "tr": "Buhârî 1903",
+   "en": "Bukhari 1903"
+  },
+  "grade": {
+   "tr": "Sahih",
+   "en": "Sahih"
+  },
+  "tags": [
+   "ramadan"
+  ]
+ },
+ {
+  "id": "b1904",
+  "type": "hadith",
+  "arabic": "…لِلصَّائِمِ فَرْحَتَانِ يَفْرَحُهُمَا إِذَا أَفْطَرَ فَرِحَ، وَإِذَا لَقِيَ رَبَّهُ فَرِحَ بِصَوْمِهِ",
+  "text": {
+   "tr": "…Oruçlunun iki sevinci vardır: iftar edince sevinir, Rabbine kavuşunca da orucuyla sevinir.",
+   "en": "…The fasting person has two joys: he rejoices when he breaks his fast, and he rejoices in his fast when he meets his Lord."
+  },
+  "source": {
+   "tr": "Buhârî 1904",
+   "en": "Bukhari 1904"
+  },
+  "grade": {
+   "tr": "Sahih",
+   "en": "Sahih"
+  },
+  "tags": [
+   "ramadan"
+  ]
+ },
+ {
+  "id": "b1923",
+  "type": "hadith",
+  "arabic": "تَسَحَّرُوا فَإِنَّ فِي السَّحُورِ بَرَكَةً",
+  "text": {
+   "tr": "Sahura kalkın; çünkü sahurda bereket vardır.",
+   "en": "Eat the pre-dawn meal, for in it there is blessing."
+  },
+  "source": {
+   "tr": "Buhârî 1923",
+   "en": "Bukhari 1923"
+  },
+  "grade": {
+   "tr": "Sahih",
+   "en": "Sahih"
+  },
+  "tags": [
+   "ramadan"
+  ]
+ },
+ {
+  "id": "b1957",
+  "type": "hadith",
+  "arabic": "لاَ يَزَالُ النَّاسُ بِخَيْرٍ مَا عَجَّلُوا الْفِطْرَ",
+  "text": {
+   "tr": "İnsanlar iftarda acele ettikçe hayır üzere olmaya devam ederler.",
+   "en": "People will remain upon good as long as they hasten to break the fast."
+  },
+  "source": {
+   "tr": "Buhârî 1957",
+   "en": "Bukhari 1957"
+  },
+  "grade": {
+   "tr": "Sahih",
+   "en": "Sahih"
+  },
+  "tags": [
+   "ramadan"
+  ]
+ },
+ {
+  "id": "b2017",
+  "type": "hadith",
+  "arabic": "تَحَرَّوْا لَيْلَةَ الْقَدْرِ فِي الْوِتْرِ مِنَ الْعَشْرِ الأَوَاخِرِ مِنْ رَمَضَانَ",
+  "text": {
+   "tr": "Kadir gecesini Ramazan'ın son on gecesinin tek gecelerinde arayın.",
+   "en": "Seek the Night of Qadr in the odd nights of the last ten of Ramadan."
+  },
+  "source": {
+   "tr": "Buhârî 2017",
+   "en": "Bukhari 2017"
+  },
+  "grade": {
+   "tr": "Sahih",
+   "en": "Sahih"
+  },
+  "tags": [
+   "ramadan"
   ]
  }
 ]

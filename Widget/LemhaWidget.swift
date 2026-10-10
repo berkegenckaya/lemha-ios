@@ -26,13 +26,30 @@ struct LemhaProvider: TimelineProvider {
             return
         }
         #endif
+        // A subscription that looks lapsed may have renewed while the app was closed: ask StoreKit first.
+        if let expiry = Entitlements.storedExpiry, expiry <= Date() {
+            Task {
+                let state = await Entitlements.current()
+                Entitlements.save(active: state.active, until: state.until)
+                completion(timeline())
+            }
+        } else {
+            completion(timeline())
+        }
+    }
+
+    private func timeline() -> Timeline<LemhaEntry> {
         var entries = [LemhaEntry.make(at: Shared.now)]
         var cursor = Shared.now
         for _ in 0..<6 {
             cursor = ContextEngine.nextBoundary(after: cursor)
             entries.append(.make(at: cursor))
         }
-        completion(Timeline(entries: entries, policy: .after(cursor)))
+        // Entries are built with today's Premium state, so stop at a subscription's expiry and rebuild there.
+        if let expiry = Entitlements.storedExpiry, expiry < cursor {
+            return Timeline(entries: entries.filter { $0.date < expiry }, policy: .after(expiry))
+        }
+        return Timeline(entries: entries, policy: .after(cursor))
     }
 }
 

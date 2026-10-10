@@ -72,6 +72,7 @@ enum Shared {
         static let need = "need"
         static let theme = "theme"
         static let premium = "isPremium"
+        static let premiumUntil = "premiumUntil"
         static let homeArabic = "homeArabic"
         static let textSize = "textSize"
         static let favorites = "favorites"
@@ -84,7 +85,12 @@ enum Shared {
         AppLanguage(rawValue: defaults.string(forKey: Key.language) ?? "") ?? .system
     }
 
-    static var isPremium: Bool { defaults.bool(forKey: Key.premium) }
+    /// Premium as last recorded, honouring a subscription's expiry (see `Entitlements`).
+    static var isPremium: Bool {
+        guard defaults.bool(forKey: Key.premium) else { return false }
+        guard let until = defaults.object(forKey: Key.premiumUntil) as? Date else { return true }
+        return until > Date()
+    }
 
     /// The selected need, honoured only while premium is active.
     static var activeNeed: Need? {

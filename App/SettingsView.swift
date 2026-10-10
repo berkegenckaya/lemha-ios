@@ -7,6 +7,7 @@ struct SettingsView: View {
     @AppStorage(Shared.Key.language, store: Shared.defaults) private var languageRaw = ""
     @AppStorage(Shared.Key.kehfReminder, store: Shared.defaults) private var kehfReminder = false
     @State private var kehfDenied = false
+    @State private var notice: String?
     #if DEBUG
     @AppStorage("debugPremium", store: Shared.defaults) private var debugPremium = false
     #endif
@@ -28,7 +29,9 @@ struct SettingsView: View {
                                 Image(systemName: "chevron.forward").font(.footnote).foregroundStyle(Color.lemhaMuted)
                             }
                         }
-                        Button(t("restore")) { Task { await store.restore() } }
+                        Button(t("restore")) {
+                            Task { if !(await store.restore()) { notice = t("restore.none") } }
+                        }
                     }
                 }
 
@@ -101,6 +104,7 @@ struct SettingsView: View {
             .scrollContentBackground(.hidden)
             .background(Color.lemhaBackground)
             .navigationTitle(t("settings"))
+            .noticeAlert($notice, language: language)
         }
     }
 }

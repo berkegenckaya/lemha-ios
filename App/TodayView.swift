@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 import WidgetKit
 
@@ -5,6 +6,7 @@ struct TodayView: View {
     let language: AppLanguage
     @EnvironmentObject private var store: Store
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.requestReview) private var requestReview
     @AppStorage(Shared.Key.need, store: Shared.defaults) private var needRaw = ""
     @State private var now = Shared.now
     @State private var fridaySheet = false
@@ -49,6 +51,13 @@ struct TodayView: View {
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active { now = Shared.now }
             }
+            // Moves on to the next slot's item while the app stays open.
+            .task(id: now) {
+                let wait = ContextEngine.nextBoundary(after: now).timeIntervalSince(now)
+                try? await Task.sleep(for: .seconds(max(wait, 1) + 1))
+                if !Task.isCancelled { now = Shared.now }
+            }
+            .onAppear { if ReviewPrompt.noteActiveDay() { requestReview() } }
         }
     }
 }
