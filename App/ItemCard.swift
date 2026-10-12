@@ -17,7 +17,7 @@ struct ItemCard: View {
             if let caption {
                 Text(caption.uppercased(with: Locale(identifier: language.rawValue)))
                     .font(.caption.weight(.semibold))
-                    .tracking(1.2)
+                    .tracking(language == .ar ? 0 : 1.2)
                     .foregroundStyle(Color.lemhaAccent)
             }
 

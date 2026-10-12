@@ -88,7 +88,7 @@ struct LockRectangularLayout: View {
             Spacer(minLength: 0)
             Text(item.shortSource(language).uppercased(with: Locale(identifier: language.rawValue)))
                 .font(.system(size: 9, weight: .semibold))
-                .tracking(0.8)
+                .tracking(language == .ar ? 0 : 0.8)
                 .lineLimit(1)
                 .opacity(0.7)
         }
@@ -104,7 +104,7 @@ private struct CaptionLabel: View {
     var body: some View {
         Text(look.caption.uppercased(with: Locale(identifier: look.language.rawValue)))
             .font(.system(size: 9, weight: .semibold))
-            .tracking(1.2)
+            .tracking(look.language == .ar ? 0 : 1.2)
             .foregroundStyle(look.palette.accent)
             .lineLimit(1)
     }

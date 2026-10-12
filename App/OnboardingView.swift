@@ -288,7 +288,7 @@ struct LockPreview: View {
             }
             Text(item.shortSource(language).uppercased())
                 .font(.system(size: 10, weight: .semibold))
-                .tracking(0.8)
+                .tracking(language == .ar ? 0 : 0.8)
                 .opacity(0.7)
         }
         .padding(.horizontal, 14).padding(.vertical, 12)
