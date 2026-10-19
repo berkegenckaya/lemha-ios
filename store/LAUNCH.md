@@ -3,61 +3,61 @@
 Metinlerin tamamı `store/metadata.md` dosyasında (EN / TR / AR). Uzunlukları `python3 store/check_lengths.py` ile kontrol et.
 
 ## 1. Sözleşmeler, vergi, banka (önce bu, yoksa satın alma çalışmaz)
-- [ ] App Store Connect › Business: **Paid Apps Agreement** "Active" olmalı. Değilse kabul et.
-- [ ] Banka hesabı (IBAN, TRY veya USD) ekle.
-- [ ] Vergi formları: ABD için **W-8BEN** (bireysel, Türkiye vergi mukimi). Türkiye–ABD anlaşmasıyla stopaj oranı düşer.
-- [ ] Bu üçü tamamlanmadan abonelik ürünleri TestFlight'ta ve incelemede yüklenmez.
+- [x] App Store Connect › Business: **Paid Apps Agreement** "Active" olmalı. Değilse kabul et.
+- [x] Banka hesabı (IBAN, TRY veya USD) ekle.
+- [x] Vergi formları: ABD için **W-8BEN** (bireysel, Türkiye vergi mukimi). Türkiye–ABD anlaşmasıyla stopaj oranı düşer.
+- [x] Bu üçü tamamlanmadan abonelik ürünleri TestFlight'ta ve incelemede yüklenmez.
 
 ## 2. Uygulama kaydı
-- [ ] Ad: **Lemha** (müsaitliği burada kesinleşir; alınmışsa "Lemha: Ayet ve Hadis" gibi bir ad kullan).
-- [ ] Birincil dil: English (U.S.). Yerelleştirmeler: Turkish, Arabic.
-- [ ] Bundle ID `com.ajans.lemha`, SKU örn. `lemha-ios`.
-- [ ] Kategori: Lifestyle (birincil), Reference (ikincil).
-- [ ] Gizlilik: https://berkegenckaya.github.io/lemha-legal/privacy/ · Destek: https://berkegenckaya.github.io/lemha-legal/support/ · Pazarlama: https://berkegenckaya.github.io/lemha-legal/
+- [x] Ad: EN **Lemha**. TR ve AR'de "Lemha" başka bir kayıtta, bu yüzden TR **Lemha - Günün Ayeti & Hadisi**, AR **لمحة - ودجت آيات وأحاديث**.
+- [x] Birincil dil: English (U.S.). Yerelleştirmeler: Turkish, Arabic.
+- [x] Bundle ID `com.ajans.lemha`, SKU örn. `lemha-ios`.
+- [x] Kategori: Lifestyle (birincil), Reference (ikincil).
+- [x] Gizlilik: https://berkegenckaya.github.io/lemha-legal/privacy/ · Destek: https://berkegenckaya.github.io/lemha-legal/support/ · Pazarlama: https://berkegenckaya.github.io/lemha-legal/
 
 ## 3. Ödeme: abonelikler ve ömür boyu satın alma
 Monetization › Subscriptions:
-- [ ] Abonelik grubu: referans adı `Premium`, görünen ad EN/TR "Lemha Premium", AR "لمحة المميّز".
-- [ ] `com.ajans.lemha.premium.yearly`: 1 yıl, $14.99, seviye 1. **Introductory Offer**: ücretsiz, 1 hafta, yeni aboneler.
-- [ ] `com.ajans.lemha.premium.monthly`: 1 ay, $4.99, seviye 2.
-- [ ] Monetization › In-App Purchases: `com.ajans.lemha.premium.lifetime`, Non-Consumable, $49.99.
-- [ ] Her ürüne 3 dilde görünen ad ve açıklama gir (metadata.md › In-App Purchases).
-- [ ] Her ürüne inceleme ekran görüntüsü (paywall) ve not ekle.
-- [ ] Ürün ID'leri koddakilerle birebir aynı olmalı (`Lemha.storekit` ile aynı).
+- [x] Abonelik grubu: referans adı `Premium`, görünen ad EN/TR "Lemha Premium", AR "لمحة المميّز".
+- [x] `com.ajans.lemha.premium.yearly`: 1 yıl, $14.99, seviye 1. **Introductory Offer**: ücretsiz, 1 hafta, yeni aboneler.
+- [x] `com.ajans.lemha.premium.monthly`: 1 ay, $4.99, seviye 2.
+- [x] Monetization › In-App Purchases: `com.ajans.lemha.premium.lifetime`, Non-Consumable, $49.99.
+- [x] Her ürüne 3 dilde görünen ad ve açıklama gir (metadata.md › In-App Purchases).
+- [x] Her ürüne inceleme ekran görüntüsü (paywall) ve not ekle.
+- [x] Ürün ID'leri koddakilerle birebir aynı olmalı (`Lemha.storekit` ile aynı).
 
 **Türkiye fiyatları (karar verildi):** Temel fiyat USD; yalnızca Türkiye elle ayarlanır: aylık **99,99 ₺**, yıllık **399,99 ₺**, ömür boyu **1.299,99 ₺**.
-- [ ] Her üründe: Price Schedule › temel ülke ABD, ilgili USD fiyatı.
-- [ ] Aynı ekranda Türkiye satırını düzenle → yukarıdaki TRY fiyatı. Diğer ülkeler otomatik kalır.
-- [ ] Yıllık ürünün 7 günlük ücretsiz denemesi tüm ülkelerde geçerli (fiyatsız teklif, ülke ayarı gerekmez).
+- [x] Her üründe: Price Schedule › temel ülke ABD, ilgili USD fiyatı.
+- [x] Aynı ekranda Türkiye satırını düzenle → yukarıdaki TRY fiyatı. Diğer ülkeler otomatik kalır.
+- [x] Yıllık ürünün 7 günlük ücretsiz denemesi tüm ülkelerde geçerli (fiyatsız teklif, ülke ayarı gerekmez).
 
 ## 4. Yerelleştirilmiş sayfa (3 dil)
 Her dil için metadata.md'den yapıştır: Ad, Alt başlık, Anahtar kelimeler, Tanıtım metni, Açıklama, Yenilikler.
-- [ ] English (U.S.)
-- [ ] Türkçe
-- [ ] العربية. Ad: **لمحة - Lemha** (karar verildi).
+- [x] English (U.S.)
+- [x] Türkçe
+- [x] العربية. Ad: **لمحة - ودجت آيات وأحاديث**.
 
 ## 5. Ekran görüntüleri
-- [ ] 6.9" iPhone (1320×2868): kanvastan PNG olarak export et → https://claude.ai/artifact/Y5rg9AdgGS6sGSAPZ52Woh (TR, EN ve AR satırları, her dilde 6 görsel).
+- [x] App Store Connect artık "iPhone with Dynamic Island (medium display)" alanını istiyor: `screenshots/6.3/` (1206×2622) yüklendi. Kaynak `screenshots/6.9/` (1320×2868), kanvas: https://claude.ai/artifact/Y5rg9AdgGS6sGSAPZ52Woh
 - [x] iPad desteği kapatıldı (`TARGETED_DEVICE_FAMILY: "1"`), iPad ekran görüntüsü gerekmiyor. Bu ayar yeni build ile geçerli olur.
 
 ## 6. Gizlilik ve yaş
-- [ ] App Privacy: **Data Not Collected**, Tracking: No.
-- [ ] Yaş derecelendirmesi: tüm sorulara "None" → 4+.
-- [ ] Content Rights: "Üçüncü taraf içerik var mı?" → Evet (meal, tefsir, hadis çevirileri). Haklar konusunda aşağıdaki açık maddelere bak.
-- [ ] Export compliance: şifreleme yok (Info.plist'te `ITSAppUsesNonExemptEncryption = NO` zaten var).
+- [x] App Privacy: **Data Not Collected**, Tracking: No.
+- [x] Yaş derecelendirmesi: tüm sorulara "None" → 4+.
+- [x] Content Rights: "Üçüncü taraf içerik var mı?" → Evet (meal, tefsir, hadis çevirileri). Haklar konusunda aşağıdaki açık maddelere bak.
+- [x] Export compliance: şifreleme yok (Info.plist'te `ITSAppUsesNonExemptEncryption = NO` zaten var).
 
 ## 7. Build (gönderimden hemen önce)
-- [ ] `project.yml` içinden `SWIFT_ACTIVE_COMPILATION_CONDITIONS: TESTER_PREMIUM` satırını **sil**. Silmezsen incelemeci paywall'u göremez ve red gelir.
-- [ ] `CURRENT_PROJECT_VERSION` → 5, `xcodegen generate`.
-- [ ] Değişiklikleri commit et, archive al ve upload et (adımlar: dev-workflow notu).
+- [x] `TESTER_PREMIUM` bayrağı kaldırıldı.
+- [x] Build 7 TestFlight'a yüklendi.
+- [x] Değişiklikleri commit et, archive al ve upload et (adımlar: dev-workflow notu).
 - [ ] TestFlight'ta satın alma akışını sandbox hesabıyla dene: aylık, yıllık deneme, ömür boyu, geri yükle.
-- [ ] Sürüm sayfasında build'i seç. "In-App Purchases and Subscriptions" bölümünde **3 ürünü de işaretle**, yoksa ilk sürümle birlikte incelenmezler.
+- [x] Sürüm sayfasında build 7 seçildi. Ürünler sürüm sayfasından değil, her ürünün kendi sayfasındaki **Add for Review** ile aynı gönderime eklendi (grup sayfasından değil). 19 Ekim 2026'da 1.0 (7) + grup + 3 ürün incelemeye gönderildi.
 
 ## 8. İnceleme bilgileri
-- [ ] Giriş gerekmiyor (Sign-in required: kapalı).
-- [ ] İletişim: ad, telefon, berkegenckaya@gmail.com.
-- [ ] Notes: metadata.md › App Review notes metnini yapıştır.
-- [ ] Yayın: "Manually release this version" seç; onaydan sonra sen yayınlarsın.
+- [x] Giriş gerekmiyor (Sign-in required: kapalı).
+- [x] İletişim: ad, telefon, berkegenckaya@gmail.com.
+- [x] Notes: metadata.md › App Review notes metnini yapıştır.
+- [x] Yayın: "Manually release this version" seç; onaydan sonra sen yayınlarsın.
 
 ## 9. Yayın sonrası
 - [ ] Pazarlamaya "App Store'da" setini ver: `my-video/out/app-store/` ve carousel kanvası. "Yakında" seti `my-video/out/yakinda/`.

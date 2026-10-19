@@ -72,7 +72,7 @@ Privacy Policy: https://berkegenckaya.github.io/lemha-legal/privacy/
 
 ## Türkçe
 
-**Ad:** Lemha
+**Ad:** Lemha - Günün Ayeti & Hadisi
 **Alt başlık:** Tek bakışta Kur'an ve hadis
 **Anahtar kelimeler:** kuran,ayet,islam,müslüman,dua,ramazan,cuma,kehf,tefsir,allah,widget,kilit ekranı,zikir,sünnet
 
@@ -125,9 +125,9 @@ Gizlilik Politikası: https://berkegenckaya.github.io/lemha-legal/privacy/
 
 ## العربية
 
-**الاسم:** لمحة - Lemha
+**الاسم:** لمحة - ودجت آيات وأحاديث
 **العنوان الفرعي:** القرآن والحديث في لمحة
-**الكلمات المفتاحية:** آية,دعاء,رمضان,جمعة,كهف,تفسير,إسلام,ودجت,ذكر,سنة,أذكار
+**الكلمات المفتاحية:** آية,دعاء,رمضان,جمعة,كهف,تفسير,إسلام,قرآن,ذكر,سنة,أذكار
 
 **النص الترويجي:**
 آية أو حديث صحيح على شاشة القفل والشاشة الرئيسية، يُختار بحسب وقت اليوم وحاجتك.
@@ -216,4 +216,4 @@ Data Not Collected. Tracking: No.
 Lemha has no login. Premium is purchased in-app (monthly, yearly with a 7-day free trial, lifetime) from Today › any need chip, or Settings › Premium. Content (Quran verses, tafsir and hadith) is bundled in the app; there is no server. Widgets are added from the Home Screen or Lock Screen widget gallery. Friday features (green widget theme, Kahf reminder, greeting cards) only appear on Fridays.
 
 ## Screenshots
-6.9" iPhone (1320×2868), 6 per language, designed in https://claude.ai/artifact/Y5rg9AdgGS6sGSAPZ52Woh (rows TR / EN / AR). Export each artboard as PNG.
+Upload `screenshots/6.3/` (1206×2622) to "iPhone with Dynamic Island (medium display)", the slot App Store Connect now requires. They are downscaled from `screenshots/6.9/` (1320×2868), 6 per language, designed in https://claude.ai/artifact/Y5rg9AdgGS6sGSAPZ52Woh (rows TR / EN / AR). Export each artboard as PNG.
