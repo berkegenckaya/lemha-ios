@@ -6,6 +6,7 @@ struct PaywallView: View {
     var onClose: () -> Void
 
     @EnvironmentObject private var store: Store
+    @Environment(\.purchase) private var purchaseAction
     @State private var selectedID = Store.yearlyID
     @State private var trialDays: Int?
     @State private var purchasing = false
@@ -267,12 +268,15 @@ struct PaywallView: View {
         guard let product = selected else { return }
         purchasing = true
         Task {
-            let outcome = await store.purchase(product)
+            let outcome = await store.purchase(product) { try await purchaseAction($0) }
             purchasing = false
             switch outcome {
             case .purchased: onClose()
             case .pending: notice = t("purchase.pending")
-            case .failed: notice = t("purchase.failed")
+            case .failed:
+                // If products failed to load earlier, try again so the next tap can work.
+                if store.products.isEmpty { await store.loadProducts() }
+                notice = [t("purchase.failed"), store.lastErrorDetail].compactMap { $0 }.joined(separator: "\n\n")
             case .cancelled: break
             }
         }

@@ -57,14 +57,21 @@ final class Store: ObservableObject {
         setPremium(active, until: until)
     }
 
-    func purchase(_ product: Product) async -> PurchaseOutcome {
+    /// Last purchase error text, shown under the generic failure message so a failure can be diagnosed.
+    private(set) var lastErrorDetail: String?
+
+    /// `buy` should be SwiftUI's `@Environment(\.purchase)` action: it presents the payment sheet
+    /// in the view's own scene. A bare `product.purchase()` can fail to find a scene on iPad.
+    func purchase(_ product: Product, using buy: (Product) async throws -> Product.PurchaseResult) async -> PurchaseOutcome {
+        lastErrorDetail = nil
         do {
-            switch try await product.purchase() {
+            switch try await buy(product) {
             case .success(.verified(let transaction)):
                 await transaction.finish()
                 await refreshEntitlements()
                 return .purchased
-            case .success(.unverified):
+            case .success(.unverified(_, let error)):
+                lastErrorDetail = error.localizedDescription
                 return .failed
             case .pending:
                 return .pending
@@ -73,7 +80,10 @@ final class Store: ObservableObject {
             @unknown default:
                 return .failed
             }
+        } catch StoreKitError.userCancelled {
+            return .cancelled
         } catch {
+            lastErrorDetail = error.localizedDescription
             return .failed
         }
     }
