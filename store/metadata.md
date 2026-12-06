@@ -2,7 +2,7 @@
 
 Copy each field as is. Limits: Name 30, Subtitle 30, Keywords 100 (kept under 100 bytes too, since Turkish and Arabic letters take 2 bytes), Promotional text 170, Description 4000, IAP display name 30, IAP description 45. Run `python3 store/check_lengths.py` after editing.
 
-Primary language: English (U.S.). Localizations: Turkish, Arabic, English (U.K.) (added in 1.0.1: Türkiye, Saudi Arabia, UAE, Egypt, Indonesia, Malaysia and Germany search English (U.K.) metadata, not English (U.S.)).
+Primary language: English (U.S.). Localizations: Turkish, Arabic, English (U.K.) (added in 1.0.2: Türkiye, Saudi Arabia, UAE, Egypt, Indonesia, Malaysia and Germany search English (U.K.) metadata, not English (U.S.)).
 
 URLs (same in every language)
 - Privacy Policy URL: https://berkegenckaya.github.io/lemha-legal/privacy/
@@ -66,11 +66,11 @@ Payment is charged to your Apple ID account at confirmation of purchase. Subscri
 Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy Policy: https://berkegenckaya.github.io/lemha-legal/privacy/
 
-**What's New (1.0.1):** Small improvements and fixes.
+**What's New (1.0.2):** Small improvements and fixes.
 
 ---
 
-## English (U.K.) — new in 1.0.1
+## English (U.K.) — new in 1.0.2
 
 Indexed in Türkiye, Saudi Arabia, UAE, Egypt, Indonesia, Malaysia, Germany and the UK. Description, promotional text and What's New: copy from English (U.S.).
 
@@ -129,7 +129,7 @@ Abonelik bilgileri
 Kullanım Koşulları: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Gizlilik Politikası: https://berkegenckaya.github.io/lemha-legal/privacy/
 
-**Yenilikler (1.0.1):** Küçük iyileştirmeler ve düzeltmeler.
+**Yenilikler (1.0.2):** Küçük iyileştirmeler ve düzeltmeler.
 
 ---
 
@@ -182,7 +182,7 @@ Gizlilik Politikası: https://berkegenckaya.github.io/lemha-legal/privacy/
 شروط الاستخدام: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 سياسة الخصوصية: https://berkegenckaya.github.io/lemha-legal/privacy/
 
-**الجديد (1.0.1):** تحسينات وإصلاحات صغيرة.
+**الجديد (1.0.2):** تحسينات وإصلاحات صغيرة.
 
 ---
 
