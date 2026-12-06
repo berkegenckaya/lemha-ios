@@ -19,7 +19,9 @@ sections = re.split(r"^## ", text, flags=re.M)
 failed = False
 for sec in sections:
     title = sec.splitlines()[0] if sec else ""
-    if title not in ("English (U.S.)", "Türkçe", "العربية"):
+    if title.startswith("English (U.K.)"):
+        title = "English (U.K.)"
+    if title not in ("English (U.S.)", "English (U.K.)", "Türkçe", "العربية"):
         continue
     print(f"[{title}]")
     for key, labels in LABELS.items():

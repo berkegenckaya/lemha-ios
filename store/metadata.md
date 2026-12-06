@@ -2,7 +2,7 @@
 
 Copy each field as is. Limits: Name 30, Subtitle 30, Keywords 100 (kept under 100 bytes too, since Turkish and Arabic letters take 2 bytes), Promotional text 170, Description 4000, IAP display name 30, IAP description 45. Run `python3 store/check_lengths.py` after editing.
 
-Primary language: English (U.S.). Localizations: Turkish, Arabic.
+Primary language: English (U.S.). Localizations: Turkish, Arabic, English (U.K.) (added in 1.0.1: Türkiye, Saudi Arabia, UAE, Egypt, Indonesia, Malaysia and Germany search English (U.K.) metadata, not English (U.S.)).
 
 URLs (same in every language)
 - Privacy Policy URL: https://berkegenckaya.github.io/lemha-legal/privacy/
@@ -19,9 +19,9 @@ Copyright: 2026 Berke Genckaya
 
 ## English (U.S.)
 
-**Name:** Lemha
-**Subtitle:** Quran & hadith at a glance
-**Keywords:** islam,muslim,ayah,dua,ramadan,jummah,kahf,tafsir,allah,widget,lock screen,sunnah,dhikr,reminder
+**Name:** Lemha: Quran & Hadith Widget
+**Subtitle:** Daily Ayah on your Lock Screen
+**Keywords:** verse,day,dua,islam,muslim,islamic,reminder,tafsir,ramadan,jummah,kahf,sunnah,sahih,wallpaper
 
 **Promotional text:**
 A verse or an authentic hadith on your Lock Screen and Home Screen, chosen for the time of day and for what you need.
@@ -66,15 +66,25 @@ Payment is charged to your Apple ID account at confirmation of purchase. Subscri
 Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy Policy: https://berkegenckaya.github.io/lemha-legal/privacy/
 
-**What's New (1.0):** First release.
+**What's New (1.0.1):** Small improvements and fixes.
+
+---
+
+## English (U.K.) — new in 1.0.1
+
+Indexed in Türkiye, Saudi Arabia, UAE, Egypt, Indonesia, Malaysia, Germany and the UK. Description, promotional text and What's New: copy from English (U.S.).
+
+**Name:** Lemha: Quran Verse of the Day
+**Subtitle:** Hadith & Ayah on Lock Screen
+**Keywords:** daily,dua,islam,muslim,islamic,reminder,tafsir,ramadan,jumma,mubarak,sahih,wallpaper,deen,koran
 
 ---
 
 ## Türkçe
 
-**Ad:** Lemha - Günün Ayeti & Hadisi
-**Alt başlık:** Tek bakışta Kur'an ve hadis
-**Anahtar kelimeler:** kuran,ayet,islam,müslüman,dua,ramazan,cuma,kehf,tefsir,allah,widget,kilit ekranı,zikir,sünnet
+**Ad:** Lemha: Ayet ve Hadis Widget'ı
+**Alt başlık:** Kilit ekranı için günün ayeti
+**Anahtar kelimeler:** kuran,meal,tefsir,sahih,dua,cuma,mesajları,ramazan,kehf,zikir,islami,dini,duvar,kağıdı,ücretsiz
 
 **Tanıtım metni:**
 Kilit ve Ana Ekranında günün saatine ve ihtiyacına göre seçilmiş bir ayet ya da sahih bir hadis. Her ayetin tefsiri de yanında.
@@ -119,15 +129,15 @@ Abonelik bilgileri
 Kullanım Koşulları: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Gizlilik Politikası: https://berkegenckaya.github.io/lemha-legal/privacy/
 
-**Yenilikler (1.0):** İlk sürüm.
+**Yenilikler (1.0.1):** Küçük iyileştirmeler ve düzeltmeler.
 
 ---
 
 ## العربية
 
-**الاسم:** لمحة - ودجت آيات وأحاديث
-**العنوان الفرعي:** القرآن والحديث في لمحة
-**الكلمات المفتاحية:** آية,دعاء,رمضان,جمعة,كهف,تفسير,إسلام,قرآن,ذكر,سنة,أذكار
+**الاسم:** لمحة: ودجت آية وحديث اليوم
+**العنوان الفرعي:** القرآن على شاشة القفل
+**الكلمات المفتاحية:** قرآن,تفسير,أذكار,دعاء,رمضان,جمعة,الكهف,سنة,ذكر,اسلام
 
 **النص الترويجي:**
 آية أو حديث صحيح على شاشة القفل والشاشة الرئيسية، يُختار بحسب وقت اليوم وحاجتك.
@@ -172,7 +182,7 @@ Gizlilik Politikası: https://berkegenckaya.github.io/lemha-legal/privacy/
 شروط الاستخدام: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 سياسة الخصوصية: https://berkegenckaya.github.io/lemha-legal/privacy/
 
-**الجديد (1.0):** الإصدار الأول.
+**الجديد (1.0.1):** تحسينات وإصلاحات صغيرة.
 
 ---
 

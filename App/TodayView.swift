@@ -49,7 +49,10 @@ struct TodayView: View {
             .background(Color.lemhaBackground)
             .navigationTitle(L10n.t("today", language))
             .onChange(of: scenePhase) { _, phase in
-                if phase == .active { now = Shared.now }
+                if phase == .active {
+                    now = Shared.now
+                    Task { if await ReviewPrompt.noteWidgetInstalled() { requestReview() } }
+                }
             }
             // Moves on to the next slot's item while the app stays open.
             .task(id: now) {
@@ -58,6 +61,7 @@ struct TodayView: View {
                 if !Task.isCancelled { now = Shared.now }
             }
             .onAppear { if ReviewPrompt.noteActiveDay() { requestReview() } }
+            .task { if await ReviewPrompt.noteWidgetInstalled() { requestReview() } }
         }
     }
 }
