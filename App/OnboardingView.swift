@@ -121,7 +121,7 @@ struct OnboardingView: View {
                     .padding(.top, 14)
             }
 
-            content().padding(.top, 28)
+            content().padding(.top, index == 4 ? 18 : 28)
 
             Spacer(minLength: 16)
 
@@ -148,28 +148,42 @@ struct OnboardingView: View {
     // MARK: Page contents
 
     private var sourceContent: some View {
-        VStack(alignment: .leading, spacing: 28) {
+        VStack(alignment: .leading, spacing: 22) {
             let sample = ContentStore.item(id: "h16") ?? .fallback
-            VStack(spacing: 14) {
+            VStack(spacing: 10) {
+                Text(t("kind.hadith").uppercased(with: Locale(identifier: language.rawValue)))
+                    .font(.caption2.weight(.semibold))
+                    .tracking(language == .ar ? 0 : 1.6)
+                    .foregroundStyle(Color.lemhaGold)
                 ArabicText(text: sample.arabic, size: 34)
-                if let tr = sample.translation(language) {
-                    Text(tr).font(.serif(.title3))
+                    .foregroundStyle(Color.lemhaCreamFixed)
+                if language != .ar, let tr = sample.translation(language) {
+                    Text("«\(tr)»").font(.newsreader(22, weight: .medium)).foregroundStyle(Color.lemhaCreamFixed)
                 }
-                Text(sample.fullSource(language)).font(.footnote).foregroundStyle(Color.lemhaMuted)
-                if let grade = sample.grade?.value(language) ?? sample.grade?.en {
-                    Text(grade)
-                        .font(.caption.weight(.semibold))
-                        .padding(.horizontal, 10).padding(.vertical, 4)
-                        .background(Color.lemhaAccent.opacity(0.14), in: Capsule())
-                        .foregroundStyle(Color.lemhaAccent)
+                HStack(spacing: 8) {
+                    Text(sample.shortSource(language)).font(.footnote).foregroundStyle(Color.lemhaHeroMuted)
+                    if let grade = sample.grade?.value(language) ?? sample.grade?.en {
+                        Text(grade)
+                            .font(.caption2.weight(.semibold))
+                            .padding(.horizontal, 9).padding(.vertical, 2)
+                            .background(Color.lemhaGold, in: Capsule())
+                            .foregroundStyle(Color.lemhaOnGold)
+                    }
                 }
+                Rectangle().fill(Color.lemhaCreamFixed.opacity(0.12)).frame(height: 1).padding(.top, 6)
+                HStack {
+                    Text(t("ob.source.sharh"))
+                    Spacer()
+                    Image(systemName: "chevron.forward").font(.caption.weight(.semibold))
+                }
+                .font(.footnote)
+                .foregroundStyle(Color.lemhaGold)
             }
-            .foregroundStyle(Color.lemhaInk)
             .multilineTextAlignment(.center)
-            .padding(.vertical, 28).padding(.horizontal, 24)
+            .padding(.top, 24).padding(.bottom, 18).padding(.horizontal, 22)
             .frame(maxWidth: .infinity)
-            .background(Color.lemhaCard, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-            .shadow(color: .black.opacity(0.06), radius: 12, y: 6)
+            .background(Color.lemhaForest, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Color.lemhaGold.opacity(0.28)))
 
             VStack(alignment: .leading, spacing: 14) {
                 ForEach(["ob.source.b1", "ob.source.b2", "ob.source.b3"], id: \.self) { key in
@@ -187,8 +201,8 @@ struct OnboardingView: View {
     private var timeContent: some View {
         VStack(alignment: .leading, spacing: 12) {
             timeRow("ob.time.morning", "05–12", item: ContentStore.item(id: "q94_6"), dark: false)
-            timeRow("ob.time.day", "12–17", item: ContentStore.item(id: "q65_3"), dark: false)
-            timeRow("ob.time.evening", "17–22", item: ContentStore.item(id: "q13_28"), dark: true)
+            timeRow("ob.time.day", "12–17", item: ContentStore.item(id: "b69"), dark: false)
+            timeRow("ob.time.evening", "17–22", item: ContentStore.item(id: "q89_27"), dark: true)
             HStack(spacing: 8) {
                 ForEach(["ob.time.friday", "ob.time.ramadan"], id: \.self) { key in
                     Text(t(key))
@@ -213,9 +227,9 @@ struct OnboardingView: View {
             .frame(width: 64, alignment: .leading)
             VStack(alignment: .leading, spacing: 6) {
                 if language == .ar {
-                    ArabicText(text: item.arabic, size: 18, lineLimit: 2, alignment: .leading)
+                    ArabicText(text: item.arabic, size: 18, alignment: .leading)
                 } else {
-                    Text(item.display(language)).font(.serif(.subheadline)).lineLimit(2)
+                    Text(item.display(language)).font(.newsreader(16)).fixedSize(horizontal: false, vertical: true)
                 }
                 Text(item.shortSource(language)).font(.caption)
                     .foregroundStyle(dark ? Color(hex: 0xB9C4BC) : Color.lemhaMuted)
@@ -255,36 +269,8 @@ struct OnboardingView: View {
     }
 
     private var widgetContent: some View {
-        VStack(alignment: .leading, spacing: 24) {
-            let item = ContentStore.item(id: "q94_6") ?? .fallback
-            VStack(spacing: 4) {
-                Text(Date.now.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(Locale(identifier: language.rawValue))))
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(Color(hex: 0xC9D3CC))
-                Text(Date.now.formatted(.dateTime.hour().minute().locale(Locale(identifier: language.rawValue))))
-                    .font(.system(size: 64, weight: .semibold, design: .rounded))
-                LockPreview(item: item, language: language)
-                    .padding(.top, 14)
-            }
-            .foregroundStyle(Color.lemhaCreamFixed)
-            .padding(.horizontal, 22).padding(.top, 22).padding(.bottom, 22)
-            .frame(maxWidth: .infinity)
-            .background(Color.lemhaForest, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
-
-            VStack(alignment: .leading, spacing: 12) {
-                ForEach(Array(["ob.widget.s1", "ob.widget.s2", "ob.widget.s3"].enumerated()), id: \.offset) { i, key in
-                    HStack(spacing: 12) {
-                        Text("\(i + 1)")
-                            .font(.footnote.weight(.semibold))
-                            .frame(width: 26, height: 26)
-                            .background(Color.lemhaAccent.opacity(0.14), in: Circle())
-                            .foregroundStyle(Color.lemhaAccent)
-                        Text(t(key)).font(.subheadline).foregroundStyle(Color.lemhaInk)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-            }
-        }
+        WidgetGuide(language: language)
+            .frame(maxHeight: .infinity)
     }
 }
 
