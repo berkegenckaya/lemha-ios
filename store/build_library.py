@@ -43,7 +43,8 @@ def ids_of(*cids):
 EXCLUDED_CATS = set()
 for root in ["68", "110", "127", "128", "139", "354", "403", "409", "576"]:
     EXCLUDED_CATS |= set(subtree(root))
-EXCLUDED_WORDS = re.compile(r"yahudi|hristiyan|nasrani|müşrik|kâfir|kafir|cihad|cihat|savaş|öldür|kılıç|recm|zina|hırsız|el kes", re.I)
+# Whole words at the start, checked on the hadith text only (the explanation often names these to rule them out).
+EXCLUDED_WORDS = re.compile(r"(?<![\wçğıöşüâîû])(yahudi|hristiyan|nasrani|nasran|müşrik|kâfir|kafir|cihad|cihat|savaş|öldür|kılıç|recm|zina|zinâ|hırsız)", re.I)
 
 records = {}
 
@@ -135,7 +136,7 @@ def take(i):
     grade = grade_label(tr.get("grade"))
     if grade is None:
         return None
-    if EXCLUDED_WORDS.search(tr["hadeeth"]) or EXCLUDED_WORDS.search(tr.get("explanation", "")):
+    if EXCLUDED_WORDS.search(tr["hadeeth"]):
         return None
     source = collectors(tr.get("attribution", ""))
     if source is None:
@@ -203,10 +204,21 @@ hadith_topics = [
     group("kuran", L("Kur'an'ın Fazileti", "Virtues of the Qur'an", "فضائل القرآن"), L("Okumak, ezberlemek", "Reciting, memorising", "التلاوة والحفظ"), ids_of(272, 39, 40, 285), "القرآن"),
     group("dunya", L("Dünya ve Ahiret", "This World and the Next", "الدنيا والآخرة"), L("Zühd, kanaat", "Detachment, contentment", "الزهد والقناعة"), ids_of(316, 319, 317, 320), "الزهد"),
     group("selam", L("Selam ve Sohbet", "Greeting and Speech", "السلام والكلام"), L("Konuşma adabı", "Manners of speech", "آداب الكلام"), ids_of(286, 287, 636), "الآداب"),
-    group("adap", L("Günlük Adaplar", "Daily Manners", "آداب يومية"), L("Yemek, uyku, yolculuk", "Eating, sleep, travel", "الطعام والنوم والسفر"), ids_of(290, 292, 293, 295, 296, 297, 298, 291), "الآداب"),
+    group("adap", L("Günlük Adaplar", "Daily Manners", "آداب يومية"), L("Yemek, uyku, yolculuk", "Eating, sleep, travel", "الطعام والنوم والسفر"), ids_of(290, 292, 293, 295, 296, 297, 298, 291, 294), "الآداب"),
     group("komsu", L("Komşu ve Misafir", "Neighbours and Guests", "الجار والضيف"), L("Hak ve ikram", "Rights and hospitality", "الحق والإكرام"), keyword_ids(r"komşu|misafir", all_downloaded), "الجار"),
     group("hayvan", L("Hayvanlara Merhamet", "Mercy to Animals", "الرفق بالحيوان"), L("Şefkat ve hak", "Kindness and rights", "الرحمة والحق"), ids_of(341), "الرحمة"),
     group("nefis", L("Nefsin Terbiyesi", "Refining the Self", "تزكية النفس"), L("Sabır, haya, kanaat", "Patience, modesty, contentment", "الصبر والحياء والقناعة"), ids_of(322, 315), "التزكية"),
+    group("namaz", L("Namaz", "Prayer", "الصلاة"), L("Fazileti, cemaat, gece namazı", "Its virtue, congregation, night prayer", "فضلها والجماعة وقيام الليل"), ids_of(457, 469, 484, 482, 483), "الصلاة"),
+    group("oruc", L("Oruç ve Ramazan", "Fasting and Ramadan", "الصيام ورمضان"), L("Fazileti, sahur, Kadir Gecesi", "Its virtue, suhur, Laylat al-Qadr", "فضله والسحور وليلة القدر"), ids_of(513, 514, 524, 525, 526), "الصيام"),
+    group("temizlik", L("Abdest ve Temizlik", "Wudu and Purity", "الوضوء والطهارة"), L("Fazileti ve adabı", "Its virtue and manners", "فضله وآدابه"), ids_of(441, 443), "الطهارة"),
+    group("hac", L("Hac ve Umre", "Hajj and Umrah", "الحج والعمرة"), L("Fazileti", "Its virtue", "فضله"), ids_of(532), "الحج"),
+    group("iman", L("Tevhid ve İman", "Faith and Tawhid", "التوحيد والإيمان"), L("İmanın şubeleri, artması", "Branches of faith, its growth", "شعب الإيمان وزيادته"), ids_of(271, 88, 92, 94), "الإيمان"),
+    group("kader", L("Kader ve Tevekkül", "Decree and Trust", "القدر والتوكل"), L("Allah'ın takdirine rıza", "Contentment with God's decree", "الرضا بقضاء الله"), ids_of(64), "القدر"),
+    group("melekler", L("Melekler", "Angels", "الملائكة"), L("Görevleri ve halleri", "Their roles and states", "أعمالهم وأحوالهم"), ids_of(75), "الملائكة"),
+    group("ahiret", L("Cennet ve Ahiret", "Paradise and the Hereafter", "الجنة والآخرة"), L("Kabir, kıyamet, cennet", "The grave, the Last Day, Paradise", "القبر والقيامة والجنة"), ids_of(324, 85, 83, 323), "الآخرة"),
+    group("gunah", L("Günahlardan Sakınmak", "Guarding Against Sins", "اجتناب الذنوب"), L("Büyük ve küçük günahlar", "Major and minor sins", "الكبائر والصغائر"), ids_of(318), "التقوى"),
+    group("guzellik", L("İslam'ın Güzellikleri", "The Beauty of Islam", "محاسن الإسلام"), L("Haklar, kolaylık, adalet", "Rights, ease, justice", "الحقوق واليسر والعدل"), ids_of(338, 340), "الإسلام"),
+    group("kissalar", L("Geçmiş Ümmetlerden", "Stories of Earlier Peoples", "قصص الأمم السابقة"), L("Kıssalar ve ibretler", "Stories and lessons", "قصص وعبر"), ids_of(407), "القصص"),
     group("sakinilacak", L("Sakınılacak Huylar", "Traits to Avoid", "أخلاق مذمومة"), L("Öfke, kibir, haset", "Anger, arrogance, envy", "الغضب والكبر والحسد"), ids_of(283), "الأخلاق"),
 ]
 hadith_topics = [t for t in hadith_topics if len(t["items"]) >= 3]
