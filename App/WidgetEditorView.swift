@@ -141,7 +141,7 @@ struct WidgetEditorView: View {
         VStack(spacing: 16) {
             // Lock Screen: a dark wallpaper with the system's white rendering.
             VStack(spacing: 10) {
-                Text(Date.now.formatted(.dateTime.hour().minute().locale(Locale(identifier: language.rawValue))))
+                Text(Shared.now.formatted(.dateTime.hour().minute().locale(Locale(identifier: language.rawValue))))
                     .font(.system(size: 52, weight: .semibold, design: .rounded))
                 LockRectangularLayout(look: look)
                     .frame(width: 172, height: 76)
