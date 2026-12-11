@@ -1,8 +1,10 @@
+import RevenueCat
 import StoreKit
 import WidgetKit
 
-/// StoreKit 2 purchases. No server: entitlements are verified on device and mirrored
-/// into the App Group so the widget can read them.
+/// StoreKit 2 purchases. Entitlements are verified on device and mirrored into the App Group so the widget
+/// can read them. RevenueCat only records purchases for its dashboard (`purchasesAreCompletedBy: .myApp`):
+/// it never decides Premium, so the app works the same when it is off or unreachable.
 @MainActor
 final class Store: ObservableObject {
     enum PurchaseOutcome { case purchased, cancelled, pending, failed }
@@ -18,6 +20,18 @@ final class Store: ObservableObject {
     @Published var showPaywall = false
 
     private var updates: Task<Void, Never>?
+
+    /// Configures RevenueCat when Info.plist carries a key (`REVENUECAT_API_KEY` in project.yml).
+    static func configureRevenueCat() {
+        guard let key = Bundle.main.object(forInfoDictionaryKey: "RevenueCatAPIKey") as? String,
+              key.hasPrefix("appl_") else { return }
+        #if DEBUG
+        Purchases.logLevel = .warn
+        #endif
+        Purchases.configure(with: .builder(withAPIKey: key)
+            .with(purchasesAreCompletedBy: .myApp, storeKitVersion: .storeKit2)
+            .build())
+    }
 
     init() {
         updates = Task { [weak self] in
@@ -65,7 +79,9 @@ final class Store: ObservableObject {
     func purchase(_ product: Product, using buy: (Product) async throws -> Product.PurchaseResult) async -> PurchaseOutcome {
         lastErrorDetail = nil
         do {
-            switch try await buy(product) {
+            let result = try await buy(product)
+            if Purchases.isConfigured { _ = try? await Purchases.shared.recordPurchase(result) }
+            switch result {
             case .success(.verified(let transaction)):
                 await transaction.finish()
                 await refreshEntitlements()
@@ -91,6 +107,7 @@ final class Store: ObservableObject {
     /// Returns whether Premium is active afterwards.
     func restore() async -> Bool {
         try? await AppStore.sync()
+        if Purchases.isConfigured { _ = try? await Purchases.shared.syncPurchases() }
         await refreshEntitlements()
         return isPremium
     }

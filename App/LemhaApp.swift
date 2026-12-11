@@ -26,6 +26,7 @@ struct LemhaApp: App {
     private var language: AppLanguage { AppLanguage(rawValue: languageRaw) ?? .system }
 
     init() {
+        Store.configureRevenueCat()
         Self.styleNavigationBars()
         #if DEBUG
         // Screenshot hook: `-dbg_onboarded 1 -dbg_need patience -dbg_theme night -dbg_debugPremium 1 -dbg_language tr`.
