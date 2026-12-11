@@ -68,6 +68,16 @@ Privacy Policy: https://berkegenckaya.github.io/lemha-legal/privacy/
 
 **What's New (1.0.2):** Small improvements and fixes.
 
+**What's New (1.1):**
+A new look, and a library.
+• Over 1,000 sahih and hasan hadith in 25 topics, each with its source, grade, commentary and lessons (HadeethEnc.com)
+• From the Prophet's Life: his appearance, character and Sunnah
+• Prayers and Dhikr, with morning and evening remembrance at the right time
+• Widgets: short hadith join the rotation
+• Premium: 5 widget colors × 5 ornaments, and choose what your widget shows
+• New share cards for posts and stories
+Quran and hadith text, tafsir and commentary are always free.
+
 ---
 
 ## English (U.K.) — new in 1.0.2
@@ -131,6 +141,16 @@ Gizlilik Politikası: https://berkegenckaya.github.io/lemha-legal/privacy/
 
 **Yenilikler (1.0.2):** Küçük iyileştirmeler ve düzeltmeler.
 
+**Yenilikler (1.1):**
+Yeni görünüm ve kütüphane.
+• 25 konuda 1000'i aşkın sahih ve hasen hadis; her birinde kaynak, derece, şerh ve faydalar (HadeethEnc.com)
+• Peygamberimizin Hayatından: şemaili, ahlakı ve sünneti
+• Dua ve Zikir: sabah ve akşam zikirleri vaktinde öne çıkar
+• Widget'ta artık kısa hadisler de var
+• Premium: 5 renk × 5 süsleme, widget'ta ne görüneceğini sen seç
+• Gönderi ve hikâye için yeni paylaşım kartları
+Kur'an ve hadis metinleri, tefsir ve şerhler her zaman ücretsiz.
+
 ---
 
 ## العربية
@@ -184,6 +204,16 @@ Gizlilik Politikası: https://berkegenckaya.github.io/lemha-legal/privacy/
 
 **الجديد (1.0.2):** تحسينات وإصلاحات صغيرة.
 
+**الجديد (1.1):**
+مظهر جديد ومكتبة.
+• أكثر من ألف حديث صحيح وحسن في ٢٥ موضوعًا، لكلٍّ مصدره ودرجته وشرحه وفوائده (HadeethEnc.com)
+• من سيرة النبي ﷺ: شمائله وأخلاقه وسنته
+• الأدعية والأذكار، وأذكار الصباح والمساء في وقتها
+• أحاديث قصيرة تنضم إلى الودجت
+• المميز: ٥ ألوان × ٥ زخارف، واختر ما يعرضه الودجت
+• بطاقات مشاركة جديدة للمنشورات والقصص
+نصوص القرآن والحديث والتفسير والشروح مجانية دائمًا.
+
 ---
 
 ## In-App Purchases (App Store Connect › Monetization)
@@ -224,6 +254,8 @@ Data Not Collected. Tracking: No.
 
 ## App Review notes
 Lemha has no login. Premium is purchased in-app (monthly, yearly with a 7-day free trial, lifetime) from Today › any need chip, or Settings › Premium. Content (Quran verses, tafsir and hadith) is bundled in the app; there is no server. Widgets are added from the Home Screen or Lock Screen widget gallery. Friday features (green widget theme, Kahf reminder, greeting cards) only appear on Fridays.
+
+New in 1.1: the Library tab (hadith by topic, From the Prophet's Life, Prayers and Dhikr, Quran by topic) is free; hadith text and commentary come unmodified from HadeethEnc.com and are credited in Settings › Sources. Premium widget colors, ornaments and the content picker are in Settings › Widget; they can be previewed without Premium, and the paywall opens from the banner there. After a yearly purchase with a free trial, the app asks for notification permission to send one local reminder two days before the trial ends.
 
 ## Screenshots
 Upload `screenshots/6.3/` (1206×2622) to "iPhone with Dynamic Island (medium display)", the slot App Store Connect now requires. They are downscaled from `screenshots/6.9/` (1320×2868), 6 per language, designed in https://claude.ai/artifact/Y5rg9AdgGS6sGSAPZ52Woh (rows TR / EN / AR). Export each artboard as PNG.
