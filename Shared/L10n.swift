@@ -153,6 +153,7 @@ enum L10n {
         ("ob.next", "Devam", "Continue", "متابعة"),
         // 1.1 library
         ("back", "Geri", "Back", "رجوع"),
+        ("readFull", "Tamamı ve şerh", "Full text and explanation", "النص كاملًا والشرح"),
         ("quran", "Kur'an", "Qur'an", "القرآن"),
         ("library.search", "Ayet, hadis, dua veya konu ara", "Search verses, hadith, prayers or topics", "ابحث في الآيات والأحاديث والأدعية"),
         ("library.needs", "İhtiyacına göre", "For what you need", "بحسب حاجتك"),

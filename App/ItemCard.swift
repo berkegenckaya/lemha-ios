@@ -177,8 +177,9 @@ struct DetailSheet: View {
             }
             .buttonStyle(.plain)
 
-            ArabicText(text: item.arabic, size: 28)
-                .lineSpacing(8)
+            // Long narrations get a smaller size so the header stays readable.
+            ArabicText(text: item.arabic, size: item.arabic.count > 260 ? 21 : item.arabic.count > 130 ? 24 : 28)
+                .lineSpacing(item.arabic.count > 130 ? 6 : 8)
                 .padding(.top, 6)
 
             if let narrator, language != .ar {
@@ -189,9 +190,12 @@ struct DetailSheet: View {
             }
 
             if let translation = item.translation(language) {
+                let long = translation.count > 220
                 Text(translation)
-                    .font(.newsreader(22, weight: .semibold, relativeTo: .title3))
-                    .multilineTextAlignment(.center)
+                    .font(long ? .newsreader(18, weight: .medium, relativeTo: .body) : .newsreader(22, weight: .semibold, relativeTo: .title3))
+                    .lineSpacing(long ? 3 : 0)
+                    .multilineTextAlignment(long ? .leading : .center)
+                    .frame(maxWidth: .infinity, alignment: long ? .leading : .center)
             }
 
             HStack(spacing: 8) {

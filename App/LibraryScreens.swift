@@ -361,12 +361,16 @@ struct DhikrView: View {
     }
 }
 
-/// Card with the Arabic text first, as it is said, then the translation.
+/// Card with the Arabic text first, as it is said, then the translation. Long texts are cut to a
+/// few lines here and open in full, with the sharh, in the detail sheet.
 struct DhikrCard: View {
     let item: Item
     let when: String
     let language: AppLanguage
     let open: (Item) -> Void
+
+    private var translation: String? { language == .ar ? nil : item.translation(language) }
+    private var isLong: Bool { item.arabic.count > 120 || (translation?.count ?? 0) > 200 }
 
     var body: some View {
         Button { open(item) } label: {
@@ -374,15 +378,16 @@ struct DhikrCard: View {
                 Eyebrow(text: when, language: language, color: .lemhaSection)
                 Text(item.arabic)
                     .font(.arabic(23))
-                    .lineSpacing(10)
+                    .lineSpacing(8)
+                    .lineLimit(3)
                     .multilineTextAlignment(.trailing)
-                    .environment(\.layoutDirection, .rightToLeft)
                     .frame(maxWidth: .infinity, alignment: .trailing)
                     .foregroundStyle(Color.lemhaInk)
-                if language != .ar, let translation = item.translation(language) {
+                if let translation {
                     Text(translation)
                         .font(.newsreader(16))
                         .lineSpacing(3)
+                        .lineLimit(4)
                         .multilineTextAlignment(.leading)
                         .foregroundStyle(Color.lemhaInk)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -390,10 +395,13 @@ struct DhikrCard: View {
                 HStack {
                     GradeSourceLine(item: item, language: language)
                     Spacer()
-                    if SharhStore.has(item.id) {
-                        Text(L10n.t("sharh", language))
-                            .font(.footnote.weight(.semibold))
-                            .foregroundStyle(Color.lemhaAccent)
+                    if isLong || SharhStore.has(item.id) {
+                        HStack(spacing: 4) {
+                            Text(L10n.t(isLong ? "readFull" : "sharh", language))
+                            Image(systemName: language.isRTL ? "chevron.left" : "chevron.right").font(.caption2.weight(.bold))
+                        }
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(Color.lemhaAccent)
                     }
                 }
                 .padding(.top, 10)

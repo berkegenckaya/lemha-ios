@@ -106,9 +106,16 @@ def body(full, intro):
 
 
 def arabic_saying(text):
+    """The saying without the narrator chain: the one «…» quote, or from the first « to the last »."""
     quotes = re.findall(r"«([^«»]+)»", text)
     if len(quotes) == 1 and len(quotes[0]) > 12:
         return quotes[0].strip()
+    if len(quotes) > 1:
+        start, end = text.find("«"), text.rfind("»")
+        prefix = text[:start].strip()
+        # Only a short narrator chain ("عن فلان ... قال:") is split off, never part of the story.
+        if 0 <= start < end and len(prefix) < 160 and prefix.endswith(":"):
+            return text[start:end + 1].strip()
     return text.strip()
 
 
