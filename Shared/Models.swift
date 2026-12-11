@@ -15,12 +15,19 @@ enum AppLanguage: String, CaseIterable, Identifiable {
 
     var isRTL: Bool { self == .ar }
 
+    /// The first of the device's preferred languages that Lemha speaks. Reads the user's own list rather than
+    /// `Locale.current`, which in an extension falls back to the development language when the bundle
+    /// lists no matching localization.
     static var system: AppLanguage {
-        switch Locale.current.language.languageCode?.identifier {
-        case "tr": .tr
-        case "ar": .ar
-        default: .en
+        for code in Locale.preferredLanguages {
+            switch Locale(identifier: code).language.languageCode?.identifier {
+            case "tr": return .tr
+            case "ar": return .ar
+            case "en": return .en
+            default: continue
+            }
         }
+        return .en
     }
 }
 

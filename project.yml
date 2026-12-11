@@ -56,6 +56,8 @@ targets:
       path: Widget/Info.plist
       properties:
         CFBundleDisplayName: Lemha
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, tr, ar]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UIAppFonts: [Amiri-Regular.ttf, Amiri-Bold.ttf, Newsreader.ttf]
