@@ -44,16 +44,16 @@ struct OnboardingView: View {
                 .frame(width: 112, height: 112)
                 .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
                 .shadow(color: .black.opacity(0.35), radius: 16, y: 12)
-                .padding(.top, 72)
+                .padding(.top, 150)
             Text("Lemha")
-                .font(.serif(.largeTitle, weight: .medium))
+                .font(.newsreader(34, weight: .medium, relativeTo: .largeTitle))
                 .padding(.top, 28)
             Text("لَمْحَة")
                 .font(.arabic(22, relativeTo: .title3))
                 .foregroundStyle(Color.lemhaGold)
             Spacer()
             Text(t("ob.welcome.title"))
-                .font(.system(size: 34, design: .serif))
+                .font(.newsreader(36, weight: .medium, relativeTo: .largeTitle))
                 .multilineTextAlignment(.center)
             Text(t("ob.welcome.body"))
                 .font(.body)
@@ -66,8 +66,8 @@ struct OnboardingView: View {
                 Text(t("ob.start"))
                     .font(.headline)
                     .frame(maxWidth: .infinity, minHeight: 56)
-                    .background(Color.lemhaCreamFixed, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                    .foregroundStyle(Color.lemhaForest)
+                    .background(Color.lemhaGold, in: Capsule())
+                    .foregroundStyle(Color.lemhaOnGold)
             }
             Text(t("ob.badges"))
                 .font(.footnote)
@@ -78,7 +78,21 @@ struct OnboardingView: View {
         .padding(.bottom, 24)
         .foregroundStyle(Color.lemhaCreamFixed)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.lemhaForest.ignoresSafeArea())
+        .background {
+            ZStack {
+                Color.lemhaForest.ignoresSafeArea()
+                WelcomeArch(finial: true)
+                    .stroke(Color.lemhaGold.opacity(0.55), lineWidth: 1.3)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 18)
+                    .padding(.bottom, 150)
+                WelcomeArch(finial: false)
+                    .stroke(Color.lemhaGold.opacity(0.2), lineWidth: 1)
+                    .padding(.horizontal, 30)
+                    .padding(.top, 30)
+                    .padding(.bottom, 160)
+            }
+        }
     }
 
     // MARK: Shared page layout
@@ -97,7 +111,7 @@ struct OnboardingView: View {
             .padding(.top, 24)
 
             Text(t(title))
-                .font(.system(size: 34, design: .serif))
+                .font(.newsreader(34, weight: .medium, relativeTo: .largeTitle))
                 .foregroundStyle(Color.lemhaInk)
                 .padding(.top, 32)
             if let body {
@@ -115,8 +129,8 @@ struct OnboardingView: View {
                 Text(t(primary))
                     .font(.headline)
                     .frame(maxWidth: .infinity, minHeight: 56)
-                    .background(Color.lemhaForest, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                    .foregroundStyle(Color.lemhaCreamFixed)
+                    .background(Color.lemhaGold, in: Capsule())
+                    .foregroundStyle(Color.lemhaOnGold)
             }
             if let secondary {
                 Button(t(secondary), action: next)
@@ -274,6 +288,26 @@ struct OnboardingView: View {
     }
 }
 
+/// The mihrab arch of the canvas with its finial: sides go straight down to the bottom of the rect.
+struct WelcomeArch: Shape {
+    var finial: Bool
+
+    func path(in r: CGRect) -> Path {
+        let shoulder = r.minY + r.width * 0.42, apex = r.minY + 24
+        var p = Path()
+        p.move(to: CGPoint(x: r.minX, y: r.maxY))
+        p.addLine(to: CGPoint(x: r.minX, y: shoulder))
+        p.addCurve(to: CGPoint(x: r.midX, y: apex), control1: CGPoint(x: r.minX, y: shoulder - r.width * 0.18), control2: CGPoint(x: r.midX - r.width * 0.3, y: apex + r.width * 0.14))
+        p.addCurve(to: CGPoint(x: r.maxX, y: shoulder), control1: CGPoint(x: r.midX + r.width * 0.3, y: apex + r.width * 0.14), control2: CGPoint(x: r.maxX, y: shoulder - r.width * 0.18))
+        p.addLine(to: CGPoint(x: r.maxX, y: r.maxY))
+        if finial {
+            p.move(to: CGPoint(x: r.midX, y: apex)); p.addLine(to: CGPoint(x: r.midX, y: apex - 14))
+            p.addEllipse(in: CGRect(x: r.midX - 4, y: apex - 22, width: 8, height: 8))
+        }
+        return p
+    }
+}
+
 /// Mimics the lock-screen rectangular widget inside the app.
 struct LockPreview: View {
     let item: Item
@@ -285,6 +319,7 @@ struct LockPreview: View {
                 ArabicText(text: item.arabic, size: 17, bold: true, lineLimit: 2, alignment: .leading)
             } else {
                 Text(item.display(language)).font(.system(size: 15, weight: .medium, design: .serif)).lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             Text(item.shortSource(language).uppercased())
                 .font(.system(size: 10, weight: .semibold))
