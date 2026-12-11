@@ -52,8 +52,14 @@ struct WidgetLook {
     var palette: ThemePalette { theme.palette }
     var arabicOnly: Bool { language == .ar }
 
+    /// The theme home widgets actually draw with: the Friday look replaces the pick on Fridays when it is on.
+    /// The in-app editor uses this too, so its preview matches the home screen.
+    static func effectiveTheme(_ selected: WidgetTheme, at date: Date, fridayThemeOn: Bool) -> WidgetTheme {
+        fridayThemeOn && ContextEngine.isFriday(date) ? .jumuah : selected
+    }
+
     static func make(at date: Date) -> WidgetLook {
-        let theme = Shared.fridayThemeOn && ContextEngine.isFriday(date) ? WidgetTheme.jumuah : Shared.activeTheme
+        let theme = effectiveTheme(Shared.activeTheme, at: date, fridayThemeOn: Shared.fridayThemeOn)
         return make(at: date, language: Shared.language, need: Shared.activeNeed, theme: theme,
              homeArabic: Shared.homeScreenShowsArabic, textSize: Shared.textSize)
     }

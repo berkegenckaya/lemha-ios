@@ -26,9 +26,10 @@ struct LemhaApp: App {
     private var language: AppLanguage { AppLanguage(rawValue: languageRaw) ?? .system }
 
     init() {
+        Self.styleNavigationBars()
         #if DEBUG
         // Screenshot hook: `-dbg_onboarded 1 -dbg_need patience -dbg_theme night -dbg_debugPremium 1 -dbg_language tr`.
-        for key in [Shared.Key.onboarded, Shared.Key.need, Shared.Key.theme, Shared.Key.language, Shared.Key.homeArabic, Shared.Key.textSize, "debugPremium"] {
+        for key in [Shared.Key.onboarded, Shared.Key.need, Shared.Key.theme, Shared.Key.language, Shared.Key.homeArabic, Shared.Key.textSize, Shared.Key.fridayTheme, "debugPremium"] {
             guard let value = UserDefaults.standard.string(forKey: "dbg_" + key) else { continue }
             if value == "1" || value == "0" {
                 Shared.defaults.set(value == "1", forKey: key)
@@ -63,6 +64,29 @@ struct LemhaApp: App {
         #endif
     }
 
+    /// Newsreader titles in the app's ink color for every navigation bar.
+    private static func styleNavigationBars() {
+        func newsreader(_ size: CGFloat) -> UIFont {
+            let base = UIFont(name: "Newsreader", size: size) ?? .systemFont(ofSize: size, weight: .semibold)
+            // Newsreader is a variable font: set the weight axis ("wght") directly.
+            let descriptor = base.fontDescriptor.addingAttributes([UIFontDescriptor.AttributeName(rawValue: kCTFontVariationAttribute as String): [0x7767_6874: 600]])
+            return UIFont(descriptor: descriptor, size: size)
+        }
+        let ink = UIColor(Color.lemhaInk)
+        let appearance = UINavigationBarAppearance()
+        appearance.configureWithTransparentBackground()
+        appearance.largeTitleTextAttributes = [.font: newsreader(36), .foregroundColor: ink]
+        appearance.titleTextAttributes = [.font: newsreader(18), .foregroundColor: ink]
+        let scrolled = UINavigationBarAppearance()
+        scrolled.configureWithDefaultBackground()
+        scrolled.backgroundColor = UIColor(Color.lemhaBackground).withAlphaComponent(0.92)
+        scrolled.largeTitleTextAttributes = appearance.largeTitleTextAttributes
+        scrolled.titleTextAttributes = appearance.titleTextAttributes
+        UINavigationBar.appearance().scrollEdgeAppearance = appearance
+        UINavigationBar.appearance().standardAppearance = scrolled
+        UINavigationBar.appearance().compactAppearance = scrolled
+    }
+
     var body: some Scene {
         WindowGroup {
             Group {
@@ -75,6 +99,7 @@ struct LemhaApp: App {
             .environmentObject(favorites)
             .environmentObject(store)
             .tint(.lemhaAccent)
+            .preferredColorScheme(.dark)
             .onAppear {
                 #if DEBUG
                 if let id = UserDefaults.standard.string(forKey: "dbg_openItem") { openedItem = ContentStore.item(id: id) }

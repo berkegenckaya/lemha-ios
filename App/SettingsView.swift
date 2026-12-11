@@ -17,6 +17,7 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                Group {
                 Section {
                     if store.isPremium {
                         Label(t("premium.active"), systemImage: "checkmark.seal.fill")
@@ -100,6 +101,8 @@ struct SettingsView: View {
                     }
                 }
                 #endif
+                }
+                .listRowBackground(Color.lemhaCard)
             }
             .scrollContentBackground(.hidden)
             .background(Color.lemhaBackground)
@@ -114,6 +117,8 @@ struct ThemeSwatch: View {
     let language: AppLanguage
     let selected: Bool
     let locked: Bool
+    /// Light or dark variant of the swatch, matching the home screen rather than the app.
+    var scheme: ColorScheme = .light
     var action: () -> Void
 
     var body: some View {
@@ -128,8 +133,9 @@ struct ThemeSwatch: View {
                     .foregroundStyle(p.ink)
                     .frame(maxWidth: .infinity, minHeight: 64)
                     .background(p.background, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .environment(\.colorScheme, scheme)
                     .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .stroke(selected ? Color.lemhaAccent : Color.black.opacity(0.08), lineWidth: selected ? 2.5 : 1))
+                        .stroke(selected ? Color.lemhaAccent : Color.lemhaCardBorder, lineWidth: selected ? 2.5 : 1))
 
                     if locked {
                         Image(systemName: "lock.fill")

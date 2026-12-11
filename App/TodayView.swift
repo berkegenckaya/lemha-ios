@@ -18,7 +18,15 @@ struct TodayView: View {
         let item = ContextEngine.item(at: now, need: need)
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
+                VStack(alignment: .leading, spacing: 22) {
+                    ScreenTitle(title: L10n.t("today", language), overline: DateLine.gregorian(now, language),
+                                trailing: language == .ar ? nil : DateLine.hijri(now), language: language)
+                        .padding(.top, 12)
+
+                    ItemCard(item: item, language: language,
+                             caption: ContextEngine.caption(at: now, item: item, need: need, language: language))
+                        .padding(.horizontal, 16)
+
                     NeedPicker(language: language, selected: need) { pick in
                         if pick != nil && !store.isPremium {
                             store.showPaywall = true
@@ -28,26 +36,23 @@ struct TodayView: View {
                         WidgetCenter.shared.reloadAllTimelines()
                     }
 
-                    ItemCard(item: item, language: language,
-                             caption: ContextEngine.caption(at: now, item: item, need: need, language: language))
-                        .padding(.horizontal)
-
                     if ContextEngine.isFriday(now) {
                         Button { fridaySheet = true } label: {
                             Label(L10n.t("friday.shareButton", language), systemImage: "moon.stars.fill")
                                 .font(.subheadline.weight(.semibold))
                                 .frame(maxWidth: .infinity, minHeight: 48)
-                                .background(Color.lemhaForest, in: Capsule())
-                                .foregroundStyle(Color.lemhaCreamFixed)
+                                .plainSurface(radius: 24)
+                                .foregroundStyle(Color.lemhaInk)
                         }
-                        .padding(.horizontal)
+                        .buttonStyle(.plain)
+                        .padding(.horizontal, 16)
                         .sheet(isPresented: $fridaySheet) { FridayShareSheet(item: item, language: language) }
                     }
                 }
-                .padding(.vertical)
+                .padding(.bottom, 24)
             }
             .background(Color.lemhaBackground)
-            .navigationTitle(L10n.t("today", language))
+            .toolbar(.hidden, for: .navigationBar)
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active {
                     now = Shared.now
@@ -76,9 +81,9 @@ struct NeedPicker: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(L10n.t("needs.title", language))
-                .font(.subheadline.weight(.semibold))
+                .font(.footnote.weight(.semibold))
                 .foregroundStyle(Color.lemhaMuted)
-                .padding(.horizontal)
+                .padding(.horizontal, 24)
             ScrollViewReader { proxy in
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
@@ -92,7 +97,7 @@ struct NeedPicker: View {
                             .id(need)
                         }
                     }
-                    .padding(.horizontal)
+                    .padding(.horizontal, 16)
                 }
                 .onAppear { if let selected { proxy.scrollTo(selected, anchor: .center) } }
             }
@@ -103,16 +108,16 @@ struct NeedPicker: View {
         Button(action: action) {
             HStack(spacing: 6) {
                 Image(systemName: symbol).font(.footnote)
-                Text(label).font(.subheadline.weight(.medium))
+                Text(label).font(.subheadline.weight(isOn ? .semibold : .medium))
                 if locked {
                     Image(systemName: "lock.fill").font(.caption2).opacity(0.6)
                 }
             }
             .padding(.horizontal, 14)
             .frame(minHeight: 40)
-            .background(isOn ? Color.lemhaForest : Color.lemhaCard, in: Capsule())
-            .foregroundStyle(isOn ? Color.lemhaCreamFixed : Color.lemhaInk)
-            .overlay(Capsule().stroke(isOn ? .clear : Color.lemhaMuted.opacity(0.25)))
+            .background(isOn ? Color.lemhaInk : Color.lemhaCard, in: Capsule())
+            .foregroundStyle(isOn ? Color.lemhaBackground : Color.lemhaInk)
+            .overlay(Capsule().stroke(isOn ? .clear : Color(hex: 0x2A3A33)))
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isOn ? .isSelected : [])

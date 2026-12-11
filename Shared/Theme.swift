@@ -14,14 +14,25 @@ extension Color {
         })
     }
 
-    static let lemhaBackground = dynamic(light: 0xF7F3EA, dark: 0x101512)
-    static let lemhaCard = dynamic(light: 0xFFFFFF, dark: 0x1A211D)
-    static let lemhaInk = dynamic(light: 0x1F2A24, dark: 0xECE7DB)
-    static let lemhaMuted = dynamic(light: 0x5F6A64, dark: 0x9AA39D)
-    static let lemhaAccent = dynamic(light: 0x2F5D50, dark: 0x7FB8A4)
-    static let lemhaForest = Color(hex: 0x1F3D34)
+    // App palette (dark green design, Dec 2026). The app always runs in dark mode.
+    static let lemhaBackground = Color(hex: 0x0D1512)
+    static let lemhaCard = Color(hex: 0x15201B)
+    static let lemhaCardBorder = Color(hex: 0x22302A)
+    static let lemhaInk = Color(hex: 0xECE8DE)
+    static let lemhaMuted = Color(hex: 0x8E9A93)
+    static let lemhaAccent = Color(hex: 0xE3B35C)
+    static let lemhaSection = Color(hex: 0xD9A86A)
+    static let lemhaForest = Color(hex: 0x1A3A2F)
     static let lemhaCreamFixed = Color(hex: 0xF4EEDF)
+    static let lemhaHeroMuted = Color(hex: 0xB9C4BC)
     static let lemhaGold = Color(hex: 0xE3B35C)
+    static let lemhaOnGold = Color(hex: 0x10201A)
+
+    // The cream widget and share-card theme keeps its own light/dark colors.
+    static let creamBackground = dynamic(light: 0xF7F3EA, dark: 0x101512)
+    static let creamInk = dynamic(light: 0x1F2A24, dark: 0xECE7DB)
+    static let creamMuted = dynamic(light: 0x5F6A64, dark: 0x9AA39D)
+    static let creamAccent = dynamic(light: 0x2F5D50, dark: 0x7FB8A4)
 }
 
 /// Colors for one widget theme.
@@ -35,7 +46,7 @@ struct ThemePalette {
 extension WidgetTheme {
     var palette: ThemePalette {
         switch self {
-        case .cream: ThemePalette(background: .lemhaBackground, ink: .lemhaInk, muted: .lemhaMuted, accent: .lemhaAccent)
+        case .cream: ThemePalette(background: .creamBackground, ink: .creamInk, muted: .creamMuted, accent: .creamAccent)
         case .night: ThemePalette(background: Color(hex: 0x1F3D34), ink: Color(hex: 0xF4EEDF), muted: Color(hex: 0xB9C4BC), accent: Color(hex: 0xE3B35C))
         case .sand: ThemePalette(background: Color(hex: 0xE9DCC3), ink: Color(hex: 0x3A2E1F), muted: Color(hex: 0x6E5F4B), accent: Color(hex: 0x8A5A2B))
         case .ink: ThemePalette(background: Color(hex: 0x111111), ink: Color(hex: 0xF2F2F2), muted: Color(hex: 0x9A9A9A), accent: Color(hex: 0xC9A96E))
@@ -54,6 +65,11 @@ extension Font {
 
     static func serif(_ style: Font.TextStyle, weight: Font.Weight = .regular) -> Font {
         .system(style, design: .serif).weight(weight)
+    }
+
+    /// Newsreader (bundled, OFL, variable weight and optical size) for headings and translations in the app.
+    static func newsreader(_ size: CGFloat, weight: Font.Weight = .regular, relativeTo style: Font.TextStyle = .body) -> Font {
+        .custom("Newsreader", size: size, relativeTo: style).weight(weight)
     }
 }
 

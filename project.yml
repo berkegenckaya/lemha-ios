@@ -32,7 +32,7 @@ targets:
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [en, tr, ar]
         ITSAppUsesNonExemptEncryption: false
-        UIAppFonts: [Amiri-Regular.ttf, Amiri-Bold.ttf]
+        UIAppFonts: [Amiri-Regular.ttf, Amiri-Bold.ttf, Newsreader.ttf]
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
@@ -58,7 +58,7 @@ targets:
         CFBundleDisplayName: Lemha
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        UIAppFonts: [Amiri-Regular.ttf, Amiri-Bold.ttf]
+        UIAppFonts: [Amiri-Regular.ttf, Amiri-Bold.ttf, Newsreader.ttf]
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:

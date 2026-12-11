@@ -21,22 +21,23 @@ struct WidgetEditorView: View {
     /// Built from the same inputs the widget uses, so the preview matches what lands on screen.
     private var look: WidgetLook {
         WidgetLook.make(at: Shared.now, language: language, need: store.isPremium ? Need(rawValue: needRaw) : nil,
-                        theme: theme, homeArabic: homeArabic, textSize: TextSize(rawValue: textSizeRaw) ?? .medium)
+                        theme: WidgetLook.effectiveTheme(theme, at: Shared.now, fridayThemeOn: fridayTheme), homeArabic: homeArabic, textSize: TextSize(rawValue: textSizeRaw) ?? .medium)
     }
 
     var body: some View {
         Form {
+            Group {
             Section {
                 previews
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
             }
 
-            Section(t("themes.title")) {
+            Section {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 92), spacing: 12)], spacing: 12) {
                     ForEach(WidgetTheme.selectable) { option in
                         ThemeSwatch(theme: option, language: language, selected: option == theme,
-                                    locked: option.isPremium && !store.isPremium) {
+                                    locked: option.isPremium && !store.isPremium, scheme: systemScheme) {
                             if option.isPremium && !store.isPremium {
                                 store.showPaywall = true
                             } else {
@@ -46,6 +47,12 @@ struct WidgetEditorView: View {
                     }
                 }
                 .padding(.vertical, 6)
+            } header: {
+                Text(t("themes.title"))
+            } footer: {
+                if WidgetLook.effectiveTheme(theme, at: Shared.now, fridayThemeOn: fridayTheme) != theme {
+                    Text(t("friday.themeToday"))
+                }
             }
 
             Section {
@@ -76,6 +83,8 @@ struct WidgetEditorView: View {
                 Label(t("widget.lock"), systemImage: "lock.iphone")
                 Label(t("widget.home"), systemImage: "square.grid.2x2")
             }
+            }
+            .listRowBackground(Color.lemhaCard)
         }
         .scrollContentBackground(.hidden)
         .background(Color.lemhaBackground)
@@ -88,6 +97,12 @@ struct WidgetEditorView: View {
     }
 
     private func reload() { WidgetCenter.shared.reloadAllTimelines() }
+
+    /// The phone's own light/dark setting. The app itself always runs dark, but home widgets follow the system,
+    /// and the cream theme has a light and a dark variant.
+    private var systemScheme: ColorScheme {
+        UIScreen.main.traitCollection.userInterfaceStyle == .dark ? .dark : .light
+    }
 
     private var previews: some View {
         VStack(spacing: 18) {
@@ -124,5 +139,6 @@ struct WidgetEditorView: View {
                 .shadow(color: .black.opacity(0.08), radius: 8, y: 4)
         }
         .padding(.vertical, 8)
+        .environment(\.colorScheme, systemScheme)
     }
 }
