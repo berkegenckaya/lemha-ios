@@ -88,14 +88,20 @@ struct ShareMenu<Label: View>: View {
     let item: Item
     let language: AppLanguage
     @ViewBuilder var label: () -> Label
-    @State private var shareImage: Image?
+    @State private var postImage: Image?
+    @State private var storyImage: Image?
     @State private var fridaySheet = false
 
     var body: some View {
         Menu {
-            if let shareImage {
-                ShareLink(item: shareImage, preview: SharePreview(item.fullSource(language), image: shareImage)) {
+            if let postImage {
+                ShareLink(item: postImage, preview: SharePreview(item.fullSource(language), image: postImage)) {
                     SwiftUI.Label(L10n.t("share.image", language), systemImage: "photo")
+                }
+            }
+            if let storyImage {
+                ShareLink(item: storyImage, preview: SharePreview(item.fullSource(language), image: storyImage)) {
+                    SwiftUI.Label(L10n.t("share.storyImage", language), systemImage: "rectangle.portrait")
                 }
             }
             ShareLink(item: item.shareText) {
@@ -108,7 +114,10 @@ struct ShareMenu<Label: View>: View {
             }
         } label: { label() }
             .accessibilityLabel(L10n.t("share", language))
-            .task(id: item.id) { shareImage = ShareCard.render(item: item, language: language, theme: Shared.activeTheme) }
+            .task(id: item.id) {
+                postImage = ShareCard.render(item: item, language: language, format: .post)
+                storyImage = ShareCard.render(item: item, language: language, format: .story)
+            }
             .sheet(isPresented: $fridaySheet) { FridayShareSheet(item: item, language: language) }
     }
 }

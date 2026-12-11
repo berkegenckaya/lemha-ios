@@ -143,7 +143,7 @@ struct OrnamentLayer: View {
     }
 
     /// Tulip outline in unit coordinates (centered at 0, about one unit tall): three petals, stem, two leaves.
-    private static let tulip: Path = Path { p in
+    static let tulip: Path = Path { p in
         p.move(to: CGPoint(x: 0, y: -0.5))
         p.addCurve(to: CGPoint(x: 0, y: 0.12), control1: CGPoint(x: 0.13, y: -0.36), control2: CGPoint(x: 0.15, y: -0.08))
         p.addCurve(to: CGPoint(x: 0, y: -0.5), control1: CGPoint(x: -0.15, y: -0.08), control2: CGPoint(x: -0.13, y: -0.36))

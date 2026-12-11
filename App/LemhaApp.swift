@@ -41,24 +41,23 @@ struct LemhaApp: App {
             if text == "none" { Shared.defaults.removeObject(forKey: "debugDate") } else { Shared.defaults.set(text, forKey: "debugDate") }
             WidgetCenter.shared.reloadAllTimelines()
         }
-        // `-dbg_shareOut /path.png -dbg_shareItem q2_153 -dbg_language tr` renders the share card and exits.
-        if let out = UserDefaults.standard.string(forKey: "dbg_shareOut") {
-            let item = ContentStore.item(id: UserDefaults.standard.string(forKey: "dbg_shareItem") ?? "") ?? .fallback
-            let theme = WidgetTheme(rawValue: UserDefaults.standard.string(forKey: "dbg_shareTheme") ?? "") ?? .cream
-            let renderer = ImageRenderer(content: ShareCard(item: item, language: Shared.language, theme: theme))
-            renderer.proposedSize = ProposedViewSize(ShareCard.size)
-            renderer.scale = 1
-            try? renderer.uiImage?.pngData()?.write(to: URL(fileURLWithPath: out))
-        }
-        // `-dbg_fridayOut /dir -dbg_language tr` renders every Friday card design into the directory.
-        if let dir = UserDefaults.standard.string(forKey: "dbg_fridayOut") {
-            let item = ContentStore.item(id: UserDefaults.standard.string(forKey: "dbg_shareItem") ?? "q62_9") ?? .fallback
-            for (i, style) in FridayStyle.allCases.enumerated() {
-                let message = FridayGreetings.all(Shared.language)[i]
-                let renderer = ImageRenderer(content: FridayGreetingCard(item: item, message: message, language: Shared.language, style: style))
-                renderer.proposedSize = ProposedViewSize(FridayGreetingCard.size)
+        // `-dbg_shareOut /dir -dbg_shareItems q2_153,he4716 -dbg_language tr` renders post and story cards
+        // and the Friday card for each item into the directory.
+        if let dir = UserDefaults.standard.string(forKey: "dbg_shareOut") {
+            let ids = (UserDefaults.standard.string(forKey: "dbg_shareItems") ?? "q2_153").split(separator: ",").map(String.init)
+            func write(_ view: some View, _ size: CGSize, _ name: String) {
+                let renderer = ImageRenderer(content: view)
+                renderer.proposedSize = ProposedViewSize(size)
                 renderer.scale = 1
-                try? renderer.uiImage?.pngData()?.write(to: URL(fileURLWithPath: dir + "/friday\(i).png"))
+                do { try renderer.uiImage?.pngData()?.write(to: URL(fileURLWithPath: dir + "/" + name + ".png")) } catch { NSLog("LEMHA share: \(error)") }
+                NSLog("LEMHA share \(name): \(renderer.uiImage == nil ? "nil" : "ok")")
+            }
+            for id in ids {
+                guard let item = LibraryStore.item(id: id) else { NSLog("LEMHA share: no item \(id)"); continue }
+                for format in ShareFormat.allCases {
+                    write(ShareCard(item: item, language: Shared.language, format: format), format.size, "\(id)_\(format)")
+                    write(FridayGreetingCard(item: item, message: FridayGreetings.all(Shared.language)[1], language: Shared.language, format: format), format.size, "\(id)_friday_\(format)")
+                }
             }
         }
         #endif

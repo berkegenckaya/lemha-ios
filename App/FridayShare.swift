@@ -38,148 +38,100 @@ enum FridayGreetings {
     }
 }
 
-/// One of the card designs offered when sharing a Friday message.
-enum FridayStyle: CaseIterable, Identifiable {
-    case forest, midnight, cream, rose, ink
-
-    var id: Self { self }
-
-    var palette: ThemePalette {
-        switch self {
-        case .forest: WidgetTheme.jumuah.palette
-        case .midnight: WidgetTheme.navy.palette
-        case .cream: ThemePalette(background: Color(hex: 0xF7F3EA), ink: Color(hex: 0x1F2A24), muted: Color(hex: 0x5F6A64), accent: Color(hex: 0x2F5D50))
-        case .rose: WidgetTheme.rose.palette
-        case .ink: WidgetTheme.ink.palette
-        }
-    }
-}
-
-/// 4:5 Friday greeting card: a wish on top, one verse or hadith below.
+/// Friday card from the canvas: navy, double mihrab arch and a faint tulip; the wish on top, one verse or hadith below.
 struct FridayGreetingCard: View {
-    static let size = ShareCard.size
-
     let item: Item
     let message: String
     let language: AppLanguage
-    let style: FridayStyle
-
-    private var colors: ThemePalette { style.palette }
+    var format: ShareFormat = .post
 
     private var arabicSize: CGFloat {
         switch item.arabic.count {
-        case ..<60: 64
-        case ..<120: 52
-        case ..<200: 42
-        default: 34
+        case ..<60: 21
+        case ..<120: 18
+        case ..<200: 15
+        default: 13
         }
     }
 
     private var translationSize: CGFloat {
         switch item.translation(language)?.count ?? 0 {
-        case ..<100: 38
-        case ..<200: 33
-        default: 28
-        }
-    }
-
-    @ViewBuilder private var ornament: some View {
-        switch style {
-        case .forest:
-            ZStack {
-                Circle().stroke(colors.accent.opacity(0.35), lineWidth: 3).frame(width: 150, height: 150)
-                Image(systemName: "moon.stars.fill").font(.system(size: 64)).foregroundStyle(colors.accent)
-            }
-        case .midnight:
-            HStack(spacing: 18) {
-                ForEach(0..<3) { i in
-                    Image(systemName: "star.fill").font(.system(size: i == 1 ? 44 : 26)).foregroundStyle(colors.accent)
-                }
-            }
-        case .cream:
-            Image(systemName: "leaf.fill").font(.system(size: 60)).foregroundStyle(colors.accent)
-        case .rose:
-            ZStack {
-                ForEach(0..<8) { i in
-                    Capsule().fill(colors.accent.opacity(0.7)).frame(width: 14, height: 46).offset(y: -34)
-                        .rotationEffect(.degrees(Double(i) * 45))
-                }
-            }
-            .frame(width: 110, height: 110)
-        case .ink:
-            Rectangle().fill(colors.accent).frame(width: 90, height: 3)
+        case ..<100: 16
+        case ..<200: 14
+        default: 12
         }
     }
 
     var body: some View {
+        let s = format.scale
+        let p = ShareLook.friday.palette
         let translation = item.translation(language)
         ZStack {
-            colors.background
-            if style == .forest || style == .cream {
-                RoundedRectangle(cornerRadius: 36, style: .continuous)
-                    .stroke(colors.accent.opacity(0.45), lineWidth: 4)
-                    .padding(40)
-            }
-
-            VStack(spacing: 0) {
-                ornament.padding(.bottom, 40)
-
+            ShareArt(look: .friday, format: format)
+            VStack(spacing: 16 * s) {
+                // The Arabic wish heads every card; an Arabic message would repeat it.
+                if language != .ar {
+                    Text("جُمُعَة مُبَارَكَة")
+                        .font(.arabic(42 * s, bold: true))
+                        .foregroundStyle(p.accent)
+                }
                 Text(message)
-                    .font(language == .ar ? .arabic(84, bold: true) : .system(size: 80, weight: .semibold, design: .serif))
+                    .font(language == .ar ? .arabic(38 * s, bold: true) : .custom("Newsreader", size: 32 * s).weight(.semibold))
                     .multilineTextAlignment(.center)
                     .minimumScaleFactor(0.5)
-                    .foregroundStyle(colors.ink)
-
-                Rectangle().fill(colors.accent.opacity(0.6)).frame(width: 110, height: 3).padding(.vertical, 44)
-
-                ArabicText(text: item.arabic, size: arabicSize)
-                    .foregroundStyle(colors.ink)
-                    .lineSpacing(10)
-                if let translation {
+                    .lineLimit(3)
+                    .foregroundStyle(language == .ar ? p.accent : p.ink)
+                Rectangle().fill(p.accent).frame(width: 44 * s, height: max(1, s * 0.6)).padding(.vertical, 6 * s)
+                Text(item.arabic)
+                    .font(.arabic(arabicSize * s))
+                    .lineSpacing(arabicSize * s * 0.4)
+                    .multilineTextAlignment(.center)
+                    .minimumScaleFactor(0.5)
+                    .foregroundStyle(p.ink)
+                if let translation, language != .ar {
                     Text(translation)
-                        .font(.system(size: translationSize, design: .serif))
+                        .font(.custom("Newsreader", size: translationSize * s))
+                        .lineSpacing(3 * s)
                         .multilineTextAlignment(.center)
-                        .foregroundStyle(colors.muted)
-                        .padding(.top, 24)
+                        .minimumScaleFactor(0.5)
+                        .foregroundStyle(p.ink)
                 }
                 Text(item.fullSource(language))
-                    .font(.system(size: 28, weight: .medium))
-                    .foregroundStyle(colors.accent)
-                    .padding(.top, 22)
-
-                Spacer(minLength: 24)
-
-                HStack(spacing: 14) {
-                    Image("Logo").resizable().frame(width: 48, height: 48)
-                        .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
-                    Text("Lemha").font(.system(size: 34, weight: .semibold, design: .serif)).foregroundStyle(colors.ink)
-                    Text("لمحة").font(.arabic(36)).foregroundStyle(colors.accent)
-                }
-                .environment(\.layoutDirection, .leftToRight)
+                    .font(.system(size: 12 * s))
+                    .foregroundStyle(p.muted)
             }
-            .padding(.horizontal, 96)
-            .padding(.vertical, 104)
+            .padding(.horizontal, (format == .post ? 50 : 40) * s)
+            .padding(.top, (format == .post ? 120 : 110) * s)
+            .padding(.bottom, 64 * s)
+            .frame(width: format.size.width, height: format.size.height, alignment: format == .post ? .top : .center)
+
+            Text("LEMHA")
+                .font(.custom("Newsreader", size: 13 * s).weight(.medium))
+                .tracking(3 * s)
+                .foregroundStyle(p.accent.opacity(0.75))
+                .frame(maxHeight: .infinity, alignment: .bottom)
+                .padding(.bottom, 26 * s)
         }
-        .frame(width: Self.size.width, height: Self.size.height)
+        .frame(width: format.size.width, height: format.size.height)
         .environment(\.layoutDirection, language.isRTL ? .rightToLeft : .leftToRight)
         .environment(\.colorScheme, .light)
     }
 
     @MainActor
-    static func render(item: Item, message: String, language: AppLanguage, style: FridayStyle) -> Image? {
-        let renderer = ImageRenderer(content: FridayGreetingCard(item: item, message: message, language: language, style: style))
-        renderer.proposedSize = ProposedViewSize(size)
+    static func render(item: Item, message: String, language: AppLanguage, format: ShareFormat) -> Image? {
+        let renderer = ImageRenderer(content: FridayGreetingCard(item: item, message: message, language: language, format: format))
+        renderer.proposedSize = ProposedViewSize(format.size)
         renderer.scale = 1
         return renderer.uiImage.map { Image(uiImage: $0) }
     }
 }
 
-/// Sheet: swipe between card designs, change the wish, share the picture.
+/// Sheet: swipe between post and story, change the wish, share the picture.
 struct FridayShareSheet: View {
     let item: Item
     let language: AppLanguage
     @Environment(\.dismiss) private var dismiss
-    @State private var style = FridayStyle.forest
+    @State private var format = ShareFormat.post
     @State private var messageIndex: Int
     @State private var shareImage: Image?
 
@@ -200,22 +152,24 @@ struct FridayShareSheet: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 16) {
-                TabView(selection: $style) {
-                    ForEach(FridayStyle.allCases) { s in
-                        GeometryReader { geo in
-                            let scale = min(geo.size.width / FridayGreetingCard.size.width, geo.size.height / FridayGreetingCard.size.height)
-                            FridayGreetingCard(item: item, message: message, language: language, style: s)
-                                .scaleEffect(scale)
-                                .frame(width: FridayGreetingCard.size.width * scale, height: FridayGreetingCard.size.height * scale)
-                                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                                .shadow(color: .black.opacity(0.12), radius: 10, y: 4)
-                                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        }
-                        .padding(.horizontal, 24)
-                        .tag(s)
-                    }
+                Picker("", selection: $format) {
+                    Text(t("share.post")).tag(ShareFormat.post)
+                    Text(t("share.story")).tag(ShareFormat.story)
                 }
-                .tabViewStyle(.page(indexDisplayMode: .always))
+                .pickerStyle(.segmented)
+                .padding(.horizontal, 24)
+
+                GeometryReader { geo in
+                    let size = format.size
+                    let scale = min(geo.size.width / size.width, geo.size.height / size.height)
+                    FridayGreetingCard(item: item, message: message, language: language, format: format)
+                        .scaleEffect(scale)
+                        .frame(width: size.width * scale, height: size.height * scale)
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .shadow(color: .black.opacity(0.3), radius: 12, y: 6)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+                .padding(.horizontal, 24)
 
                 HStack(spacing: 12) {
                     Button { messageIndex += 1 } label: {
@@ -223,12 +177,15 @@ struct FridayShareSheet: View {
                             .frame(maxWidth: .infinity, minHeight: 44)
                     }
                     .buttonStyle(.bordered)
+                    .tint(Color.lemhaGold)
                     if let shareImage {
                         ShareLink(item: shareImage, preview: SharePreview(message, image: shareImage)) {
                             Label(t("share"), systemImage: "square.and.arrow.up")
                                 .frame(maxWidth: .infinity, minHeight: 44)
                         }
                         .buttonStyle(.borderedProminent)
+                        .tint(Color.lemhaGold)
+                        .foregroundStyle(Color.lemhaOnGold)
                     }
                 }
                 .padding(.horizontal, 24)
@@ -240,8 +197,8 @@ struct FridayShareSheet: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button(t("done")) { dismiss() } }
             }
-            .task(id: "\(style.hashValue)-\(messageIndex)") {
-                shareImage = FridayGreetingCard.render(item: item, message: message, language: language, style: style)
+            .task(id: "\(format.hashValue)-\(messageIndex)") {
+                shareImage = FridayGreetingCard.render(item: item, message: message, language: language, format: format)
             }
         }
         .environment(\.layoutDirection, language.isRTL ? .rightToLeft : .leftToRight)
