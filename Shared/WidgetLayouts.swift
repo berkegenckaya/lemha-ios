@@ -30,10 +30,21 @@ enum LockFit {
         language == .ar ? ({ $0.arabic.count }, 45) : ({ $0.display(language).count }, 64)
     }
 
+    /// Verses always keep their Arabic line; a hadith keeps it only when both lines fit.
+    static func mediumShowsArabic(_ item: Item, _ language: AppLanguage) -> Bool {
+        item.type == .verse || max(item.display(language).count, item.arabic.count) <= 95
+    }
+
     /// The medium Home Screen widget holds about twice as much, less when the Arabic line is shown too.
     static func mediumRule(_ language: AppLanguage, withArabic: Bool) -> (length: (Item) -> Int, limit: Int) {
         if language == .ar { return ({ $0.arabic.count }, 110) }
-        if withArabic { return ({ max($0.display(language).count, $0.arabic.count) }, 95) }
+        if withArabic {
+            // A hadith whose Arabic is too long shows its translation alone, which takes up to 140 characters.
+            return ({ item in
+                mediumShowsArabic(item, language) ? max(item.display(language).count, item.arabic.count)
+                    : Int((Double(item.display(language).count) * 95 / 140).rounded(.up))
+            }, 95)
+        }
         return ({ $0.display(language).count }, 140)
     }
 }
@@ -165,7 +176,7 @@ struct HomeMediumLayout: View {
     var body: some View {
         let item = look.item
         let s = look.textSize.scale
-        let withArabic = look.homeArabic || look.arabicOnly
+        let withArabic = look.arabicOnly || (look.homeArabic && LockFit.mediumShowsArabic(item, look.language))
         VStack(spacing: 6) {
             HStack {
                 CaptionLabel(look: look)

@@ -17,6 +17,9 @@ enum ContextEngine {
 
     static let boundaryHours = [0, 5, 12, 17, 22]
 
+    /// Tag of the short HadeethEnc hadiths in pool.json.
+    static let hadeethTag = "hadeethenc"
+
     /// Themes that join the Ramadan selection without being limited to Ramadan like `ramadan` items are.
     static let ramadanThemes: Set<String> = ["quran", "vigil", "charity"]
 
@@ -153,7 +156,14 @@ enum ContextEngine {
             return pool.isEmpty ? Item.fallback : pick(pool, turn: turn, stream: tag == "evening" ? 4 : 5)
         case nil:
             // Daytime leaves out what the morning and evening pools draw from, so an item doesn't show twice a day.
-            var pool = narrow(base.filter { Set($0.tags).isDisjoint(with: ["morning", "evening", "general"]) })
+            let daytime = base.filter { Set($0.tags).isDisjoint(with: ["morning", "evening", "general"]) }
+            // Every other day the daytime slot shows a hadith from the HadeethEnc pool, so the few hundred
+            // short hadiths don't crowd out the verses. Only full fits: when fewer than three fit, verses stay.
+            let hadiths = fitting(daytime.filter { $0.tags.contains(hadeethTag) })
+            if day % 2 == 1, hadiths.count >= 3 {
+                return pick(hadiths, turn: day / 2, stream: 7)
+            }
+            var pool = narrow(daytime.filter { !$0.tags.contains(hadeethTag) })
             if pool.isEmpty { pool = narrow(base) }
             return pool.isEmpty ? Item.fallback : pick(pool, turn: day, stream: 6)
         }

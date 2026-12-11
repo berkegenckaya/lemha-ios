@@ -244,15 +244,24 @@ struct HadithTopicsView: View {
 struct HadithTopicView: View {
     let topic: LibraryGroup
     let language: AppLanguage
+    @State private var widgetOnly = false
     @State private var selected: Item?
 
     var body: some View {
-        let items = LibraryStore.items(in: topic)
+        let all = LibraryStore.items(in: topic)
+        let inWidget = all.filter(LibraryStore.inWidget)
+        let items = widgetOnly ? inWidget : all
         LibraryPage {
             ForestHeader(eyebrow: L10n.t("hadith.topicEyebrow", language), title: topic.title.value(language),
-                         subtitle: topic.subtitle.value(language), arabic: topic.arabic, language: language)
+                         subtitle: topic.subtitle.value(language), arabic: topic.arabic, language: language) {
+                // The tab appears only for topics with hadiths that the widget can show in full.
+                if !inWidget.isEmpty {
+                    PillTabs(tabs: [(false, L10n.t("all", language)), (true, L10n.t("widget.row", language))], selection: $widgetOnly)
+                }
+            }
         } content: {
-            ItemList(items: items, caption: countLabel(items.count, "count.hadith", language), language: language) { selected = $0 }
+            ItemList(items: items, caption: widgetOnly ? L10n.t("topic.widgetCaption", language) : countLabel(items.count, "count.hadith", language),
+                     language: language) { selected = $0 }
         }
         .sheet(item: $selected) { DetailSheet(item: $0, language: language) }
     }

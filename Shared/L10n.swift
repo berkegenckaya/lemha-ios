@@ -153,6 +153,7 @@ enum L10n {
         ("ob.next", "Devam", "Continue", "متابعة"),
         // 1.1 library
         ("back", "Geri", "Back", "رجوع"),
+        ("topic.widgetCaption", "Ana ekrandaki widget'ta da çıkan hadisler", "Hadith that also appear in your widget", "أحاديث تظهر أيضًا في الودجت"),
         ("readFull", "Tamamı ve şerh", "Full text and explanation", "النص كاملًا والشرح"),
         ("quran", "Kur'an", "Qur'an", "القرآن"),
         ("library.search", "Ayet, hadis, dua veya konu ara", "Search verses, hadith, prayers or topics", "ابحث في الآيات والأحاديث والأدعية"),

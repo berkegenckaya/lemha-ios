@@ -14,6 +14,7 @@ SRC = Path(sys.argv[1])
 ROOT = Path(__file__).resolve().parent.parent
 OUT_LIB = ROOT / "App/Resources/library.json"
 OUT_SHARH = ROOT / "App/Resources/sharh.json"
+OUT_POOL = ROOT / "Shared/Resources/pool.json"
 
 cats = json.load(open(SRC / "cats_tr.json"))
 cat_ids = json.load(open(SRC / "cat_ids.json"))
@@ -298,3 +299,38 @@ for name, groups in (("hadith", hadith_topics), ("seerah", seerah), ("dhikr", dh
     print(name, [(g["id"], len(g["items"])) for g in groups])
 print("items", len(used), "sharh", len(sharh), "matched content hadiths", len(matched))
 print(matched)
+
+
+# Widget pool: library hadiths whose full translation fits the medium widget (140 characters; the
+# Arabic line is left out there when it is longer). Shared with the widget through pool.json.
+WIDGET_MAX = 140
+# Kept in the library, left out of the widget: rulings and texts that read wrong alone on a home
+# screen without their explanation, praise of particular Companions, and a garbled record.
+WIDGET_SKIP = {
+    "he2986", "he4521", "he5830", "he58102", "he65371", "he65081", "he65082", "he8914", "he8945",
+    "he8951", "he65553", "he65739", "he11148", "he11169", "he3773", "he10416", "he6982", "he65043",
+    "he6265", "he65022", "he65038",
+}
+NEED_TAGS = {"tovbe": "forgiveness", "ilim": "knowledge", "aile": "family", "kader": "patience", "kuran": "quran"}
+group_of = {}
+for g in hadith_topics + seerah + dhikr:
+    for i in g["items"]:
+        group_of.setdefault(i, []).append(g["id"])
+twins = {f"he{v[0]}" for v in matched.values()}
+pool, seen_text = [], set()
+for iid in sorted(used, key=lambda x: int(x[2:])):
+    it = items[iid]
+    text = it["text"]["tr"]
+    if len(text) > WIDGET_MAX or iid in WIDGET_SKIP or iid in twins or text in seen_text:
+        continue
+    seen_text.add(text)
+    groups = group_of[iid]
+    tags = ["hadeethenc"]
+    tags += sorted({NEED_TAGS[g] for g in groups if g in NEED_TAGS})
+    if "oruc" in groups:
+        tags.append("ramadan")
+    if "sabahaksam" in groups or "uyku" in groups:
+        tags.append("evening" if re.search(r"gece|akşam|yat", text, re.I) else "morning")
+    pool.append({**it, "tags": tags})
+OUT_POOL.write_text(json.dumps(pool, ensure_ascii=False, indent=0))
+print("widget pool", len(pool))

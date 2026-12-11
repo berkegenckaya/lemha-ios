@@ -56,7 +56,13 @@ enum LibraryStore {
     static func item(id: String) -> Item? { ContentStore.item(id: id) ?? byID[id] }
 
     /// Every item the app can show, verses and hadiths, without duplicates.
-    static let everything: [Item] = ContentStore.items + (file?.items ?? [])
+    static let everything: [Item] = {
+        let ids = Set(ContentStore.items.map(\.id))
+        return ContentStore.items + (file?.items ?? []).filter { !ids.contains($0.id) }
+    }()
+
+    /// Whether the item can also show up in the widget.
+    static func inWidget(_ item: Item) -> Bool { ContentStore.item(id: item.id) != nil }
 }
 
 /// Lowercased, without Latin accents or Arabic vowel marks, so "kuran" finds "Kur'ân" and plain Arabic finds the Uthmani text.

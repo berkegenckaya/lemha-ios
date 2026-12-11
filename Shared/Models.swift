@@ -157,7 +157,8 @@ struct Item: Codable, Identifiable, Hashable {
     func shortSource(_ language: AppLanguage) -> String {
         let full = fullSource(language)
         guard type == .hadith else { return full }
-        let tail = full.components(separatedBy: " · ").last ?? full
+        // Several collectors ("Tirmizî, İbn Mâce, Ahmed") shorten to the first; the app shows them all.
+        let tail = (full.components(separatedBy: " · ").last ?? full).components(separatedBy: language == .ar ? "، " : ", ").first ?? full
         if let grade = grade?.value(language) ?? grade?.en { return "\(tail) · \(grade)" }
         return tail
     }
@@ -177,13 +178,21 @@ struct Item: Codable, Identifiable, Hashable {
 }
 
 enum ContentStore {
+    /// content.json (curated verses and hadiths) plus pool.json (short HadeethEnc hadiths that fit the
+    /// widget in full, built by store/build_library.py and tagged `hadeethenc`).
     static let items: [Item] = {
-        guard let url = Bundle.main.url(forResource: "content", withExtension: "json"),
-              let data = try? Data(contentsOf: url),
-              let items = try? JSONDecoder().decode([Item].self, from: data), !items.isEmpty
-        else { return [Item.fallback] }
-        return items
+        let curated = load("content")
+        guard !curated.isEmpty else { return [Item.fallback] }
+        let ids = Set(curated.map(\.id))
+        return curated + load("pool").filter { !ids.contains($0.id) }
     }()
+
+    private static func load(_ name: String) -> [Item] {
+        guard let url = Bundle.main.url(forResource: name, withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let items = try? JSONDecoder().decode([Item].self, from: data) else { return [] }
+        return items
+    }
 
     static func item(id: String) -> Item? { items.first { $0.id == id } }
 }
