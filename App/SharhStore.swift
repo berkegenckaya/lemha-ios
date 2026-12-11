@@ -7,6 +7,9 @@ struct Sharh: Decodable {
     let intro: String?
     let explanation: String
     let hints: [String]
+    /// HadeethEnc's own source and grade lines, e.g. "Muttefekun aleyh", "Sahih Hadis".
+    let attribution: String?
+    let gradeText: String?
 }
 
 enum SharhStore {

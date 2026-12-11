@@ -102,12 +102,12 @@ struct LemhaApp: App {
             .preferredColorScheme(.dark)
             .onAppear {
                 #if DEBUG
-                if let id = UserDefaults.standard.string(forKey: "dbg_openItem") { openedItem = ContentStore.item(id: id) }
+                if let id = UserDefaults.standard.string(forKey: "dbg_openItem") { openedItem = LibraryStore.item(id: id) }
                 #endif
             }
             .onOpenURL { url in
                 guard url.scheme == "lemha", url.host == "item" else { return }
-                openedItem = ContentStore.item(id: url.lastPathComponent)
+                openedItem = LibraryStore.item(id: url.lastPathComponent)
             }
             .sheet(item: $openedItem) { item in
                 DetailSheet(item: item, language: language)

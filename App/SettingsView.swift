@@ -16,99 +16,218 @@ struct SettingsView: View {
 
     var body: some View {
         NavigationStack {
-            Form {
-                Group {
-                Section {
-                    if store.isPremium {
-                        Label(t("premium.active"), systemImage: "checkmark.seal.fill")
-                            .foregroundStyle(Color.lemhaAccent)
-                    } else {
-                        Button { store.showPaywall = true } label: {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text(t("settings"))
+                        .font(language == .ar ? .arabic(34, bold: true, relativeTo: .largeTitle) : .newsreader(36, weight: .semibold, relativeTo: .largeTitle))
+                        .foregroundStyle(Color.lemhaInk)
+                        .accessibilityAddTraits(.isHeader)
+                        .padding(.horizontal, 8)
+                        .padding(.bottom, 4)
+
+                    premium
+
+                    card {
+                        HStack {
+                            Text(t("language"))
+                            Spacer()
+                            Menu {
+                                Picker(t("language"), selection: Binding(
+                                    get: { AppLanguage(rawValue: languageRaw) ?? .system },
+                                    set: { languageRaw = $0.rawValue })
+                                ) {
+                                    ForEach(AppLanguage.allCases) { Text($0.label).tag($0) }
+                                }
+                            } label: {
+                                HStack(spacing: 4) {
+                                    Text((AppLanguage(rawValue: languageRaw) ?? .system).label)
+                                    Image(systemName: "chevron.up.chevron.down").font(.caption2)
+                                }
+                                .foregroundStyle(Color.lemhaMuted)
+                            }
+                        }
+                        .row()
+                        divider
+                        NavigationLink {
+                            WidgetEditorView(language: language)
+                        } label: {
                             HStack {
-                                Label(t("premium.title"), systemImage: "sparkles")
+                                Text(t("widget.row"))
                                 Spacer()
+                                Text(t("widget.rowDetail")).foregroundStyle(Color.lemhaMuted)
                                 Image(systemName: "chevron.forward").font(.footnote).foregroundStyle(Color.lemhaMuted)
                             }
+                            .row()
                         }
-                        Button(t("restore")) {
-                            Task { if !(await store.restore()) { notice = t("restore.none") } }
-                        }
+                        .buttonStyle(.plain)
+                        divider
+                        Toggle(t("kehf.reminder"), isOn: kehfBinding)
+                            .tint(.lemhaGold)
+                            .row()
                     }
-                }
-
-                Section(t("language")) {
-                    Picker(t("language"), selection: Binding(
-                        get: { AppLanguage(rawValue: languageRaw) ?? .system },
-                        set: { languageRaw = $0.rawValue })
-                    ) {
-                        ForEach(AppLanguage.allCases) { Text($0.label).tag($0) }
-                    }
-                    .pickerStyle(.inline)
-                    .labelsHidden()
-                }
-
-                Section {
-                    NavigationLink {
-                        WidgetEditorView(language: language)
-                    } label: {
-                        Label {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(t("widget.editor"))
-                                Text(t("widget.editorSub")).font(.footnote).foregroundStyle(Color.lemhaMuted)
-                            }
-                        } icon: {
-                            Image(systemName: "rectangle.on.rectangle")
-                        }
-                    }
-                }
-
-                Section {
-                    Toggle(t("kehf.reminder"), isOn: Binding(
-                        get: { kehfReminder },
-                        set: { on in
-                            kehfDenied = false
-                            if on {
-                                Task {
-                                    let granted = await KehfReminder.enable(language: language)
-                                    kehfReminder = granted
-                                    kehfDenied = !granted
-                                }
-                            } else {
-                                kehfReminder = false
-                                KehfReminder.disable()
-                            }
-                        }))
-                } footer: {
                     Text(t(kehfDenied ? "kehf.denied" : "kehf.reminderNote"))
-                }
+                        .font(.caption)
+                        .foregroundStyle(Color.lemhaMuted)
+                        .padding(.horizontal, 8)
+                        .padding(.top, -6)
 
-                Section(t("about")) {
-                    Text(t("privacy"))
-                    Text(t("sources"))
-                    Text(t("disclaimer"))
-                    Link(t("privacyLink"), destination: Links.privacy)
-                    Link(t("terms"), destination: Links.terms)
-                }
-                .font(.footnote)
-                .foregroundStyle(Color.lemhaMuted)
-
-                #if DEBUG
-                Section("Developer") {
-                    Toggle("Simulate Premium", isOn: $debugPremium)
-                        .onChange(of: debugPremium) { _, on in store.setDebugPremium(on) }
-                    Button("Show onboarding again") {
-                        Shared.defaults.set(false, forKey: Shared.Key.onboarded)
+                    sectionTitle(t("sources.title"))
+                    card {
+                        source("src.quran", "src.quranName", "tanzil.net")
+                        divider
+                        source("src.meal", "src.mealName", t("src.mealMeta"))
+                        divider
+                        source("tafsir", "src.tafsirName", t("src.tafsirMeta"))
+                        divider
+                        source("src.hadith", "src.hadithName", t("src.hadithMeta"))
+                        divider
+                        source("src.fonts", nil, t("src.fontsMeta"), name: "Amiri · Newsreader")
+                        divider
+                        Text(t("src.note"))
+                            .font(.caption)
+                            .lineSpacing(2)
+                            .foregroundStyle(Color.lemhaMuted)
+                            .padding(16)
                     }
+
+                    card {
+                        Link(destination: Links.privacy) { Text(t("privacyLink")).frame(maxWidth: .infinity, minHeight: 48, alignment: .leading) }
+                            .padding(.horizontal, 16)
+                        divider
+                        Link(destination: Links.terms) { Text(t("terms")).frame(maxWidth: .infinity, minHeight: 48, alignment: .leading) }
+                            .padding(.horizontal, 16)
+                        divider
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(t("privacy"))
+                            Text(t("disclaimer"))
+                        }
+                        .font(.caption)
+                        .lineSpacing(2)
+                        .foregroundStyle(Color.lemhaMuted)
+                        .padding(16)
+                    }
+                    .foregroundStyle(Color.lemhaInk)
+
+                    #if DEBUG
+                    sectionTitle("Developer")
+                    card {
+                        Toggle("Simulate Premium", isOn: $debugPremium)
+                            .onChange(of: debugPremium) { _, on in store.setDebugPremium(on) }
+                            .row()
+                        divider
+                        Button("Show onboarding again") {
+                            Shared.defaults.set(false, forKey: Shared.Key.onboarded)
+                        }
+                        .row()
+                    }
+                    #endif
                 }
-                #endif
-                }
-                .listRowBackground(Color.lemhaCard)
+                .padding(.horizontal, 16)
+                .padding(.top, 12)
+                .padding(.bottom, 32)
             }
-            .scrollContentBackground(.hidden)
-            .background(Color.lemhaBackground)
-            .navigationTitle(t("settings"))
+            .scrollIndicators(.hidden)
+            .background(Color.lemhaBackground.ignoresSafeArea())
+            .toolbar(.hidden, for: .navigationBar)
             .noticeAlert($notice, language: language)
         }
+    }
+
+    @ViewBuilder private var premium: some View {
+        if store.isPremium {
+            Label(t("premium.active"), systemImage: "checkmark.seal.fill")
+                .font(.headline)
+                .foregroundStyle(Color.lemhaAccent)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(18)
+                .heroSurface(radius: 22)
+        } else {
+            VStack(spacing: 0) {
+                Button { store.showPaywall = true } label: {
+                    HStack(spacing: 14) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Eyebrow(text: "Premium", language: language)
+                            Text(t("premium.card"))
+                                .font(.newsreader(20, weight: .semibold))
+                                .foregroundStyle(Color.lemhaCreamFixed)
+                            Text(t("premium.cardSub"))
+                                .font(.footnote)
+                                .foregroundStyle(Color.lemhaHeroMuted)
+                                .multilineTextAlignment(.leading)
+                        }
+                        Spacer()
+                        Image(systemName: language.isRTL ? "chevron.left" : "chevron.right")
+                            .font(.system(size: 16, weight: .semibold))
+                            .foregroundStyle(Color.lemhaGold)
+                    }
+                    .padding(18)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                Button(t("restore")) {
+                    Task { if !(await store.restore()) { notice = t("restore.none") } }
+                }
+                .font(.footnote.weight(.medium))
+                .foregroundStyle(Color.lemhaHeroMuted)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .overlay(alignment: .top) { Rectangle().fill(Color.lemhaCreamFixed.opacity(0.14)).frame(height: 1) }
+            }
+            .heroSurface(radius: 22)
+        }
+    }
+
+    private var kehfBinding: Binding<Bool> {
+        Binding(
+            get: { kehfReminder },
+            set: { on in
+                kehfDenied = false
+                if on {
+                    Task {
+                        let granted = await KehfReminder.enable(language: language)
+                        kehfReminder = granted
+                        kehfDenied = !granted
+                    }
+                } else {
+                    kehfReminder = false
+                    KehfReminder.disable()
+                }
+            })
+    }
+
+    private var divider: some View { Rectangle().fill(Color.lemhaCardBorder).frame(height: 1) }
+
+    private func sectionTitle(_ text: String) -> some View {
+        Text(text)
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(Color.lemhaMuted)
+            .padding(.horizontal, 8)
+            .padding(.top, 6)
+    }
+
+    private func card<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 0) { content() }
+            .foregroundStyle(Color.lemhaInk)
+            .plainSurface(radius: 20)
+    }
+
+    private func source(_ what: String, _ nameKey: String?, _ meta: String, name: String? = nil) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(t(what)).font(.caption.weight(.semibold)).foregroundStyle(Color.lemhaSection)
+            Text(name ?? nameKey.map(t) ?? "").font(.subheadline)
+            Text(meta).font(.caption).foregroundStyle(Color.lemhaMuted)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+private extension View {
+    func row() -> some View {
+        font(.body)
+            .padding(.horizontal, 16)
+            .frame(minHeight: 52)
+            .contentShape(Rectangle())
     }
 }
 
