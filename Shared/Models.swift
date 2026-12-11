@@ -51,7 +51,8 @@ enum Need: String, CaseIterable, Identifiable {
 
 /// Widget look. Only `.cream` is free. `.jumuah` is applied automatically on Fridays and is not pickable.
 enum WidgetTheme: String, CaseIterable, Identifiable {
-    case cream, night, sand, ink, navy, rose, jumuah
+    // Raw values are stored; the order is the picker's (Krem, Zümrüt, Lacivert, Mürekkep, Kum, Gül).
+    case cream, night, navy, ink, sand, rose, jumuah
 
     var id: String { rawValue }
     var isPremium: Bool { self != .cream && self != .jumuah }
@@ -79,6 +80,9 @@ enum Shared {
         static let onboarded = "onboarded"
         static let fridayTheme = "fridayTheme"
         static let kehfReminder = "kehfReminder"
+        static let ornament = "ornament"
+        static let contentKind = "contentKind"
+        static let trialReminder = "trialReminder"
     }
 
     static var language: AppLanguage {
@@ -102,6 +106,18 @@ enum Shared {
     static var activeTheme: WidgetTheme {
         let theme = WidgetTheme(rawValue: defaults.string(forKey: Key.theme) ?? "") ?? .cream
         return theme.isPremium && !isPremium ? .cream : theme
+    }
+
+    /// The selected ornament, falling back to the free one without premium.
+    static var activeOrnament: WidgetOrnament {
+        let ornament = WidgetOrnament(rawValue: defaults.string(forKey: Key.ornament) ?? "") ?? .sade
+        return ornament.isPremium && !isPremium ? .sade : ornament
+    }
+
+    /// What the widget rotates, falling back to the mix without premium.
+    static var activeContentKind: ContentKind {
+        let kind = ContentKind(rawValue: defaults.string(forKey: Key.contentKind) ?? "") ?? .mix
+        return kind.isPremium && !isPremium ? .mix : kind
     }
 
     /// "Now" for the app and the widget. Debug builds can pin it with `-dbg_date 2026-10-09T10:00:00Z`

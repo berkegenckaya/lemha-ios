@@ -32,3 +32,22 @@ enum KehfReminder {
         try? await center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
     }
 }
+
+/// One local notification two days before a free trial ends, as the paywall promises. Local only.
+enum TrialReminder {
+    private static let id = "trial.ending"
+
+    /// Asks for permission, then schedules the reminder `trialDays - 2` days from now at the current time of day.
+    static func schedule(trialDays: Int, price: String, language: AppLanguage) async {
+        guard trialDays > 2 else { return }
+        let center = UNUserNotificationCenter.current()
+        guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else { return }
+        let content = UNMutableNotificationContent()
+        content.title = L10n.t("trial.notif.title", language)
+        content.body = L10n.t("trial.notif.body", language).replacingOccurrences(of: "%@", with: price)
+        content.sound = .default
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: TimeInterval(trialDays - 2) * 86_400, repeats: false)
+        center.removePendingNotificationRequests(withIdentifiers: [id])
+        try? await center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
+    }
+}

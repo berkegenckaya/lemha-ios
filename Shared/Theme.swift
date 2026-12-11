@@ -47,10 +47,11 @@ extension WidgetTheme {
     var palette: ThemePalette {
         switch self {
         case .cream: ThemePalette(background: .creamBackground, ink: .creamInk, muted: .creamMuted, accent: .creamAccent)
-        case .night: ThemePalette(background: Color(hex: 0x1F3D34), ink: Color(hex: 0xF4EEDF), muted: Color(hex: 0xB9C4BC), accent: Color(hex: 0xE3B35C))
-        case .sand: ThemePalette(background: Color(hex: 0xE9DCC3), ink: Color(hex: 0x3A2E1F), muted: Color(hex: 0x6E5F4B), accent: Color(hex: 0x8A5A2B))
-        case .ink: ThemePalette(background: Color(hex: 0x111111), ink: Color(hex: 0xF2F2F2), muted: Color(hex: 0x9A9A9A), accent: Color(hex: 0xC9A96E))
-        case .navy: ThemePalette(background: Color(hex: 0x14213D), ink: Color(hex: 0xF1ECE2), muted: Color(hex: 0xA9B3C6), accent: Color(hex: 0xD4AF6A))
+        // Zümrüt (stored as "night").
+        case .night: ThemePalette(background: Color(hex: 0x123328), ink: Color(hex: 0xF4EEDF), muted: Color(hex: 0xB9C4BC), accent: Color(hex: 0xE3B35C))
+        case .sand: ThemePalette(background: Color(hex: 0xF1E7D3), ink: Color(hex: 0x3A2E1F), muted: Color(hex: 0x6E5F4B), accent: Color(hex: 0x8A5A2B))
+        case .ink: ThemePalette(background: Color(hex: 0x0E0E0E), ink: Color(hex: 0xF2F2F2), muted: Color(hex: 0x9A9A9A), accent: Color(hex: 0xC9A96E))
+        case .navy: ThemePalette(background: Color(hex: 0x0F1A2E), ink: Color(hex: 0xF1ECE2), muted: Color(hex: 0xA9B3C6), accent: Color(hex: 0xD4AF6A))
         case .jumuah: ThemePalette(background: Color(hex: 0x16382E), ink: Color(hex: 0xF7F0DC), muted: Color(hex: 0xB5C7B9), accent: Color(hex: 0xE8C170))
         case .rose: ThemePalette(background: Color(hex: 0xF4E6E4), ink: Color(hex: 0x3B2326), muted: Color(hex: 0x7A6466), accent: Color(hex: 0x9B4D57))
         }

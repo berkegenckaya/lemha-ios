@@ -16,43 +16,45 @@ struct PaywallView: View {
 
     private var selected: Product? { store.products.first { $0.id == selectedID } }
 
-    private let soft = Color(hex: 0xC9D3CC)
-    private let faint = Color(hex: 0xB9C4BC)
 
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
                 header
                 VStack(alignment: .leading, spacing: 14) {
-                    feature("sparkles", "premium.f1", "premium.f1sub")
-                    feature("paintpalette", "premium.f2", "premium.f2sub")
+                    feature("premium.g1", "premium.g1sub")
+                    feature("premium.g2", "premium.g2sub")
+                    feature("premium.g3", "premium.g3sub")
                 }
-                .padding(.top, 24)
+                .padding(.horizontal, 22)
+                .padding(.top, 20)
 
-                plans.padding(.top, 24)
+                plans.padding(.horizontal, 16).padding(.top, 20)
+
+                if selectedID == Store.yearlyID, let trialDays { trialTimeline(trialDays).padding(.horizontal, 16).padding(.top, 16) }
 
                 Text(t("premium.free"))
                     .font(.footnote)
-                    .foregroundStyle(soft)
+                    .foregroundStyle(Color.lemhaHeroMuted)
                     .multilineTextAlignment(.center)
-                    .padding(.top, 16)
+                    .padding(.horizontal, 28)
+                    .padding(.top, 18)
 
                 Text(t("legal"))
                     .font(.caption2)
                     .multilineTextAlignment(.center)
-                    .foregroundStyle(faint)
+                    .foregroundStyle(Color.lemhaMuted)
+                    .padding(.horizontal, 24)
                     .padding(.top, 12)
 
                 links.padding(.vertical, 12)
             }
-            .padding(.horizontal, 24)
         }
         .scrollIndicators(.hidden)
         // Buying stays in reach on every screen size; the rest scrolls behind it.
         .safeAreaInset(edge: .bottom, spacing: 0) { purchaseBar }
-        .overlay(alignment: .topTrailing) { closeButton }
-        .foregroundStyle(Color.lemhaCreamFixed)
-        .background(Color.lemhaForest.ignoresSafeArea())
+        .foregroundStyle(Color.lemhaInk)
+        .background(Color.lemhaBackground.ignoresSafeArea())
         .environment(\.layoutDirection, language.isRTL ? .rightToLeft : .leftToRight)
         .noticeAlert($notice, language: language)
         .task {
@@ -64,50 +66,60 @@ struct PaywallView: View {
     // MARK: Parts
 
     private var header: some View {
-        VStack(spacing: 0) {
-            Image("Logo")
-                .resizable()
-                .frame(width: 64, height: 64)
-                .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
-                .shadow(color: .black.opacity(0.3), radius: 12, y: 6)
-                .padding(.top, 28)
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Spacer()
+                Button(action: onClose) {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 15, weight: .semibold))
+                        .frame(width: 44, height: 44)
+                        .background(Color.lemhaCreamFixed.opacity(0.10), in: Circle())
+                        .foregroundStyle(Color.lemhaCreamFixed)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(t("notNow"))
+            }
+            Text("لمحة").font(.arabic(26)).foregroundStyle(Color.lemhaGold)
             Text(t("premium.title"))
-                .font(.serif(.title, weight: .medium))
-                .padding(.top, 14)
+                .font(.newsreader(32, weight: .medium, relativeTo: .largeTitle))
+                .foregroundStyle(Color.lemhaCreamFixed)
             Text(t("premium.subtitle"))
-                .font(.serif(.body))
-                .foregroundStyle(Color.lemhaGold)
-                .padding(.top, 2)
+                .font(.newsreader(18))
+                .foregroundStyle(Color(hex: 0xD5DDD7))
         }
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: .infinity)
-    }
-
-    private var closeButton: some View {
-        Button(action: onClose) {
-            Image(systemName: "xmark")
-                .font(.system(size: 15, weight: .semibold))
-                .frame(width: 44, height: 44)
-                .foregroundStyle(faint)
+        .padding(.horizontal, 22)
+        .padding(.top, 8)
+        .padding(.bottom, 24)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(alignment: .bottom) {
+            UnevenRoundedRectangle(bottomLeadingRadius: 32, bottomTrailingRadius: 32, style: .continuous)
+                .fill(Color.lemhaForest)
+                .overlay(UnevenRoundedRectangle(bottomLeadingRadius: 32, bottomTrailingRadius: 32, style: .continuous)
+                    .stroke(Color.lemhaGold.opacity(0.28)))
+                .padding(.top, -400)
         }
-        .accessibilityLabel(t("notNow"))
-        .padding(.horizontal, 8)
     }
 
     private var purchaseBar: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: 6) {
             Button(action: buy) {
                 ZStack {
-                    if purchasing { ProgressView().tint(Color.lemhaForest) } else {
-                        Text(selectedID == Store.yearlyID && trialDays != nil ? t("cta.trial") : t("cta.continue"))
+                    if purchasing { ProgressView().tint(Color.lemhaOnGold) } else {
+                        Text(ctaTitle)
                     }
                 }
                 .font(.headline)
                 .frame(maxWidth: .infinity, minHeight: 54)
-                .background(Color.lemhaCreamFixed, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                .foregroundStyle(Color.lemhaForest)
+                .background(Color.lemhaGold, in: Capsule())
+                .foregroundStyle(Color.lemhaOnGold)
             }
             .disabled(selected == nil || purchasing)
+
+            if selectedID == Store.yearlyID, let trialDays {
+                Text(String(format: t("trial.fine"), trialDays))
+                    .font(.caption)
+                    .foregroundStyle(Color.lemhaMuted)
+            }
 
             if store.products.isEmpty && !store.isLoading && !Self.samplePrices {
                 Text(t("unavailable"))
@@ -119,13 +131,56 @@ struct PaywallView: View {
 
             Button(t("notNow"), action: onClose)
                 .font(.subheadline.weight(.medium))
-                .foregroundStyle(soft)
+                .foregroundStyle(Color.lemhaHeroMuted)
                 .frame(minHeight: 40)
         }
-        .padding(.horizontal, 24)
+        .padding(.horizontal, 16)
         .padding(.top, 12)
         .background {
-            Rectangle().fill(Color.lemhaForest.shadow(.drop(color: .black.opacity(0.25), radius: 12, y: -4))).ignoresSafeArea()
+            Rectangle().fill(Color.lemhaBackground.shadow(.drop(color: .black.opacity(0.4), radius: 12, y: -4))).ignoresSafeArea()
+        }
+    }
+
+    private var ctaTitle: String {
+        if selectedID == Store.yearlyID, let trialDays { return String(format: t("cta.trialDays"), trialDays) }
+        return t("cta.continue")
+    }
+
+    /// Today → reminder two days before the end → the first charge.
+    private func trialTimeline(_ days: Int) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(String(format: t("trial.title"), days).uppercased(with: Locale(identifier: language.rawValue)))
+                .font(.caption.weight(.semibold))
+                .tracking(language == .ar ? 0 : 1.4)
+                .foregroundStyle(Color.lemhaGold)
+            VStack(alignment: .leading, spacing: 0) {
+                step(dot: .filled, title: t("trial.today"), detail: t("trial.todaySub"), last: false)
+                step(dot: .ring(Color.lemhaGold), title: String(format: t("trial.remind"), max(days - 2, 1)), detail: t("trial.remindSub"), last: false)
+                step(dot: .ring(Color(hex: 0x5E6B64)), title: String(format: t("trial.remind"), days),
+                     detail: t("trial.endSub").replacingOccurrences(of: "%@", with: price(Store.yearlyID)), last: true)
+            }
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .plainSurface()
+    }
+
+    private enum Dot { case filled, ring(Color) }
+
+    private func step(dot: Dot, title: String, detail: String, last: Bool) -> some View {
+        HStack(alignment: .top, spacing: 14) {
+            VStack(spacing: 0) {
+                switch dot {
+                case .filled: Circle().fill(Color.lemhaGold).frame(width: 14, height: 14)
+                case .ring(let color): Circle().strokeBorder(color, lineWidth: 2).frame(width: 14, height: 14)
+                }
+                if !last { Rectangle().fill(Color(hex: 0x2A3A33)).frame(width: 2).frame(minHeight: 28) }
+            }
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.subheadline.weight(.semibold))
+                Text(detail).font(.caption).foregroundStyle(Color.lemhaMuted).fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(.bottom, last ? 0 : 12)
         }
     }
 
@@ -142,15 +197,16 @@ struct PaywallView: View {
         .minimumScaleFactor(0.8)
     }
 
-    private func feature(_ symbol: String, _ title: String, _ subtitle: String) -> some View {
-        HStack(alignment: .top, spacing: 14) {
-            Image(systemName: symbol)
-                .font(.system(size: 18, weight: .medium))
+    private func feature(_ title: String, _ subtitle: String) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "checkmark")
+                .font(.system(size: 11, weight: .heavy))
+                .frame(width: 24, height: 24)
+                .background(Color.lemhaGold.opacity(0.15), in: Circle())
                 .foregroundStyle(Color.lemhaGold)
-                .frame(width: 28)
             VStack(alignment: .leading, spacing: 2) {
-                Text(t(title)).font(.body.weight(.semibold))
-                Text(t(subtitle)).font(.subheadline).foregroundStyle(soft)
+                Text(t(title)).font(.subheadline.weight(.medium))
+                Text(t(subtitle)).font(.caption).foregroundStyle(Color.lemhaMuted)
             }
             .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
@@ -161,10 +217,10 @@ struct PaywallView: View {
 
     private var plans: some View {
         VStack(spacing: 10) {
-            planRow(id: Store.monthlyID, title: t("plan.monthly"), price: price(Store.monthlyID), period: t("plan.perMonth"), note: nil)
             planRow(id: Store.yearlyID, title: t("plan.yearly"), price: price(Store.yearlyID), period: t("plan.perYear"),
                     note: trialDays.map { String(format: t("plan.trialDays"), $0) },
                     badge: savingsPercent.map { String(format: t("plan.save"), $0) })
+            planRow(id: Store.monthlyID, title: t("plan.monthly"), price: price(Store.monthlyID), period: t("plan.perMonth"), note: nil)
             planRow(id: Store.lifetimeID, title: t("plan.lifetime"), price: price(Store.lifetimeID), period: nil, note: t("plan.once"))
         }
     }
@@ -202,9 +258,9 @@ struct PaywallView: View {
         let isSelected = selectedID == id
         return Button { selectedID = id } label: {
             HStack(spacing: 12) {
-                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .font(.title3)
-                    .foregroundStyle(isSelected ? Color.lemhaGold : Color(hex: 0x7F948A))
+                Circle()
+                    .strokeBorder(isSelected ? Color.lemhaGold : Color(hex: 0x5E6B64), lineWidth: isSelected ? 6 : 2)
+                    .frame(width: 20, height: 20)
                 VStack(alignment: .leading, spacing: 3) {
                     // Title and badge share a line when they fit, otherwise the badge moves under the title.
                     ViewThatFits(in: .horizontal) {
@@ -212,25 +268,25 @@ struct PaywallView: View {
                         VStack(alignment: .leading, spacing: 3) { Text(title).font(.headline); badge.map(badgeView) }
                     }
                     if let note {
-                        Text(note).font(.caption).foregroundStyle(soft)
+                        Text(note).font(.caption).foregroundStyle(Color.lemhaMuted)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 VStack(alignment: .trailing, spacing: 1) {
-                    Text(price).font(.headline).monospacedDigit()
-                    if let period { Text(period).font(.caption).foregroundStyle(soft) }
+                    Text(price).font(.newsreader(18, weight: .semibold)).monospacedDigit()
+                    if let period { Text(period).font(.caption).foregroundStyle(Color.lemhaMuted) }
                 }
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
                 .layoutPriority(1)
             }
-            .padding(.horizontal, 14)
+            .padding(.horizontal, 16)
             .padding(.vertical, 12)
-            .frame(minHeight: 60)
-            .background(Color.white.opacity(isSelected ? 0.12 : 0.05), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .stroke(isSelected ? Color.lemhaGold : .clear, lineWidth: 1.5))
+            .frame(minHeight: 64)
+            .background(isSelected ? Color.lemhaForest : Color.lemhaCard, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .stroke(isSelected ? Color.lemhaGold : Color.lemhaCardBorder, lineWidth: isSelected ? 1.5 : 1))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -243,7 +299,7 @@ struct PaywallView: View {
             .lineLimit(1)
             .padding(.horizontal, 8).padding(.vertical, 3)
             .background(Color.lemhaGold, in: Capsule())
-            .foregroundStyle(Color.lemhaForest)
+            .foregroundStyle(Color.lemhaOnGold)
     }
 
     // MARK: Actions
@@ -271,7 +327,11 @@ struct PaywallView: View {
             let outcome = await store.purchase(product) { try await purchaseAction($0) }
             purchasing = false
             switch outcome {
-            case .purchased: onClose()
+            case .purchased:
+                if product.id == Store.yearlyID, let trialDays {
+                    await TrialReminder.schedule(trialDays: trialDays, price: product.displayPrice, language: language)
+                }
+                onClose()
             case .pending: notice = t("purchase.pending")
             case .failed:
                 // If products failed to load earlier, try again so the next tap can work.

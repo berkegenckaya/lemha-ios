@@ -29,7 +29,7 @@ struct LemhaApp: App {
         Self.styleNavigationBars()
         #if DEBUG
         // Screenshot hook: `-dbg_onboarded 1 -dbg_need patience -dbg_theme night -dbg_debugPremium 1 -dbg_language tr`.
-        for key in [Shared.Key.onboarded, Shared.Key.need, Shared.Key.theme, Shared.Key.language, Shared.Key.homeArabic, Shared.Key.textSize, Shared.Key.fridayTheme, "debugPremium"] {
+        for key in [Shared.Key.onboarded, Shared.Key.need, Shared.Key.theme, Shared.Key.language, Shared.Key.homeArabic, Shared.Key.textSize, Shared.Key.fridayTheme, Shared.Key.ornament, Shared.Key.contentKind, "debugPremium"] {
             guard let value = UserDefaults.standard.string(forKey: "dbg_" + key) else { continue }
             if value == "1" || value == "0" {
                 Shared.defaults.set(value == "1", forKey: key)
@@ -103,6 +103,7 @@ struct LemhaApp: App {
             .onAppear {
                 #if DEBUG
                 if let id = UserDefaults.standard.string(forKey: "dbg_openItem") { openedItem = LibraryStore.item(id: id) }
+                if UserDefaults.standard.bool(forKey: "dbg_paywall") { store.showPaywall = true }
                 #endif
             }
             .onOpenURL { url in

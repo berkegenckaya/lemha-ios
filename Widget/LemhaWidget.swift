@@ -68,7 +68,7 @@ struct LemhaWidgetView: View {
         content
             .widgetURL(URL(string: "lemha://item/\(shown.id)"))
             .containerBackground(for: .widget) {
-                if isLockScreen { Color.clear } else { look.palette.background }
+                if isLockScreen { Color.clear } else { WidgetBackground(look: look) }
             }
     }
 

@@ -105,8 +105,11 @@ enum ContextEngine {
     ///   - need: when set, every slot draws from items tagged with it.
     ///   - maxLength: narrows each pool to items short enough for a small surface (the lock screen).
     ///     When fewer than three fit, the three shortest of the pool are used instead.
-    static func item(at date: Date, need: Need? = Shared.activeNeed, in items: [Item] = ContentStore.items,
+    ///   - kind: limits the pool to one kind of text (widget content picker); ignored if nothing matches.
+    static func item(at date: Date, need: Need? = Shared.activeNeed, kind: ContentKind = .mix, in items: [Item] = ContentStore.items,
                      maxLength: (length: (Item) -> Int, limit: Int)? = nil, calendar: Calendar = .current) -> Item {
+        let kindItems = kind == .mix ? items : items.filter(kind.matches)
+        let items = kindItems.isEmpty ? items : kindItems
         let slot = slot(at: date, calendar: calendar)
         let day = dayNumber(date, calendar: calendar)
 

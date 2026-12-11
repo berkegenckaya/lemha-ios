@@ -329,6 +329,10 @@ for iid in sorted(used, key=lambda x: int(x[2:])):
     tags += sorted({NEED_TAGS[g] for g in groups if g in NEED_TAGS})
     if "oruc" in groups:
         tags.append("ramadan")
+    if any(g in {x["id"] for x in seerah} for g in groups):
+        tags.append("seerah")
+    if any(g in {x["id"] for x in dhikr} for g in groups):
+        tags.append("dhikr")
     if "sabahaksam" in groups or "uyku" in groups:
         tags.append("evening" if re.search(r"gece|akşam|yat", text, re.I) else "morning")
     pool.append({**it, "tags": tags})

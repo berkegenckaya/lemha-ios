@@ -57,6 +57,7 @@ struct WidgetLook {
     var caption: String
     var language: AppLanguage
     var theme: WidgetTheme
+    var ornament: WidgetOrnament = .sade
     var homeArabic: Bool
     var textSize: TextSize
 
@@ -69,19 +70,25 @@ struct WidgetLook {
         fridayThemeOn && ContextEngine.isFriday(date) ? .jumuah : selected
     }
 
+    /// On Fridays the Friday look brings its own ornament, the arch.
+    static func effectiveOrnament(_ selected: WidgetOrnament, theme: WidgetTheme) -> WidgetOrnament {
+        theme == .jumuah ? .kemer : selected
+    }
+
     static func make(at date: Date) -> WidgetLook {
         let theme = effectiveTheme(Shared.activeTheme, at: date, fridayThemeOn: Shared.fridayThemeOn)
         return make(at: date, language: Shared.language, need: Shared.activeNeed, theme: theme,
-             homeArabic: Shared.homeScreenShowsArabic, textSize: Shared.textSize)
+                    ornament: effectiveOrnament(Shared.activeOrnament, theme: theme), kind: Shared.activeContentKind,
+                    homeArabic: Shared.homeScreenShowsArabic, textSize: Shared.textSize)
     }
 
-    static func make(at date: Date, language: AppLanguage, need: Need?, theme: WidgetTheme,
-                     homeArabic: Bool, textSize: TextSize) -> WidgetLook {
-        let item = ContextEngine.item(at: date, need: need, maxLength: LockFit.mediumRule(language, withArabic: homeArabic))
-        let lockItem = ContextEngine.item(at: date, need: need, maxLength: LockFit.rule(language))
+    static func make(at date: Date, language: AppLanguage, need: Need?, theme: WidgetTheme, ornament: WidgetOrnament = .sade,
+                     kind: ContentKind = .mix, homeArabic: Bool, textSize: TextSize) -> WidgetLook {
+        let item = ContextEngine.item(at: date, need: need, kind: kind, maxLength: LockFit.mediumRule(language, withArabic: homeArabic))
+        let lockItem = ContextEngine.item(at: date, need: need, kind: kind, maxLength: LockFit.rule(language))
         return WidgetLook(item: item, lockItem: lockItem,
                           caption: ContextEngine.caption(at: date, item: item, need: need, language: language),
-                          language: language, theme: theme, homeArabic: homeArabic, textSize: textSize)
+                          language: language, theme: theme, ornament: ornament, homeArabic: homeArabic, textSize: textSize)
     }
 }
 
@@ -146,9 +153,11 @@ struct HomeSmallLayout: View {
     var body: some View {
         let item = look.lockItem
         let s = look.textSize.scale
-        let withArabic = look.homeArabic && !look.arabicOnly && item.arabic.count <= 60
+        // The arch takes the top of the small widget, so the translation gets the room the Arabic line had.
+        let withArabic = look.homeArabic && !look.arabicOnly && item.arabic.count <= 60 && look.ornament != .kemer
         VStack(alignment: .leading, spacing: 6) {
             CaptionLabel(look: look)
+                .frame(maxWidth: .infinity, alignment: look.ornament.centersCaption ? .center : .leading)
             Spacer(minLength: 0)
             if look.arabicOnly {
                 ArabicText(text: item.arabic, size: 19 * s, lineLimit: 4, alignment: .leading)
@@ -166,6 +175,7 @@ struct HomeSmallLayout: View {
             SourceLabel(look: look, item: item)
         }
         .foregroundStyle(look.palette.ink)
+        .padding(look.ornament.contentInsets)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     }
 }
@@ -178,10 +188,14 @@ struct HomeMediumLayout: View {
         let s = look.textSize.scale
         let withArabic = look.arabicOnly || (look.homeArabic && LockFit.mediumShowsArabic(item, look.language))
         VStack(spacing: 6) {
-            HStack {
+            if look.ornament.centersCaption {
                 CaptionLabel(look: look)
-                Spacer()
-                Text("ل").font(.arabic(14, bold: true)).foregroundStyle(look.palette.accent)
+            } else {
+                HStack {
+                    CaptionLabel(look: look)
+                    Spacer()
+                    Text("ل").font(.arabic(14, bold: true)).foregroundStyle(look.palette.accent)
+                }
             }
             Spacer(minLength: 0)
             if withArabic {
@@ -202,5 +216,6 @@ struct HomeMediumLayout: View {
             }
         }
         .foregroundStyle(look.palette.ink)
+        .padding(look.ornament.contentInsets)
     }
 }
