@@ -40,7 +40,6 @@ struct WidgetEditorView: View {
             VStack(alignment: .leading, spacing: 14) {
                 header
                 previews
-                if previewingLocked { lockedBanner }
 
                 sectionTitle(t("widget.contentTitle"))
                 card {
@@ -98,6 +97,16 @@ struct WidgetEditorView: View {
             .padding(.bottom, 32)
         }
         .scrollIndicators(.hidden)
+        // Pinned to the bottom so it shows right where the pick was made, not up by the previews off screen.
+        .safeAreaInset(edge: .bottom) {
+            if previewingLocked {
+                lockedBanner
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 8)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+        .animation(.easeOut(duration: 0.25), value: previewingLocked)
         .background(Color.lemhaBackground.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
         .onChange(of: themeRaw) { _, _ in reload() }
