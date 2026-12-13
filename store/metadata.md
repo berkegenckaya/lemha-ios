@@ -30,7 +30,7 @@ A verse or an authentic hadith on your Lock Screen and Home Screen, chosen for t
 Lemha (لمحة, "a glance") puts a verse of the Quran or an authentic hadith in front of you every time you pick up your phone.
 
 TRUSTED SOURCES
-More than 270 verses and 45 hadith. Every hadith shows its source and grade: only sahih and hasan narrations are included. Verses use the Uthmani script with a translation.
+More than 270 verses and over 1,000 hadith. Every hadith shows its source and grade: only sahih and hasan narrations are included. Verses use the Uthmani script with a translation.
 
 TAFSIR FOR EVERY VERSE
 Tap any verse to read its short commentary from Al-Mukhtasar (Tafsir Center for Quranic Studies) in English, Turkish or Arabic.
@@ -44,15 +44,19 @@ A green-and-gold widget look every Friday, an optional Friday reminder to read S
 BEAUTIFUL WIDGETS
 Lock Screen and Home Screen widgets in several sizes. Turn the Arabic text on or off and pick your text size. Lock Screen picks always fit, so the text is never cut off.
 
-LIBRARY AND SHARING
-Search every verse and hadith, browse by topic, keep favorites, and share any of them as a beautiful image or as text.
+HADITH LIBRARY
+Over 1,000 sahih and hasan hadith in 25 topics, each with its commentary and lessons (HadeethEnc.com). Also From the Prophet's Life (his appearance, character and Sunnah), Prayers and Dhikr with morning and evening remembrance, and the Quran by topic.
+
+SEARCH AND SHARE
+Search everything, keep favorites, and share any verse or hadith as an image for posts and stories, or as text.
 
 FREE FOREVER
-The Quran and hadith content is always free for everyone.
+The Quran and hadith, tafsir and commentary are always free for everyone.
 
 LEMHA PREMIUM
 • Needs mode: verses and hadith for what you are going through. Patience, gratitude, hope, peace of mind, forgiveness, study and exams, healing, comfort in loss, family and provision
-• 5 premium themes for your widgets and shared images: Night, Sand, Ink, Navy and Rose
+• Widget looks: 5 colors (Emerald, Navy, Ink, Sand, Rose) and 5 ornaments (Scales, Arch, Corners, Illumination, Tulip)
+• Choose what your widget shows: verses, hadith, the Prophet's life, or prayers and dhikr
 
 PRIVACY
 No account, no ads, no tracking. Lemha collects no data.
@@ -103,7 +107,7 @@ Kilit ve Ana Ekranında günün saatine ve ihtiyacına göre seçilmiş bir ayet
 Lemha (لمحة, "bir bakış") telefonunu her eline aldığında karşına bir ayet ya da sahih bir hadis çıkarır.
 
 GÜVENİLİR KAYNAK
-270'ten fazla ayet ve 45 hadis. Her hadisin kaynağı ve derecesi gösterilir: yalnızca sahih ve hasen rivayetler yer alır. Ayetler Mushaf'taki Osmânî hatla, Türkçe mealiyle birlikte sunulur.
+270'ten fazla ayet ve 1000'i aşkın hadis. Her hadisin kaynağı ve derecesi gösterilir: yalnızca sahih ve hasen rivayetler yer alır. Ayetler Mushaf'taki Osmânî hatla, Türkçe mealiyle birlikte sunulur.
 
 HER AYETE TEFSİR
 Bir ayete dokun, El-Muhtasar'dan (Kur'an Araştırmaları Tefsir Merkezi) kısa tefsirini Türkçe, İngilizce veya Arapça oku.
@@ -117,15 +121,19 @@ Her Cuma yeşil-altın widget görünümü, isteğe bağlı Cuma sabahı Kehf su
 ŞIK WİDGET'LAR
 Kilit ekranı ve Ana Ekran widget'ları, birden fazla boyutta. Arapça metni açıp kapatabilir, yazı boyutunu seçebilirsin. Kilit ekranına sığan içerik seçilir, yazı yarım kalmaz.
 
-KÜTÜPHANE VE PAYLAŞIM
-Tüm ayet ve hadislerde ara, konuya göre gez, favorilerini sakla; istediğini şık bir görsel ya da metin olarak paylaş.
+HADİS KÜTÜPHANESİ
+25 konuda 1000'i aşkın sahih ve hasen hadis; her birinin şerhi ve faydalarıyla (HadeethEnc.com). Ayrıca Peygamberimizin Hayatından (şemaili, ahlakı ve sünneti), sabah ve akşam zikirleriyle Dua ve Zikir, konulara göre Kur'an.
+
+ARA VE PAYLAŞ
+Her şeyde ara, favorilerini sakla; istediğin ayet ya da hadisi gönderi ve hikâye için görsel ya da metin olarak paylaş.
 
 HER ZAMAN ÜCRETSİZ
-Kur'an ve hadis içeriği herkese her zaman ücretsizdir.
+Kur'an ve hadis metinleri, tefsir ve şerhler herkese her zaman ücretsizdir.
 
 LEMHA PREMIUM
 • İhtiyaç modu: yaşadığına göre ayet ve hadis. Sabır, şükür, umut, huzur, tövbe, ilim ve sınav, şifa, teselli, aile ve rızık
-• Widget'ların ve paylaştığın görseller için 5 premium tema: Gece, Kum, Mürekkep, Lacivert ve Gül
+• Widget görünümleri: 5 renk (Zümrüt, Lacivert, Mürekkep, Kum, Gül) ve 5 süsleme (Pul, Kemer, Köşe, Tezhip, Lale)
+• Widget'ta ne görüneceğini sen seç: ayetler, hadisler, Peygamberimizin Hayatından ya da Dua ve Zikir
 
 GİZLİLİK
 Hesap yok, reklam yok, takip yok. Lemha hiçbir veri toplamaz.
@@ -166,7 +174,7 @@ Kur'an ve hadis metinleri, tefsir ve şerhler her zaman ücretsiz.
 «لمحة» يضع أمامك آية من القرآن أو حديثًا صحيحًا كلما أمسكت هاتفك.
 
 مصادر موثوقة
-أكثر من ٢٧٠ آية و٤٥ حديثًا. يُعرض مصدر كل حديث ودرجته، ونكتفي بالأحاديث الصحيحة والحسنة. والآيات بالرسم العثماني.
+أكثر من ٢٧٠ آية وأكثر من ألف حديث. يُعرض مصدر كل حديث ودرجته، ونكتفي بالأحاديث الصحيحة والحسنة. والآيات بالرسم العثماني.
 
 تفسير لكل آية
 اضغط على أي آية لتقرأ تفسيرها من «المختصر في تفسير القرآن الكريم» (مركز تفسير للدراسات القرآنية).
@@ -180,15 +188,19 @@ Kur'an ve hadis metinleri, tefsir ve şerhler her zaman ücretsiz.
 ودجت جميل
 ودجت لشاشة القفل والشاشة الرئيسية بأحجام متعددة واختيار حجم الخط. تُختار لشاشة القفل نصوص تتسع لها فلا تنقطع.
 
-المكتبة والمشاركة
-ابحث في كل الآيات والأحاديث، وتصفّحها حسب الموضوع، واحفظ المفضلة، وشارك ما تشاء صورةً أنيقة أو نصًا.
+مكتبة الحديث
+أكثر من ألف حديث صحيح وحسن في ٢٥ موضوعًا، لكلٍّ شرحه وفوائده (HadeethEnc.com). ومعها: من سيرة النبي صلى الله عليه وسلم (شمائله وأخلاقه وسنته)، والأدعية والأذكار مع أذكار الصباح والمساء، والقرآن حسب الموضوع.
+
+البحث والمشاركة
+ابحث في كل شيء، واحفظ المفضلة، وشارك أي آية أو حديث صورةً للمنشورات والقصص أو نصًا.
 
 مجاني دائمًا
-محتوى القرآن والحديث مجاني للجميع دائمًا.
+نصوص القرآن والحديث والتفسير والشروح مجانية للجميع دائمًا.
 
 لمحة المميّز
 • وضع الحاجة: آيات وأحاديث بحسب ما تمر به. الصبر والشكر والرجاء والطمأنينة والتوبة والعلم والشفاء والعزاء والأسرة والرزق
-• ٥ مظاهر مميزة للودجت والصور التي تشاركها: ليل ورمل وحبر وكحلي وورد
+• مظاهر الودجت: ٥ ألوان (زمردي وكحلي وحبر ورمل وورد) و٥ زخارف (حراشف وقوس وزوايا وتذهيب وخزامى)
+• اختر ما يعرضه الودجت: الآيات أو الأحاديث أو السيرة أو الأدعية والأذكار
 
 الخصوصية
 بلا حساب ولا إعلانات ولا تتبع. لا يجمع التطبيق أي بيانات.
@@ -207,7 +219,7 @@ Kur'an ve hadis metinleri, tefsir ve şerhler her zaman ücretsiz.
 **الجديد (1.1):**
 مظهر جديد ومكتبة.
 • أكثر من ألف حديث صحيح وحسن في ٢٥ موضوعًا، لكلٍّ مصدره ودرجته وشرحه وفوائده (HadeethEnc.com)
-• من سيرة النبي ﷺ: شمائله وأخلاقه وسنته
+• من سيرة النبي صلى الله عليه وسلم: شمائله وأخلاقه وسنته
 • الأدعية والأذكار، وأذكار الصباح والمساء في وقتها
 • أحاديث قصيرة تنضم إلى الودجت
 • المميز: ٥ ألوان × ٥ زخارف، واختر ما يعرضه الودجت
@@ -255,7 +267,7 @@ Data Not Collected. Tracking: No.
 ## App Review notes
 Lemha has no login. Premium is purchased in-app (monthly, yearly with a 7-day free trial, lifetime) from Today › any need chip, or Settings › Premium. Content (Quran verses, tafsir and hadith) is bundled in the app; there is no server. Widgets are added from the Home Screen or Lock Screen widget gallery. Friday features (green widget theme, Kahf reminder, greeting cards) only appear on Fridays.
 
-New in 1.1: the Library tab (hadith by topic, From the Prophet's Life, Prayers and Dhikr, Quran by topic) is free; hadith text and commentary come unmodified from HadeethEnc.com and are credited in Settings › Sources. Premium widget colors, ornaments and the content picker are in Settings › Widget; they can be previewed without Premium, and the paywall opens from the banner there. After a yearly purchase with a free trial, the app asks for notification permission to send one local reminder two days before the trial ends.
+New in 1.1: the Library tab (hadith by topic, From the Prophet's Life, Prayers and Dhikr, Quran by topic) is free; hadith text and commentary come unmodified from HadeethEnc.com and are credited in Settings › Sources. Premium widget colors, ornaments and the content picker are in Settings › Widget; they can be previewed without Premium, and the paywall opens from the "Try Premium" banner pinned to the bottom of that screen. After a yearly purchase with a free trial, the app asks for notification permission to send one local reminder two days before the trial ends.
 
 ## Screenshots
 Upload `screenshots/6.3/` (1206×2622) to "iPhone with Dynamic Island (medium display)", the slot App Store Connect now requires. 1.1 set: 7 per language (widget looks, hadith library, şerh, Today, tafsir, seerah, dua ve zikir), downscaled from `screenshots/6.9/` (1320×2868). Rebuild: `tools/cap.sh` captures raw simulator shots (iPhone 17 Pro, Debug build, `-dbg_*` launch hooks, `-dbg_date 2026-12-14T06:41:00Z`), `tools/frames.py` frames them (Newsreader/Inter/Amiri on #0D1512) and renders with headless Chrome. The 1.0 set was drawn in https://claude.ai/artifact/Y5rg9AdgGS6sGSAPZ52Woh.
